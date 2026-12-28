@@ -989,3 +989,44 @@ html[data-lang="es"] .hero h1 { font-size: clamp(29px, 4.5vw, 48px); line-height
 /* video iframe is only interactive once the YouTube player is actually playing; poster + play link stay until then */
 .vframe .viframe { pointer-events: none; }
 .vframe.vf-loaded .viframe { pointer-events: auto; }
+
+/* ==========================================================================
+   v5 — HERO BACKGROUND VIDEO (silent ambient loop) + clean hero video card
+   ========================================================================== */
+.hero { position: relative; overflow: hidden; }
+
+/* ambient seoul night footage behind the ivory scrim; subtle, never loud */
+.hero-bg-video {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  object-fit: cover; z-index: 0; opacity: .42;
+  pointer-events: none; display: block;
+}
+.hero-bg-scrim {
+  position: absolute; inset: 0; z-index: 0; pointer-events: none;
+  background: linear-gradient(105deg, rgba(250, 248, 243, .92) 0%, rgba(250, 248, 243, .78) 48%, rgba(243, 238, 228, .52) 100%);
+}
+.hero > .hero-inner { position: relative; z-index: 1; }
+
+/* right-side tvi channel video card: crisp white frame so it reads cleanly over the moving background */
+.hero-fig .vframe {
+  border: 3px solid #FFFFFF;
+  border-radius: 20px;
+  box-shadow: 0 0 0 1px rgba(19, 40, 63, .10), 0 30px 60px -26px rgba(13, 38, 66, .55);
+  background: #0E2036;
+}
+.hero-fig .vframe .vposter { border: 0; border-radius: 0; box-shadow: none; }
+.hero-fig .vmeta { margin-top: 12px; }
+.hero-fig .vchan { background: rgba(255, 255, 255, .92); }
+
+/* reduced motion: no moving footage — show the poster still under the scrim */
+@media (prefers-reduced-motion: reduce) {
+  .hero-bg-video { display: none; }
+  .hero-bg-scrim {
+    background-image:
+      linear-gradient(105deg, rgba(250, 248, 243, .92) 0%, rgba(250, 248, 243, .78) 48%, rgba(243, 238, 228, .52) 100%),
+      url("assets/hero-bg-poster.webp");
+    background-position: center, center;
+    background-size: 100% 100%, cover;
+    background-repeat: no-repeat, no-repeat;
+  }
+}
