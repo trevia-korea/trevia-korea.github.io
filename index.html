@@ -6,6 +6,9 @@
 <meta name="color-scheme" content="light">
 <title>tvi트비 · Korea Inbound</title>
 <link rel="icon" type="image/webp" href="assets/crest.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="app.css">
 </head>
 <body>
@@ -21,6 +24,7 @@
       <a href="#programs" data-nav="myeongin" data-i18n="nav.myeongin"></a>
       <a href="#programs" data-nav="vip" data-i18n="nav.vip"></a>
       <a href="#goods" data-i18n="nav.goods"></a>
+      <a href="#board" data-i18n="nav.board"></a>
       <a href="#support" data-i18n="nav.support"></a>
     </nav>
     <div class="bar-right">
@@ -28,6 +32,7 @@
         <button type="button" data-lang-btn="en" lang="en">EN</button>
         <button type="button" data-lang-btn="ja" lang="ja">JA</button>
         <button type="button" data-lang-btn="zh" lang="zh-Hans">ZH</button>
+        <button type="button" data-lang-btn="es" lang="es">ES</button>
         <button type="button" data-lang-btn="ko" lang="ko">KO</button>
       </div>
       <button type="button" class="my-btn" data-action="open-my">
@@ -64,14 +69,82 @@
           </p>
         </div>
         <figure class="hero-fig">
-          <img src="assets/hero-banner.webp" alt="tvi트비 브랜드 배너" data-i18n-alt="hero.imgAlt" width="1600" height="900" fetchpriority="high">
-          <figcaption data-i18n="hero.figcap"></figcaption>
+          <div class="vframe" data-video="1hpVD9P6NUw">
+            <img class="vposter" src="assets/yt-1hpVD9P6NUw.webp" alt="Harim Chicken Road tour — tvi트비 film cover" data-i18n-alt="video.heroPosterAlt" width="1280" height="720" fetchpriority="high">
+            <a class="vplay" href="https://www.youtube.com/watch?v=1hpVD9P6NUw" target="_blank" rel="noopener" aria-label="Play video" data-i18n-aria="video.play">
+              <span class="vplay-btn"><svg viewBox="0 0 24 24" width="30" height="30" fill="currentColor" aria-hidden="true"><path d="M8 5.2v13.6L19 12z"/></svg></span>
+              <span class="vplay-label" data-i18n="video.watchOnYt"></span>
+            </a>
+          </div>
+          <figcaption data-i18n="video.heroCap"></figcaption>
+          <div class="vmeta">
+            <span class="vkick" data-i18n="video.heroKicker"></span>
+            <span class="vmeta-links">
+              <a class="vchan" href="https://www.youtube.com/watch?v=1hpVD9P6NUw" target="_blank" rel="noopener">
+                <svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor" aria-hidden="true"><path d="M8 5.2v13.6L19 12z"/></svg>
+                <span data-i18n="video.watchOnYt"></span>
+              </a>
+              <a class="vchan" href="https://www.youtube.com/@tvi트비" target="_blank" rel="noopener">
+                <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="4"/><path d="M10 9l5 3-5 3z" fill="currentColor" stroke="none"/></svg>
+                <span data-i18n="video.visitChannel"></span>
+              </a>
+            </span>
+          </div>
         </figure>
       </div>
       <ul class="trust">
         <li><svg viewBox="0 0 24 24" width="12" height="12" fill="currentColor" aria-hidden="true"><path d="M12 2c.6 5.4 4.6 9.4 10 10-5.4.6-9.4 4.6-10 10-.6-5.4-4.6-9.4-10-10 5.4-.6 9.4-4.6 10-10z"/></svg><span data-i18n="hero.badge1"></span></li>
         <li><svg viewBox="0 0 24 24" width="12" height="12" fill="currentColor" aria-hidden="true"><path d="M12 2c.6 5.4 4.6 9.4 10 10-5.4.6-9.4 4.6-10 10-.6-5.4-4.6-9.4-10-10 5.4-.6 9.4-4.6 10-10z"/></svg><span data-i18n="hero.badge2"></span></li>
         <li><svg viewBox="0 0 24 24" width="12" height="12" fill="currentColor" aria-hidden="true"><path d="M12 2c.6 5.4 4.6 9.4 10 10-5.4.6-9.4 4.6-10 10-.6-5.4-4.6-9.4-10-10 5.4-.6 9.4-4.6 10-10z"/></svg><span data-i18n="hero.badge3"></span></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ============ OFFICIAL CHANNELS (SNS) ============ -->
+  <section class="channels" id="channels" aria-labelledby="channelsTitle">
+    <div class="wrap channels-in">
+      <div class="ch-head">
+        <h2 class="ch-kicker" id="channelsTitle" data-i18n="channels.kicker"></h2>
+        <p class="ch-sub" data-i18n="channels.sub"></p>
+      </div>
+      <ul class="ch-list" data-i18n-aria="channels.aria">
+        <li>
+          <button type="button" class="ch-item is-soon" data-channel="instagram" data-action="insta-soon" aria-disabled="true" data-i18n-aria="channels.instaAria">
+            <span class="ch-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1.1" fill="currentColor" stroke="none"/></svg></span>
+            <span class="ch-label" data-i18n="channels.instagram"></span>
+            <span class="ch-soon" data-i18n="channels.soonTag"></span>
+          </button>
+        </li>
+        <li>
+          <a class="ch-item" href="https://blog.naver.com/treviatourman" target="_blank" rel="noopener">
+            <span class="ch-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l4-1 11-11a2.5 2.5 0 0 0-3.5-3.5L4.5 15.5 4 20z"/><path d="M13.5 6.5l4 4"/></svg></span>
+            <span class="ch-label" data-i18n="channels.blog"></span>
+          </a>
+        </li>
+        <li>
+          <a class="ch-item" href="https://www.youtube.com/@tvi트비" target="_blank" rel="noopener">
+            <span class="ch-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="4"/><path d="M10 9l5 3-5 3z" fill="currentColor" stroke="none"/></svg></span>
+            <span class="ch-label" data-i18n="channels.youtube1"></span>
+          </a>
+        </li>
+        <li>
+          <a class="ch-item" href="https://www.youtube.com/@treviatour" target="_blank" rel="noopener">
+            <span class="ch-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="4"/><path d="M10 9l5 3-5 3z" fill="currentColor" stroke="none"/></svg></span>
+            <span class="ch-label" data-i18n="channels.youtube2"></span>
+          </a>
+        </li>
+        <li>
+          <a class="ch-item" href="https://pf.kakao.com/_xixjNQl" target="_blank" rel="noopener">
+            <span class="ch-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4.2c-4.7 0-8.4 3-8.4 6.7 0 2.5 1.6 4.6 4 5.8l-.8 2.9 3.4-2c.6.1 1.2.1 1.8.1 4.7 0 8.4-3 8.4-6.8s-3.7-6.7-8.4-6.7z"/><circle cx="8.2" cy="10.9" r="1" fill="currentColor" stroke="none"/><circle cx="12" cy="10.9" r="1" fill="currentColor" stroke="none"/><circle cx="15.8" cy="10.9" r="1" fill="currentColor" stroke="none"/></svg></span>
+            <span class="ch-label" data-i18n="channels.kakao"></span>
+          </a>
+        </li>
+        <li>
+          <a class="ch-item" href="https://clip.naver.com/@trevia_korea" target="_blank" rel="noopener">
+            <span class="ch-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11.5l-8.2 8.2a5 5 0 0 1-7.1-7.1l8.5-8.5a3.4 3.4 0 0 1 4.8 4.8l-8.5 8.5a1.9 1.9 0 0 1-2.7-2.7l7.8-7.8"/></svg></span>
+            <span class="ch-label" data-i18n="channels.clip"></span>
+          </a>
+        </li>
       </ul>
     </div>
   </section>
@@ -112,7 +185,7 @@
 
   <!-- ============ GUIDES & MASCOTS ============ -->
   <section class="section guides" id="guides" aria-labelledby="guidesTitle">
-    <img class="guides-mark" src="assets/symbol-cream.webp" alt="" aria-hidden="true" width="384" height="384">
+    <img class="guides-mark" src="assets/symbol-round.webp" alt="" aria-hidden="true" width="384" height="384">
     <div class="wrap">
       <div class="sec-head">
         <h2 class="sec-title" id="guidesTitle" data-i18n="guides.title"></h2>
@@ -181,6 +254,71 @@
     </div>
   </section>
 
+  <!-- ============ OFFICIAL HOTEL & RESORT CHANNELS ============ -->
+  <section class="section hotels" id="hotels" aria-labelledby="hotelsTitle">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow" data-i18n="hotels.kicker"></span>
+        <h2 class="sec-title" id="hotelsTitle" data-i18n="hotels.title"></h2>
+        <p class="sec-sub" data-i18n="hotels.sub"></p>
+      </div>
+      <div class="hotel-grid">
+        <a class="hotel-card" href="https://www.trevia.co.kr/" target="_blank" rel="noopener">
+          <span class="hotel-ico"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.2 3 14.8 0 18M12 3c-3 3.2-3 14.8 0 18"/></svg></span>
+          <span class="hotel-eyebrow" data-i18n="hotels.t1.eyebrow"></span>
+          <strong class="hotel-name" data-i18n="hotels.t1.title"></strong>
+          <span class="hotel-desc" data-i18n="hotels.t1.desc"></span>
+          <span class="hotel-cta"><span data-i18n="hotels.cta"></span> <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        </a>
+        <a class="hotel-card" href="https://www.himaldives.co.kr/" target="_blank" rel="noopener">
+          <span class="hotel-ico"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 19c2-1.5 4-1.5 6 0s4 1.5 6 0 4-1.5 6 0"/><circle cx="12" cy="8" r="3.2"/><path d="M12 11.4V14"/></svg></span>
+          <span class="hotel-eyebrow" data-i18n="hotels.t2.eyebrow"></span>
+          <strong class="hotel-name" data-i18n="hotels.t2.title"></strong>
+          <span class="hotel-desc" data-i18n="hotels.t2.desc"></span>
+          <span class="hotel-cta"><span data-i18n="hotels.cta"></span> <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        </a>
+        <a class="hotel-card" href="https://blog.naver.com/rabbit1964" target="_blank" rel="noopener">
+          <span class="hotel-ico"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l4-1 11-11a2.5 2.5 0 0 0-3.5-3.5L4.5 15.5 4 20z"/><path d="M13.5 6.5l4 4"/></svg></span>
+          <span class="hotel-eyebrow" data-i18n="hotels.t3.eyebrow"></span>
+          <strong class="hotel-name" data-i18n="hotels.t3.title"></strong>
+          <span class="hotel-desc" data-i18n="hotels.t3.desc"></span>
+          <span class="hotel-cta"><span data-i18n="hotels.cta"></span> <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        </a>
+      </div>
+      <div class="hp-block">
+        <div class="hp-head">
+          <span class="eyebrow" data-i18n="hotels.partnersKicker"></span>
+          <h3 class="hp-title" data-i18n="hotels.partnersTitle"></h3>
+          <p class="hp-sub" data-i18n="hotels.partnersSub"></p>
+        </div>
+        <ul class="hp-grid" id="partnerGrid" data-i18n-aria="hotels.partnersAria"></ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ BOARD (Notice & Stories) ============ -->
+  <section class="section board" id="board" aria-labelledby="boardTitle">
+    <div class="wrap">
+      <div class="sec-head board-head">
+        <div class="board-head-txt">
+          <h2 class="sec-title" id="boardTitle" data-i18n="board.title"></h2>
+          <p class="sec-sub" data-i18n="board.sub"></p>
+        </div>
+        <button type="button" class="btn btn-primary btn-sm board-write" data-action="write-inquiry">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l4-1 11-11a2.5 2.5 0 0 0-3.5-3.5L4.5 15.5 4 20z"/><path d="M13.5 6.5l4 4"/></svg>
+          <span data-i18n="board.write"></span>
+        </button>
+      </div>
+      <div class="tabs board-tabs" role="group" data-i18n-aria="board.tabsAria">
+        <button type="button" class="tab" data-btab="all" aria-pressed="true" data-i18n="board.tabAll"></button>
+        <button type="button" class="tab" data-btab="notice" aria-pressed="false" data-i18n="board.tabNotice"></button>
+        <button type="button" class="tab" data-btab="review" aria-pressed="false" data-i18n="board.tabReview"></button>
+        <button type="button" class="tab" data-btab="info" aria-pressed="false" data-i18n="board.tabInfo"></button>
+      </div>
+      <div class="board-list" id="boardList"></div>
+    </div>
+  </section>
+
   <!-- ============ SUPPORT / CS ============ -->
   <section class="section support" id="support" aria-labelledby="supportTitle">
     <div class="wrap">
@@ -232,9 +370,36 @@
           </div>
           <div class="contact-card">
             <h3 data-i18n="cs.contactTitle"></h3>
+            <div class="cv-card">
+              <div class="vframe vframe-sm" data-video="aOyOX7pDSzY" data-video-lazy="1">
+                <img class="vposter" src="assets/yt-aOyOX7pDSzY.webp" alt="Busan Year-End Night Jazz — tvi트비 short film cover" data-i18n-alt="video.channelPosterAlt" width="1280" height="720" loading="lazy">
+                <a class="vplay" href="https://www.youtube.com/watch?v=aOyOX7pDSzY" target="_blank" rel="noopener" aria-label="Play video" data-i18n-aria="video.play">
+                  <span class="vplay-btn"><svg viewBox="0 0 24 24" width="26" height="26" fill="currentColor" aria-hidden="true"><path d="M8 5.2v13.6L19 12z"/></svg></span>
+                  <span class="vplay-label" data-i18n="video.watchOnYt"></span>
+                </a>
+              </div>
+              <div class="cv-meta">
+                <strong data-i18n="video.channelTitle"></strong>
+                <span data-i18n="video.channelSub"></span>
+              </div>
+              <div class="cv-links">
+                <a class="btn btn-ghost btn-sm" href="https://www.youtube.com/watch?v=aOyOX7pDSzY" target="_blank" rel="noopener">
+                  <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M8 5.2v13.6L19 12z"/></svg>
+                  <span data-i18n="video.watchOnYt"></span>
+                </a>
+                <a class="btn btn-primary btn-sm cv-chan" href="https://www.youtube.com/@tvi트비" target="_blank" rel="noopener">
+                  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="4"/><path d="M9 9.5v5l4.5-2.5z" fill="currentColor" stroke="none"/></svg>
+                  <span data-i18n="video.visitChannel"></span>
+                </a>
+              </div>
+            </div>
             <a class="cc-link" href="tel:+82216446681">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h4l2 5-2.5 1.5a12 12 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2.2 2A17 17 0 0 1 3 5.2 2 2 0 0 1 5 3z"/></svg>
               <span><small data-i18n="cs.phoneLabel"></small><strong>+82-2-1644-6681</strong></span>
+            </a>
+            <a class="cc-link" href="tel:+827043244407">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h4l2 5-2.5 1.5a12 12 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2.2 2A17 17 0 0 1 3 5.2 2 2 0 0 1 5 3z"/></svg>
+              <span><small data-i18n="cs.phone2Label"></small><strong>+82-70-4324-4407</strong></span>
             </a>
             <a class="cc-link" data-mail-link="all@trevia.co.kr" data-mail-subject="tvi트비 · Korea Inbound inquiry">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M4 7l8 6 8-6"/></svg>
@@ -259,7 +424,7 @@
 
 <!-- ============ FOOTER ============ -->
 <footer class="site-footer">
-  <img class="f-mark" src="assets/symbol-cream.webp" alt="" aria-hidden="true" width="384" height="384">
+  <img class="f-mark" src="assets/symbol-round.webp" alt="" aria-hidden="true" width="384" height="384">
   <div class="wrap footer-grid">
     <div class="f-brand">
       <img src="assets/crest.webp" alt="" width="44" height="44">
@@ -367,6 +532,35 @@
       </button>
     </div>
     <div class="sheet-body" id="myBody"></div>
+  </div>
+</div>
+
+<!-- ============ BOARD SHEET ============ -->
+<div class="overlay" id="overlayBoard" aria-hidden="true">
+  <div class="backdrop" data-close="1"></div>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="boardHeading" tabindex="-1">
+    <div class="sheet-head">
+      <div class="sheet-head-txt">
+        <span class="sheet-kicker" id="boardKicker"></span>
+        <span class="sheet-title" id="boardHeading"></span>
+      </div>
+      <button type="button" class="icon-btn" data-close="1" aria-label="닫기" data-i18n-aria="common.close">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </div>
+    <div class="sheet-body" id="boardBody"></div>
+  </div>
+</div>
+
+<!-- ============ IMAGE LIGHTBOX ============ -->
+<div class="overlay lightbox" id="overlayImage" aria-hidden="true">
+  <div class="backdrop" data-close="1"></div>
+  <div class="lb-wrap" role="dialog" aria-modal="true" aria-label="Image viewer" data-i18n-aria="hotels.partnersAria" tabindex="-1">
+    <button type="button" class="icon-btn lb-close" data-close="1" aria-label="닫기" data-i18n-aria="common.close">
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+    <img id="lbImg" src="" alt="">
+    <p class="lb-cap" id="lbCap"></p>
   </div>
 </div>
 
