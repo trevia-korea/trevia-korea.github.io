@@ -1,0 +1,1053 @@
+/* tvi트비 · Korea Inbound — app logic (vanilla JS) */
+(function () {
+  'use strict';
+
+  var D = window.TVI_DATA;
+  var STR = D.STR, FAQ = D.FAQ, DATES = D.DATES;
+  var DATA = window.TVI_PRODUCTS || [];
+  var PRICE_HARIM = D.PRICE_HARIM, HARIM_MIN = D.HARIM_MIN, HARIM_MAX = D.HARIM_MAX, INQ_MAX = D.INQ_MAX;
+  var DESK_EMAIL = D.DESK_EMAIL || 'kym7217@naver.com', FORM_ENDPOINT = D.FORM_ENDPOINT || '', FORM_KEY = D.FORM_KEY || '';
+  var DEFAULT_LANG = D.DEFAULT_LANG || 'en';
+
+  /* ---------------- helpers ---------------- */
+  function $(sel, root) { return (root || document).querySelector(sel); }
+  function $$(sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); }
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+      return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c];
+    });
+  }
+  function pad2(n) { return (n < 10 ? '0' : '') + n; }
+
+  var ICO = {
+    arrow: '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>',
+    check: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg>',
+    minus: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14"/></svg>',
+    plus: '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>',
+    ext: '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M10 6H6a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-4"/></svg>',
+    mail: '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M4 7l8 6 8-6"/></svg>'
+  };
+
+  var DOW_KO = ['일', '월', '화', '수', '목', '금', '토'];
+  var DOW_EN = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+  var DOW_JA = ['日', '月', '火', '水', '木', '金', '土'];
+  var MON_EN = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+
+  /* ---------------- state ---------------- */
+  var lang = 'ko';
+  var filter = 'all';
+  var detail = null;          // { id, date, count, gIdx, result }
+  var csState = null;         // { rec, delivered }
+  var myTab = 'bookings';
+  var openFaq = { 0: true };
+  var openOverlay = null;
+  var lastFocus = null;
+  var toastTimer = null;
+
+  /* ---------------- storage ---------------- */
+  function lsGet(k, fb) { try { var v = window.localStorage.getItem(k); return v === null ? fb : v; } catch (e) { return fb; } }
+  function lsSet(k, v) { try { window.localStorage.setItem(k, v); return true; } catch (e) { return false; } }
+  function ssGet(k, fb) { try { var v = window.sessionStorage.getItem(k); return v === null ? fb : v; } catch (e) { return fb; } }
+  function ssSet(k, v) { try { window.sessionStorage.setItem(k, v); } catch (e) {} }
+
+  function listRecords(prefix) {
+    var out = [];
+    try {
+      for (var i = 0; i < window.localStorage.length; i++) {
+        var k = window.localStorage.key(i);
+        if (k && k.indexOf(prefix) === 0) {
+          try {
+            var v = JSON.parse(window.localStorage.getItem(k));
+            if (v && v.id) out.push(v);
+          } catch (e) {}
+        }
+      }
+    } catch (e) {}
+    out.sort(function (a, b) { return String(b.createdAt || '').localeCompare(String(a.createdAt || '')); });
+    return out;
+  }
+  function recordExists(id) {
+    try {
+      return window.localStorage.getItem('tvi.booking.' + id) !== null ||
+        window.localStorage.getItem('tvi.inquiry.' + id) !== null ||
+        window.localStorage.getItem('tvi.cs.' + id) !== null;
+    } catch (e) { return false; }
+  }
+  function yymmdd(d) { return String(d.getFullYear()).slice(2) + pad2(d.getMonth() + 1) + pad2(d.getDate()); }
+  function makeId(prefix, stamp) {
+    var id = prefix + '-' + stamp + '-100';
+    for (var i = 0; i < 30; i++) {
+      id = prefix + '-' + stamp + '-' + Math.floor(100 + Math.random() * 900);
+      if (!recordExists(id)) break;
+    }
+    return id;
+  }
+
+  /* ---------------- i18n ---------------- */
+  function t(key) {
+    var L = STR[lang] || STR.ko;
+    if (L && Object.prototype.hasOwnProperty.call(L, key)) return L[key];
+    if (Object.prototype.hasOwnProperty.call(STR.ko, key)) return STR.ko[key];
+    return key;
+  }
+  function prodById(id) {
+    for (var i = 0; i < DATA.length; i++) if (DATA[i].id === id) return DATA[i];
+    return null;
+  }
+  function pl(p) { return p.i18n[lang] || p.i18n.ko; }
+
+  function fmtDate(iso) {
+    if (!iso) return '';
+    var pr = String(iso).split('-');
+    if (pr.length < 3) return iso;
+    var y = +pr[0], m = +pr[1], d = +pr[2];
+    var dow = new Date(Date.UTC(y, m - 1, d)).getUTCDay();
+    if (isNaN(dow)) return iso;
+    if (lang === 'en') return DOW_EN[dow] + ' ' + d + ' ' + MON_EN[m - 1] + ' ' + y;
+    if (lang === 'ja') return y + '年' + m + '月' + d + '日（' + DOW_JA[dow] + '）';
+    return y + '.' + pad2(m) + '.' + pad2(d) + ' (' + DOW_KO[dow] + ')';
+  }
+  function money(n) {
+    var s = Number(n || 0).toLocaleString('en-US');
+    if (lang === 'en') return 'KRW ' + s;
+    if (lang === 'ja') return s + 'ウォン';
+    return s + '원';
+  }
+  function ppl(n) {
+    if (lang === 'en') return n + (n === 1 ? ' person' : ' people');
+    if (lang === 'ja') return n + '名';
+    return n + '명';
+  }
+  function fmtStamp(iso) {
+    var d = new Date(iso);
+    if (isNaN(d.getTime())) return '';
+    var y = d.getFullYear(), m = d.getMonth() + 1, dd = d.getDate(), hh = pad2(d.getHours()), mi = pad2(d.getMinutes());
+    if (lang === 'en') return dd + ' ' + MON_EN[m - 1] + ' ' + y + ', ' + hh + ':' + mi;
+    if (lang === 'ja') return y + '/' + m + '/' + dd + ' ' + hh + ':' + mi;
+    return y + '.' + pad2(m) + '.' + pad2(dd) + ' ' + hh + ':' + mi;
+  }
+
+  function applyI18n() {
+    var root = document.documentElement;
+    root.lang = lang;
+    root.setAttribute('data-lang', lang);
+    $$('[data-i18n]').forEach(function (el) { el.textContent = t(el.getAttribute('data-i18n')); });
+    $$('[data-i18n-html]').forEach(function (el) { el.innerHTML = t(el.getAttribute('data-i18n-html')); });
+    $$('[data-i18n-ph]').forEach(function (el) { el.setAttribute('placeholder', t(el.getAttribute('data-i18n-ph'))); });
+    $$('[data-i18n-aria]').forEach(function (el) { el.setAttribute('aria-label', t(el.getAttribute('data-i18n-aria'))); });
+    $$('[data-i18n-alt]').forEach(function (el) { el.setAttribute('alt', t(el.getAttribute('data-i18n-alt'))); });
+    $$('[data-lang-btn]').forEach(function (b) {
+      var on = b.getAttribute('data-lang-btn') === lang;
+      b.classList.toggle('on', on);
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+    var sel = $('#csCat');
+    if (sel) {
+      var cur = sel.value || '0';
+      sel.innerHTML = [0, 1, 2, 3, 4].map(function (i) {
+        return '<option value="' + i + '">' + esc(t('cs.cat' + i)) + '</option>';
+      }).join('');
+      sel.value = cur;
+      if (sel.value !== cur) sel.value = '0';
+    }
+  }
+
+  function setLang(l) {
+    if (!STR[l] || l === lang) return;
+    lang = l;
+    lsSet('tvi.lang', l);
+    applyI18n();
+    renderCards();
+    renderFaq();
+    renderCsRecent();
+    updateBadges();
+    if (openOverlay === $('#overlayMy')) renderMy();
+    if (detail && detail.result) renderFormResult();
+    renderCsResult();
+  }
+
+  /* ---------------- catalog ---------------- */
+  function setFilter(f) {
+    if (['all', 'kfood', 'myeongin', 'vip'].indexOf(f) < 0) f = 'all';
+    filter = f;
+    ssSet('tvi.tab', f);
+    $$('.tab').forEach(function (b) {
+      b.setAttribute('aria-pressed', b.getAttribute('data-filter') === f ? 'true' : 'false');
+    });
+    renderCards();
+  }
+
+  function renderCards() {
+    var wrap = $('#cards');
+    if (!wrap) return;
+    var list = DATA.filter(function (p) { return filter === 'all' || p.cat === filter; });
+    if (!list.length) {
+      wrap.innerHTML = '<p class="empty">' + esc(t('catalog.empty')) + '</p>';
+      return;
+    }
+    wrap.innerHTML = list.map(function (p) {
+      var L = pl(p);
+      return '<button type="button" class="card" data-product="' + p.id + '">' +
+        '<div class="card-media">' +
+          '<img src="' + (p.cardImg || p.img) + '" alt="' + esc(L.imgAlt) + '" loading="lazy">' +
+          '<span class="card-badge' + (p.badgeGold ? ' gold' : '') + '">' + esc(L.badge) + '</span>' +
+        '</div>' +
+        '<div class="card-body">' +
+          '<span class="card-cat">' + esc(L.sub) + '</span>' +
+          '<h3 class="card-title">' + esc(L.title) + '</h3>' +
+          '<p class="card-sum">' + esc(L.summary) + '</p>' +
+          '<ul class="card-facts">' + L.facts.map(function (f) { return '<li>' + esc(f) + '</li>'; }).join('') + '</ul>' +
+          '<div class="card-foot">' +
+            '<span class="card-price">' + esc(L.price) + '</span>' +
+            '<span class="card-cta">' + esc(L.cta) + ' ' + ICO.arrow + '</span>' +
+          '</div>' +
+        '</div>' +
+      '</button>';
+    }).join('');
+  }
+
+  /* ---------------- FAQ ---------------- */
+  function renderFaq() {
+    var box = $('#faqList');
+    if (!box) return;
+    box.innerHTML = FAQ.map(function (item, i) {
+      var open = !!openFaq[i];
+      var q = item.q[lang] || item.q.ko, a = item.a[lang] || item.a.ko;
+      return '<div class="faq-item' + (open ? ' open' : '') + '" data-faq="' + i + '">' +
+        '<button type="button" class="faq-q" aria-expanded="' + (open ? 'true' : 'false') + '" aria-controls="faq-a-' + i + '">' +
+          '<span>' + esc(q) + '</span>' + ICO.plus +
+        '</button>' +
+        '<div class="faq-a" id="faq-a-' + i + '"><div class="faq-a-in"><p>' + esc(a) + '</p></div></div>' +
+      '</div>';
+    }).join('');
+  }
+
+  /* ---------------- detail sheet ---------------- */
+  function openDetail(id) {
+    var p = prodById(id);
+    if (!p) return;
+    detail = { id: id, date: p.type === 'booking' ? DATES[0] : '', count: 1, gIdx: 0, result: null };
+    renderDetail();
+    openSheet('detail');
+  }
+
+  function buildFormHtml(p, L) {
+    var isBook = p.type === 'booking';
+    var maxN = isBook ? HARIM_MAX : INQ_MAX, minN = isBook ? HARIM_MIN : 1;
+    var stepper = '<div class="stepper">' +
+      '<button type="button" data-step="-1"' + (detail.count <= minN ? ' disabled' : '') + '>−</button>' +
+      '<output id="dCount" aria-live="polite">' + detail.count + '</output>' +
+      '<button type="button" data-step="1"' + (detail.count >= maxN ? ' disabled' : '') + '>+</button>' +
+      '</div>';
+    var countField = '<div class="field"><span class="field-label">' + esc(L.countLabel) + '</span>' + stepper + '</div>';
+    var html = '<form id="dForm" class="form" novalidate>';
+
+    if (isBook) {
+      html += '<div class="field"><span class="field-label">' + esc(L.dateLabel) + '</span>' +
+        '<div class="dates" role="group" aria-label="' + esc(L.dateLabel) + '">' +
+          DATES.map(function (d) {
+            return '<button type="button" class="date-chip" data-date="' + d + '" aria-pressed="' + (d === detail.date ? 'true' : 'false') + '">' + esc(fmtDate(d)) + '</button>';
+          }).join('') +
+        '</div><span class="field-err" data-err="date"></span></div>' + countField;
+    } else {
+      html += '<div class="form-row">' +
+        '<label class="field"><span class="field-label">' + esc(t('d.wishDateLabel')) + '</span>' +
+          '<input class="input" type="date" name="wishDate" min="2026-12-28"></label>' +
+        countField + '</div>';
+    }
+
+    var nameField = '<label class="field"><span class="field-label">' + esc(L.nameLabel) + ' <span class="req">' + esc(t('common.required')) + '</span></span>' +
+      '<input class="input" name="name" type="text" maxlength="40" autocomplete="name"><span class="field-err" data-err="name"></span></label>';
+    var phoneField = '<label class="field"><span class="field-label">' + esc(isBook ? L.phoneLabel : L.contactLabel) + ' <span class="req">' + esc(t('common.required')) + '</span></span>' +
+      '<input class="input" name="phone" type="' + (isBook ? 'tel' : 'text') + '" inputmode="' + (isBook ? 'tel' : 'text') + '" maxlength="80" autocomplete="' + (isBook ? 'tel' : 'on') + '" placeholder="' + (isBook ? '+1 555 000 0000' : esc(t('cs.contactPh'))) + '"><span class="field-err" data-err="phone"></span></label>';
+    html += '<div class="form-row">' + nameField + phoneField + '</div>';
+
+    var emailField = '<label class="field"><span class="field-label">' + esc(L.emailLabel) + '</span>' +
+      '<input class="input" name="email" type="email" inputmode="email" maxlength="80" autocomplete="email"><span class="field-err" data-err="email"></span></label>';
+
+    if (isBook) {
+      var grade = '<label class="field"><span class="field-label">' + esc(L.gradeLabel) + '</span>' +
+        '<select class="select" name="grade"><option value="">' + esc(L.gradeOpt) + '</option>' +
+        (L.grades || []).map(function (g, i) { return '<option value="' + i + '">' + esc(g) + '</option>'; }).join('') +
+        '</select></label>';
+      html += '<div class="form-row">' + emailField + grade + '</div>';
+    } else {
+      var extra = '<label class="field"><span class="field-label">' + esc(L.extraLabel) + '</span>' +
+        '<select class="select" name="extra"><option value="">' + esc(t('d.chooseOpt')) + '</option>' +
+        (L.extraOpts || []).map(function (o, i) { return '<option value="' + i + '">' + esc(o) + '</option>'; }).join('') +
+        '</select></label>';
+      html += '<div class="form-row">' + emailField + extra + '</div>';
+      if (p.id === 'vip') {
+        html += '<label class="field"><span class="field-label">' + esc(L.affilLabel) + '</span>' +
+          '<input class="input" name="affil" type="text" maxlength="80" placeholder="' + esc(L.affilPh) + '"></label>';
+      }
+    }
+
+    html += '<label class="field"><span class="field-label">' + esc(L.noteLabel) + (isBook ? '' : ' <span class="req">' + esc(t('common.required')) + '</span>') + '</span>' +
+      '<textarea class="textarea" name="note" maxlength="800" placeholder="' + esc(L.notePh) + '"></textarea><span class="field-err" data-err="note"></span></label>';
+
+    if (isBook) {
+      html += '<div class="total-box" id="dTotalBox" aria-live="polite"><div><span class="tb-label">' + esc(t('d.totalLabel')) + '</span><span class="tb-formula" id="dTotalFormula"></span><span class="tb-usd" id="dTotalUsd"></span></div><span class="tb-val" id="dTotalVal"></span></div>';
+    }
+    html += '<div class="form-actions"><button type="submit" class="btn btn-primary btn-block">' + esc(L.submitLabel) + '</button></div>';
+    html += '<p class="pay-note">' + esc(t('d.payNote')) + '</p>';
+    html += '<p class="payline"><span class="pay-label">' + esc(t('d.payMethodsLabel')) + '</span><span class="pay-val">' + esc(t('d.payMethods')) + '</span></p>';
+    html += '</form>';
+    return html;
+  }
+
+  function renderDetail() {
+    if (!detail) return;
+    var p = prodById(detail.id), L = pl(p);
+    $('#detailKicker').textContent = L.sub;
+    $('#detailHeading').textContent = L.title;
+
+    var g = L.gallery || [];
+    var i0 = Math.max(0, Math.min(g.length - 1, detail.gIdx));
+    var galHtml = '';
+    if (g.length) {
+      galHtml = '<div class="d-stage"><img id="dStageImg" src="' + esc(g[i0][0]) + '" alt="' + esc(g[i0][1]) + '"></div>' +
+        '<p class="d-caption" id="dCap">' + esc(g[i0][1]) + '</p>' +
+        (g.length > 1 ? '<div class="d-thumbs">' + g.map(function (it, i) {
+          return '<button type="button" class="d-thumb' + (i === i0 ? ' on' : '') + '" data-gidx="' + i + '" aria-pressed="' + (i === i0 ? 'true' : 'false') + '" aria-label="' + esc(it[1]) + '">' +
+            '<img src="' + esc(it[0]) + '" alt="" loading="lazy"></button>';
+        }).join('') + '</div>' : '');
+    }
+
+    var facts = '<dl class="fact-grid">' + (L.factsDetail || []).map(function (r) {
+      return '<div class="fact-row"><dt>' + esc(r[0]) + '</dt><dd>' + esc(r[1]) + '</dd></div>';
+    }).join('') + '</dl>';
+
+    var itin = '<ol class="timeline">' + (L.itinerary || []).map(function (r) {
+      return '<li class="tl"><span class="tl-time">' + esc(r[0]) + '</span>' +
+        '<p class="tl-title">' + esc(r[1]) + '</p>' +
+        (r[2] ? '<p class="tl-desc">' + esc(r[2]) + '</p>' : '') + '</li>';
+    }).join('') + '</ol>';
+
+    var inc = '<div class="inc-grid">' +
+      '<div class="inc-col"><h3>' + esc(L.inclTitle) + '</h3><ul class="inc-list inc">' +
+        (L.included || []).map(function (x) { return '<li>' + ICO.check + '<span>' + esc(x) + '</span></li>'; }).join('') +
+      '</ul></div>' +
+      '<div class="inc-col"><h3>' + esc(L.excTitle) + '</h3><ul class="inc-list exc">' +
+        (L.excluded || []).map(function (x) { return '<li>' + ICO.minus + '<span>' + esc(x) + '</span></li>'; }).join('') +
+      '</ul></div></div>';
+
+    var pol = '<ul class="policy-list">' + (L.policy || []).map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>';
+
+    var html = galHtml +
+      '<div class="d-head">' +
+        '<p class="d-cat">' + esc(L.sub) + '</p>' +
+        '<h2 class="d-title">' + esc(L.title) + '</h2>' +
+        '<p class="d-intro">' + esc(L.intro) + '</p>' +
+        '<div class="note">' + esc(L.notice) + '</div>' +
+        (L.noticeBox ? '<p class="pillline">' + ICO.check + '<span>' + esc(L.noticeBox) + '</span></p>' : '') +
+      '</div>' +
+      '<section class="d-sec"><h3 class="d-sec-title">' + esc(L.factsTitle) + '</h3>' + facts + '</section>' +
+      '<section class="d-sec"><h3 class="d-sec-title">' + esc(L.itinTitle) + (L.itinSub ? '<small>' + esc(L.itinSub) + '</small>' : '') + '</h3>' + itin + '</section>' +
+      '<section class="d-sec">' + inc + '</section>' +
+      '<section class="d-sec"><h3 class="d-sec-title">' + esc(L.policyTitle) + '</h3>' + pol + '</section>' +
+      '<section class="d-sec" id="dFormSec"><div class="form-card">' +
+        '<div class="fc-head"><h3>' + esc(L.formTitle) + '</h3><span class="chip-ok">' + esc(t('d.formBadge')) + '</span></div>' +
+        '<div id="formResult"></div>' +
+        buildFormHtml(p, L) +
+      '</div></section>';
+
+    var body = $('#detailBody');
+    body.innerHTML = '<div class="sheet-body-inner">' + html + '</div>';
+    body.scrollTop = 0;
+    updateTotal(false);
+    renderFormResult();
+  }
+
+  function updateGallery() {
+    if (!detail) return;
+    var p = prodById(detail.id), L = pl(p), g = L.gallery || [];
+    var i = Math.max(0, Math.min(g.length - 1, detail.gIdx));
+    var img = $('#dStageImg');
+    if (img && g[i]) { img.src = g[i][0]; img.alt = g[i][1]; }
+    var cap = $('#dCap');
+    if (cap && g[i]) cap.textContent = g[i][1];
+    $$('.d-thumb', $('#detailBody')).forEach(function (b) {
+      var on = +b.getAttribute('data-gidx') === i;
+      b.classList.toggle('on', on);
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+  }
+
+  function updateTotal(animate) {
+    if (!detail) return;
+    var p = prodById(detail.id);
+    if (!p || p.type !== 'booking') return;
+    var total = PRICE_HARIM * detail.count;
+    var val = $('#dTotalVal'), formula = $('#dTotalFormula'), usd = $('#dTotalUsd'), box = $('#dTotalBox');
+    if (val) val.textContent = money(total);
+    if (formula) formula.textContent = money(PRICE_HARIM) + ' × ' + ppl(detail.count);
+    if (usd) usd.textContent = '≈ USD $' + (85 * detail.count) + '–' + (90 * detail.count) + ' · ' + t('d.indicative');
+    if (box && animate) {
+      box.classList.remove('pulse');
+      void box.offsetWidth;
+      box.classList.add('pulse');
+    }
+  }
+
+  /* ---------------- request delivery: optional endpoint, else email hand-off ---------------- */
+  function mailtoHref(subject, body) {
+    return 'mailto:' + DESK_EMAIL + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+  }
+  function productTitle(rec) {
+    var p = prodById(rec.product);
+    return p ? (pl(p).title || rec.product) : String(rec.product || '');
+  }
+  function requestSubject(rec) {
+    if (rec.kind === 'cs') return 'tvi트비 · ' + rec.title + ' · ' + rec.id;
+    return 'tvi트비 · ' + productTitle(rec) + ' · ' + rec.id;
+  }
+  function requestMessage(rec) {
+    var lines = ['tvi트비 · Korea Inbound — ' + rec.id, ''];
+    if (rec.kind === 'booking') {
+      var p = prodById(rec.product), L = p ? pl(p) : null;
+      lines.push(t('my.product') + ': ' + (L ? L.title : rec.product));
+      lines.push(t('my.date') + ': ' + fmtDate(rec.date));
+      lines.push(t('my.people') + ': ' + ppl(rec.count));
+      lines.push(t('my.total') + ': ' + money(rec.total) + ' (≈ USD $' + (85 * rec.count) + '–' + (90 * rec.count) + ' · ' + t('d.indicative') + ')');
+      if (rec.grade !== '' && rec.grade != null && L && L.grades && L.grades[+rec.grade]) lines.push(t('my.grade') + ': ' + L.grades[+rec.grade]);
+      lines.push(t('my.orderer') + ': ' + rec.name);
+      lines.push(t('my.contact') + ': ' + rec.phone);
+      if (rec.email) lines.push(t('my.email') + ': ' + rec.email);
+      if (rec.note) lines.push(t('my.requests') + ': ' + rec.note);
+    } else if (rec.kind === 'inquiry') {
+      var p2 = prodById(rec.product), L2 = p2 ? pl(p2) : null;
+      lines.push(t('my.product') + ': ' + (L2 ? L2.title : rec.product));
+      lines.push(t('my.wishDate') + ': ' + (rec.wishDate ? fmtDate(rec.wishDate) : t('my.noneDate')));
+      lines.push(t('my.people') + ': ' + ppl(rec.count));
+      if (L2 && L2.extraOpts && rec.extra !== '' && rec.extra != null && L2.extraOpts[+rec.extra]) {
+        lines.push(t(rec.product === 'vip' ? 'my.pay' : 'my.vtype') + ': ' + L2.extraOpts[+rec.extra]);
+      }
+      if (rec.affil) lines.push(t('my.affil') + ': ' + rec.affil);
+      lines.push(t('my.orderer') + ': ' + rec.name);
+      lines.push(t('my.contact') + ': ' + rec.contact);
+      if (rec.email) lines.push(t('my.email') + ': ' + rec.email);
+      if (rec.note) lines.push(t('my.requests') + ': ' + rec.note);
+    } else {
+      lines.push(t('my.category') + ': ' + t('cs.cat' + (rec.cat != null ? rec.cat : '4')));
+      lines.push(t('my.titleL') + ': ' + rec.title);
+      lines.push(t('my.contact') + ': ' + rec.contact);
+      lines.push(t('my.bodyL') + ': ' + rec.body);
+    }
+    return lines.join('\n');
+  }
+  function requestPayload(rec) {
+    var out = { ref: rec.id, kind: rec.kind, lang: lang, createdAt: rec.createdAt, _subject: requestSubject(rec), message: requestMessage(rec) };
+    if (rec.kind === 'booking') {
+      out.product = rec.product; out.date = rec.date; out.count = rec.count; out.total = rec.total;
+      out.name = rec.name; out.phone = rec.phone; out.note = rec.note || '';
+      if (rec.email) out.email = rec.email;
+    } else if (rec.kind === 'inquiry') {
+      out.product = rec.product; out.wishDate = rec.wishDate || ''; out.count = rec.count; out.extra = rec.extra || '';
+      out.affil = rec.affil || ''; out.name = rec.name; out.contact = rec.contact; out.note = rec.note || '';
+      if (rec.email) out.email = rec.email; else if (rec.contact && rec.contact.indexOf('@') > -1) out.email = rec.contact;
+    } else {
+      out.cat = rec.cat || '4'; out.title = rec.title; out.contact = rec.contact; out.body = rec.body;
+      if (rec.contact && rec.contact.indexOf('@') > -1) out.email = rec.contact;
+    }
+    if (FORM_KEY) out.access_key = FORM_KEY;
+    return out;
+  }
+  /* POSTs to FORM_ENDPOINT when one is configured (e.g. Formspree / Web3Forms). Resolves true only on success. */
+  function deliverRequest(rec) {
+    if (!FORM_ENDPOINT) return Promise.resolve(false);
+    try {
+      return fetch(FORM_ENDPOINT, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+        body: JSON.stringify(requestPayload(rec))
+      }).then(function (r) { return !!(r && r.ok); }).catch(function () { return false; });
+    } catch (e) { return Promise.resolve(false); }
+  }
+  function mailBtnHtml(rec) {
+    return '<a class="btn btn-primary btn-sm" href="' + esc(mailtoHref(requestSubject(rec), requestMessage(rec))) + '">' + ICO.mail + esc(t('mail.btn')) + '</a>';
+  }
+
+  function renderFormResult() {
+    var box = $('#formResult');
+    if (!box) return;
+    if (!detail || !detail.result) { box.innerHTML = ''; return; }
+    var p = prodById(detail.id), L = pl(p), r = detail.result, rec = r.rec;
+    var viaMail = r.delivered === false;
+    var title, body, sum;
+    if (r.kind === 'book') {
+      title = t(viaMail ? 'd.successBookTitleMail' : 'd.successBookTitle');
+      body = t(viaMail ? 'd.successBookBodyMail' : 'd.successBookBody');
+      sum = L.title + ' · ' + fmtDate(rec.date) + ' · ' + ppl(rec.count) + ' · ' + money(rec.total);
+    } else {
+      title = t(viaMail ? 'd.successInqTitleMail' : 'd.successInqTitle');
+      body = t(viaMail ? 'd.successInqBodyMail' : 'd.successInqBody');
+      sum = L.title + ' · ' + (rec.wishDate ? fmtDate(rec.wishDate) : t('my.noneDate')) + ' · ' + ppl(rec.count);
+    }
+    box.innerHTML = '<div class="success" role="status">' +
+      '<span class="badge badge-ok">' + esc(title) + '</span>' +
+      '<p class="success-no">' + esc(rec.id) + '</p>' +
+      '<p class="success-sum">' + esc(sum) + '</p>' +
+      '<p class="success-body">' + esc(body) + '</p>' +
+      '<div class="success-actions">' +
+        (viaMail ? mailBtnHtml(rec) : '') +
+        '<button type="button" class="btn ' + (viaMail ? 'btn-ghost' : 'btn-primary') + ' btn-sm" data-act="open-my" data-tab="' + (r.kind === 'book' ? 'bookings' : 'inquiries') + '">' + esc(t('d.viewMy')) + '</button>' +
+        '<button type="button" class="btn btn-ghost btn-sm" data-act="dismiss-success">' + esc(t('d.continue')) + '</button>' +
+      '</div></div>';
+  }
+
+  /* ---------------- forms ---------------- */
+  function digits(s) { return String(s || '').replace(/\D/g, ''); }
+  function isEmail(s) { return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(String(s || '')); }
+  function setErr(form, name, msg) {
+    if (!form) return;
+    var el = form.querySelector('[data-err="' + name + '"]');
+    if (!el) return;
+    el.textContent = msg || '';
+    var f = el.closest('.field');
+    if (f) f.classList.toggle('invalid', !!msg);
+  }
+  function clearErrs(form) {
+    $$('.field-err', form).forEach(function (el) {
+      el.textContent = '';
+      var f = el.closest('.field');
+      if (f) f.classList.remove('invalid');
+    });
+  }
+  function focusFirstInvalid(form) {
+    var f = form.querySelector('.field.invalid');
+    if (!f) return;
+    var inp = f.querySelector('input, select, textarea, button');
+    if (inp) { try { inp.focus({ preventScroll: false }); } catch (e) { inp.focus(); } }
+  }
+
+  function handleDetailSubmit(e) {
+    e.preventDefault();
+    if (!detail) return;
+    var form = e.target, p = prodById(detail.id), L = pl(p);
+    clearErrs(form);
+    var name = form.elements['name'].value.trim();
+    var phone = form.elements['phone'].value.trim();
+    var email = form.elements['email'].value.trim();
+    var note = form.elements['note'].value.trim();
+    var ok = true;
+
+    if (!name) { setErr(form, 'name', t('d.errName')); ok = false; }
+    if (p.type === 'booking') {
+      if (digits(phone).length < 8) { setErr(form, 'phone', t('d.errPhone')); ok = false; }
+      if (!detail.date) { setErr(form, 'date', t('d.errDate')); ok = false; }
+    } else {
+      if (!phone) { setErr(form, 'phone', t('d.errContact')); ok = false; }
+      else if (phone.indexOf('@') > -1) { if (!isEmail(phone)) { setErr(form, 'phone', t('d.errContact')); ok = false; } }
+      else if (digits(phone).length < 8) { setErr(form, 'phone', t('d.errContact')); ok = false; }
+      if (!note) { setErr(form, 'note', t('d.errBody')); ok = false; }
+    }
+    if (email && !isEmail(email)) { setErr(form, 'email', t('d.errEmail')); ok = false; }
+    if (!ok) { focusFirstInvalid(form); return; }
+
+    var now = new Date();
+    if (p.type === 'booking') {
+      var total = PRICE_HARIM * detail.count;
+      var id = makeId('TV', detail.date.slice(2).replace(/-/g, ''));
+      var rec = {
+        id: id, kind: 'booking', product: 'harim', date: detail.date, count: detail.count,
+        unit: PRICE_HARIM, total: total, name: name, phone: phone, email: email,
+        grade: form.elements['grade'] ? form.elements['grade'].value : '', note: note,
+        status: 'received', createdAt: now.toISOString()
+      };
+      if (!lsSet('tvi.booking.' + id, JSON.stringify(rec))) { toast('저장에 실패했습니다. / Could not save.'); return; }
+      detail.result = { kind: 'book', rec: rec, delivered: null };
+    } else {
+      var id2 = makeId('INQ', yymmdd(now));
+      var rec2 = {
+        id: id2, kind: 'inquiry', product: detail.id,
+        wishDate: form.elements['wishDate'] ? form.elements['wishDate'].value : '',
+        count: detail.count,
+        extra: form.elements['extra'] ? form.elements['extra'].value : '',
+        affil: form.elements['affil'] ? form.elements['affil'].value.trim() : '',
+        name: name, contact: phone, email: email, note: note,
+        status: 'received', createdAt: now.toISOString()
+      };
+      if (!lsSet('tvi.inquiry.' + id2, JSON.stringify(rec2))) { toast('저장에 실패했습니다. / Could not save.'); return; }
+      detail.result = { kind: 'inq', rec: rec2, delivered: null };
+    }
+
+    form.reset();
+    renderFormResult();
+    updateBadges();
+    var res = $('#formResult');
+    if (res) { try { res.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (err) { res.scrollIntoView(); } }
+
+    var submitted = detail.result.rec;
+    deliverRequest(submitted).then(function (ok) {
+      if (detail && detail.result && detail.result.rec.id === submitted.id) {
+        detail.result.delivered = ok;
+        renderFormResult();
+      }
+    });
+  }
+
+  function renderCsRecent() {
+    var box = $('#csRecent');
+    if (!box) return;
+    var list = listRecords('tvi.cs.');
+    if (!list.length) {
+      box.innerHTML = '<p class="cs-recent-empty">' + esc(t('cs.recentEmpty')) + '</p>';
+      return;
+    }
+    box.innerHTML = list.map(function (r) {
+      return '<div class="csrec"><span class="badge badge-ok">' + esc(t('cs.statusReceived')) + '</span>' +
+        '<span class="csrec-title">' + esc(r.title) + '</span>' +
+        '<span class="csrec-meta">' + esc(r.id) + ' · ' + esc(fmtStamp(r.createdAt)) + '</span></div>';
+    }).join('');
+  }
+
+  function handleCsSubmit(e) {
+    e.preventDefault();
+    var form = e.target;
+    clearErrs(form);
+    var title = form.elements['title'].value.trim();
+    var contact = form.elements['contact'].value.trim();
+    var body = form.elements['body'].value.trim();
+    var ok = true;
+    if (!title) { setErr(form, 'title', t('cs.errTitle')); ok = false; }
+    if (!contact) { setErr(form, 'contact', t('cs.errContact')); ok = false; }
+    if (!body) { setErr(form, 'body', t('cs.errBody')); ok = false; }
+    if (!ok) { focusFirstInvalid(form); return; }
+
+    var now = new Date();
+    var id = makeId('CS', yymmdd(now));
+    var rec = {
+      id: id, kind: 'cs', cat: String(form.elements['cat'].value || '4'),
+      title: title, contact: contact, body: body, status: 'received', createdAt: now.toISOString()
+    };
+    if (!lsSet('tvi.cs.' + id, JSON.stringify(rec))) { toast('저장에 실패했습니다. / Could not save.'); return; }
+    csState = { rec: rec, delivered: null };
+    form.reset();
+
+    renderCsResult();
+    var box = $('#csResult');
+    if (box) { try { box.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); } catch (err) {} }
+    renderCsRecent();
+    updateBadges();
+
+    deliverRequest(rec).then(function (ok) {
+      if (csState && csState.rec.id === rec.id) {
+        csState.delivered = ok;
+        renderCsResult();
+      }
+    });
+  }
+
+  function renderCsResult() {
+    var box = $('#csResult');
+    if (!box) return;
+    if (!csState) { box.innerHTML = ''; return; }
+    var rec = csState.rec, viaMail = csState.delivered === false;
+    var title = t(viaMail ? 'cs.successTitleMail' : 'cs.successTitle');
+    var body = t(viaMail ? 'cs.successBodyMail' : 'cs.successBody');
+    box.innerHTML = '<div class="success" role="status">' +
+      '<span class="badge badge-ok">' + esc(title) + '</span>' +
+      '<p class="success-no">' + esc(rec.id) + '</p>' +
+      '<p class="success-body">' + esc(body) + '</p>' +
+      '<div class="success-actions">' +
+        (viaMail ? mailBtnHtml(rec) : '') +
+        '<button type="button" class="btn ' + (viaMail ? 'btn-ghost' : 'btn-primary') + ' btn-sm" data-act="open-my-cs">' + esc(t('cs.viewMy')) + '</button>' +
+      '</div></div>';
+  }
+
+  /* ---------------- my page ---------------- */
+  function emptyHtml(key) {
+    return '<div class="my-empty"><p>' + esc(t(key)) + '</p>' +
+      '<button type="button" class="btn btn-primary btn-sm" data-act="go-programs">' + esc(t('my.go')) + '</button></div>';
+  }
+  function gridHtml(rows) {
+    return '<dl class="rec-grid">' + rows.map(function (r) {
+      return '<div><dt>' + esc(r[0]) + '</dt><dd>' + esc(r[1]) + '</dd></div>';
+    }).join('') + '</dl>';
+  }
+
+  function renderBooking(r) {
+    var p = prodById(r.product) || DATA[0], L = pl(p);
+    var cancelled = r.status === 'cancelled';
+    var badge = cancelled
+      ? '<span class="badge badge-muted">' + esc(t('my.statusCancelled')) + '</span>'
+      : '<span class="badge badge-ok">' + esc(t('my.statusReceived')) + '</span>';
+    var rows = [
+      [t('my.date'), fmtDate(r.date)],
+      [t('my.people'), ppl(r.count)],
+      [t('my.total'), money(r.total)],
+      [t('my.orderer'), r.name],
+      [t('my.contact'), r.phone]
+    ];
+    if (r.grade !== '' && r.grade != null && L.grades && L.grades[+r.grade]) rows.push([t('my.grade'), L.grades[+r.grade]]);
+    if (r.email) rows.push([t('my.email'), r.email]);
+    rows.push([t('my.created'), fmtStamp(r.createdAt)]);
+
+    return '<article class="rec" data-rec="' + esc(r.id) + '">' +
+      '<div class="rec-top">' + badge + '<span class="rec-no">' + esc(t('my.noBook')) + ' ' + esc(r.id) + '</span></div>' +
+      '<h3 class="rec-title">' + esc(L.title) + '</h3>' +
+      gridHtml(rows) +
+      (r.note ? '<p class="rec-note">' + esc(t('my.requests')) + ' · ' + esc(r.note) + '</p>' : '') +
+      (cancelled ? '' :
+        '<div class="rec-actions"><button type="button" class="btn btn-danger btn-sm" data-act="ask-cancel" data-id="' + esc(r.id) + '">' + esc(t('my.cancel')) + '</button></div>' +
+        '<div class="confirm" data-confirm="' + esc(r.id) + '" hidden><p>' + esc(t('my.cancelQ')) + '</p>' +
+          '<div class="confirm-btns">' +
+            '<button type="button" class="btn btn-danger-fill btn-sm" data-act="cancel-yes" data-id="' + esc(r.id) + '">' + esc(t('my.cancelYes')) + '</button>' +
+            '<button type="button" class="btn btn-ghost btn-sm" data-act="cancel-no" data-id="' + esc(r.id) + '">' + esc(t('my.cancelNo')) + '</button>' +
+          '</div></div>') +
+      '</article>';
+  }
+
+  function renderInquiry(r) {
+    var p = prodById(r.product) || DATA[1], L = pl(p);
+    var rows = [
+      [t('my.wishDate'), r.wishDate ? fmtDate(r.wishDate) : t('my.noneDate')],
+      [t('my.people'), ppl(r.count)]
+    ];
+    if (r.extra !== '' && r.extra != null && L.extraOpts && L.extraOpts[+r.extra]) {
+      rows.push([t(r.product === 'vip' ? 'my.pay' : 'my.vtype'), L.extraOpts[+r.extra]]);
+    }
+    if (r.affil) rows.push([t('my.affil'), r.affil]);
+    rows.push([t('my.orderer'), r.name]);
+    rows.push([t('my.contact'), r.contact]);
+    if (r.email) rows.push([t('my.email'), r.email]);
+    rows.push([t('my.created'), fmtStamp(r.createdAt)]);
+
+    return '<article class="rec">' +
+      '<div class="rec-top"><span class="badge badge-ok">' + esc(t('my.statusReceived')) + '</span>' +
+      '<span class="rec-no">' + esc(t('my.noInq')) + ' ' + esc(r.id) + '</span></div>' +
+      '<h3 class="rec-title">' + esc(L.title) + '</h3>' +
+      gridHtml(rows) +
+      (r.note ? '<p class="rec-note">' + esc(t('my.requests')) + ' · ' + esc(r.note) + '</p>' : '') +
+      '</article>';
+  }
+
+  function renderCs(r) {
+    var rows = [
+      [t('my.category'), t('cs.cat' + (r.cat != null ? r.cat : '4'))],
+      [t('my.contact'), r.contact],
+      [t('my.created'), fmtStamp(r.createdAt)]
+    ];
+    return '<article class="rec">' +
+      '<div class="rec-top"><span class="badge badge-ok">' + esc(t('my.statusReceived')) + '</span>' +
+      '<span class="rec-no">' + esc(t('my.noCs')) + ' ' + esc(r.id) + '</span></div>' +
+      '<h3 class="rec-title">' + esc(r.title) + '</h3>' +
+      gridHtml(rows) +
+      '<p class="rec-note">' + esc(r.body) + '</p>' +
+      '</article>';
+  }
+
+  function renderMy() {
+    var body = $('#myBody');
+    if (!body) return;
+    var prevScroll = body.scrollTop;
+    var bookings = listRecords('tvi.booking.');
+    var inqs = listRecords('tvi.inquiry.');
+    var cs = listRecords('tvi.cs.');
+    var counts = { bookings: bookings.length, inquiries: inqs.length, cs: cs.length };
+    var tabs = '<div class="my-tabs" role="tablist">' + [['bookings', 'my.tabBookings'], ['inquiries', 'my.tabInquiries'], ['cs', 'my.tabCs']].map(function (x) {
+      return '<button type="button" class="my-tab" role="tab" data-mytab="' + x[0] + '" aria-selected="' + (myTab === x[0] ? 'true' : 'false') + '">' +
+        esc(t(x[1])) + ' <span class="n">' + counts[x[0]] + '</span></button>';
+    }).join('') + '</div>';
+
+    var listHtml;
+    if (myTab === 'bookings') listHtml = bookings.length ? bookings.map(renderBooking).join('') : emptyHtml('my.emptyBookings');
+    else if (myTab === 'inquiries') listHtml = inqs.length ? inqs.map(renderInquiry).join('') : emptyHtml('my.emptyInquiries');
+    else listHtml = cs.length ? cs.map(renderCs).join('') : emptyHtml('my.emptyCs');
+
+    body.innerHTML = '<div class="sheet-body-inner">' + tabs + '<p class="my-note">' + esc(t('my.note')) + '</p>' + listHtml + '</div>';
+    body.scrollTop = prevScroll;
+  }
+
+  function openMy(tab) {
+    if (tab) myTab = tab;
+    renderMy();
+    openSheet('my');
+  }
+
+  function cancelBooking(id) {
+    var key = 'tvi.booking.' + id;
+    var raw = lsGet(key, null);
+    if (!raw) return;
+    var rec;
+    try { rec = JSON.parse(raw); } catch (e) { return; }
+    if (!rec || rec.status !== 'received') return;
+    rec.status = 'cancelled';
+    rec.cancelledAt = new Date().toISOString();
+    lsSet(key, JSON.stringify(rec));
+    renderMy();
+    updateBadges();
+    toast(t('my.cancelToast'));
+  }
+
+  function updateBadges() {
+    var n = listRecords('tvi.booking.').filter(function (r) { return r.status === 'received'; }).length +
+      listRecords('tvi.inquiry.').filter(function (r) { return r.status === 'received'; }).length +
+      listRecords('tvi.cs.').length;
+    $$('.js-count').forEach(function (el) {
+      el.textContent = String(n);
+      el.hidden = n === 0;
+    });
+  }
+
+  function toast(msg) {
+    var el = $('#toast');
+    if (!el) return;
+    el.textContent = msg;
+    el.classList.add('show');
+    if (toastTimer) window.clearTimeout(toastTimer);
+    toastTimer = window.setTimeout(function () { el.classList.remove('show'); }, 2600);
+  }
+
+  /* ---------------- overlay ---------------- */
+  function openSheet(which) {
+    var ov = which === 'detail' ? $('#overlayDetail') : $('#overlayMy');
+    if (openOverlay && openOverlay !== ov) {
+      openOverlay.classList.remove('open');
+      openOverlay.setAttribute('aria-hidden', 'true');
+    } else if (!openOverlay) {
+      lastFocus = document.activeElement;
+    }
+    ov.classList.add('open');
+    ov.setAttribute('aria-hidden', 'false');
+    document.body.classList.add('locked');
+    openOverlay = ov;
+    var sheet = ov.querySelector('.sheet');
+    window.setTimeout(function () {
+      try { sheet.focus({ preventScroll: true }); } catch (e) {}
+    }, 60);
+  }
+  function closeSheet(ov) {
+    ov = ov || openOverlay;
+    if (!ov) return;
+    ov.classList.remove('open');
+    ov.setAttribute('aria-hidden', 'true');
+    if (openOverlay === ov) openOverlay = null;
+    if (!openOverlay) {
+      document.body.classList.remove('locked');
+      if (lastFocus && lastFocus.focus) { try { lastFocus.focus({ preventScroll: true }); } catch (e) {} }
+      lastFocus = null;
+    }
+  }
+  function anySheetOpen() { return !!openOverlay; }
+
+  /* ---------------- init ---------------- */
+  function init() {
+    var savedLang = lsGet('tvi.lang', DEFAULT_LANG);
+    if (STR[savedLang]) lang = savedLang;
+    var savedTab = ssGet('tvi.tab', 'all');
+    if (['all', 'kfood', 'myeongin', 'vip'].indexOf(savedTab) > -1) filter = savedTab;
+
+    applyI18n();
+    setFilter(filter);
+    renderFaq();
+    renderCsRecent();
+    updateBadges();
+
+    /* email links: wired at runtime so the hosted site opens the visitor's mail app */
+    $$('a[data-mail-link]').forEach(function (a) {
+      var addr = a.getAttribute('data-mail-link');
+      var subj = a.getAttribute('data-mail-subject') || 'tvi트비 · Korea Inbound inquiry';
+      a.setAttribute('href', 'mailto:' + addr + '?subject=' + encodeURIComponent(subj));
+    });
+
+    /* header scroll state */
+    var header = $('#siteHeader');
+    function onScroll() {
+      var y = window.pageYOffset || document.documentElement.scrollTop || 0;
+      if (header) header.classList.toggle('scrolled', y > 8);
+    }
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+
+    /* language toggle */
+    $$('[data-lang-btn]').forEach(function (b) {
+      b.addEventListener('click', function () { setLang(b.getAttribute('data-lang-btn')); });
+    });
+
+    /* filter tabs */
+    $$('.tab').forEach(function (b) {
+      b.addEventListener('click', function () { setFilter(b.getAttribute('data-filter')); });
+    });
+
+    /* desktop nav category shortcuts */
+    $$('.nav a[data-nav]').forEach(function (a) {
+      a.addEventListener('click', function () { setFilter(a.getAttribute('data-nav')); });
+    });
+
+    /* cards */
+    var cards = $('#cards');
+    if (cards) {
+      cards.addEventListener('click', function (e) {
+        var c = e.target.closest('[data-product]');
+        if (c) openDetail(c.getAttribute('data-product'));
+      });
+    }
+
+    /* FAQ toggle */
+    var faqList = $('#faqList');
+    if (faqList) {
+      faqList.addEventListener('click', function (e) {
+        var btn = e.target.closest('.faq-q');
+        if (!btn) return;
+        var item = btn.closest('.faq-item');
+        var i = item.getAttribute('data-faq');
+        var isOpen = item.classList.toggle('open');
+        btn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+        if (isOpen) openFaq[i] = true; else delete openFaq[i];
+      });
+    }
+
+    /* open-my triggers (header / dock / cs result) */
+    document.addEventListener('click', function (e) {
+      var om = e.target.closest ? e.target.closest('[data-action="open-my"]') : null;
+      if (om) { openMy('bookings'); return; }
+      var ocs = e.target.closest ? e.target.closest('[data-act="open-my-cs"]') : null;
+      if (ocs) { openMy('cs'); return; }
+      var cl = e.target.closest ? e.target.closest('[data-close]') : null;
+      if (cl && openOverlay) closeSheet();
+    });
+
+    /* detail body interactions */
+    var detailBody = $('#detailBody');
+    if (detailBody) {
+      detailBody.addEventListener('click', function (e) {
+        if (!detail) return;
+        var th = e.target.closest('[data-gidx]');
+        if (th) { detail.gIdx = +th.getAttribute('data-gidx'); updateGallery(); return; }
+
+        var chip = e.target.closest('[data-date]');
+        if (chip) {
+          detail.date = chip.getAttribute('data-date');
+          $$('.date-chip', detailBody).forEach(function (c) {
+            c.setAttribute('aria-pressed', c === chip ? 'true' : 'false');
+          });
+          setErr($('#dForm'), 'date', '');
+          updateTotal(true);
+          return;
+        }
+
+        var step = e.target.closest('[data-step]');
+        if (step) {
+          var p = prodById(detail.id);
+          var min = p.type === 'booking' ? HARIM_MIN : 1;
+          var max = p.type === 'booking' ? HARIM_MAX : INQ_MAX;
+          var d = +step.getAttribute('data-step');
+          detail.count = Math.max(min, Math.min(max, detail.count + d));
+          var out = $('#dCount');
+          if (out) out.textContent = detail.count;
+          $$('.stepper button', detailBody).forEach(function (b) {
+            var dd = +b.getAttribute('data-step');
+            b.disabled = (dd < 0 && detail.count <= min) || (dd > 0 && detail.count >= max);
+          });
+          updateTotal(true);
+          return;
+        }
+
+        var act = e.target.closest('[data-act]');
+        if (!act) return;
+        var a = act.getAttribute('data-act');
+        if (a === 'open-my') {
+          var tab = act.getAttribute('data-tab') || 'bookings';
+          closeSheet($('#overlayDetail'));
+          window.setTimeout(function () { openMy(tab); }, 40);
+        } else if (a === 'dismiss-success') {
+          detail.result = null;
+          renderFormResult();
+          var sec = $('#dFormSec');
+          if (sec) { try { sec.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (err) {} }
+        }
+      });
+
+      detailBody.addEventListener('submit', function (e) {
+        if (e.target && e.target.id === 'dForm') handleDetailSubmit(e);
+      });
+
+      function clearFieldErr(e) {
+        var f = e.target.closest ? e.target.closest('.field') : null;
+        if (f && f.classList.contains('invalid')) {
+          f.classList.remove('invalid');
+          var er = f.querySelector('.field-err');
+          if (er) er.textContent = '';
+        }
+      }
+      detailBody.addEventListener('input', clearFieldErr);
+      detailBody.addEventListener('change', clearFieldErr);
+    }
+
+    /* my body interactions */
+    var myBody = $('#myBody');
+    if (myBody) {
+      myBody.addEventListener('click', function (e) {
+        var tab = e.target.closest('[data-mytab]');
+        if (tab) { myTab = tab.getAttribute('data-mytab'); renderMy(); return; }
+        var act = e.target.closest('[data-act]');
+        if (!act) return;
+        var a = act.getAttribute('data-act');
+        if (a === 'ask-cancel') {
+          var rec = act.closest('.rec');
+          if (!rec) return;
+          var conf = rec.querySelector('.confirm');
+          var acts = rec.querySelector('.rec-actions');
+          if (conf) conf.hidden = false;
+          if (acts) acts.hidden = true;
+          if (conf) { var y = conf.querySelector('[data-act="cancel-yes"]'); if (y) y.focus(); }
+        } else if (a === 'cancel-no') {
+          var rec2 = act.closest('.rec');
+          if (!rec2) return;
+          var conf2 = rec2.querySelector('.confirm');
+          var acts2 = rec2.querySelector('.rec-actions');
+          if (conf2) conf2.hidden = true;
+          if (acts2) acts2.hidden = false;
+          var ask = rec2.querySelector('[data-act="ask-cancel"]');
+          if (ask) ask.focus();
+        } else if (a === 'cancel-yes') {
+          cancelBooking(act.getAttribute('data-id'));
+        } else if (a === 'go-programs') {
+          closeSheet();
+          window.setTimeout(function () {
+            var el = document.getElementById('programs');
+            if (el) { try { el.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (err) { el.scrollIntoView(); } }
+          }, 100);
+        }
+      });
+    }
+
+    /* CS form */
+    var csForm = $('#csForm');
+    if (csForm) {
+      csForm.addEventListener('submit', handleCsSubmit);
+      function clearFieldErr2(e) {
+        var f = e.target.closest ? e.target.closest('.field') : null;
+        if (f && f.classList.contains('invalid')) {
+          f.classList.remove('invalid');
+          var er = f.querySelector('.field-err');
+          if (er) er.textContent = '';
+        }
+      }
+      csForm.addEventListener('input', clearFieldErr2);
+      csForm.addEventListener('change', clearFieldErr2);
+    }
+
+    /* keyboard: Esc close, Tab focus trap */
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' || e.key === 'Esc') {
+        if (anySheetOpen()) { e.preventDefault(); closeSheet(); }
+        return;
+      }
+      if (e.key === 'Tab' && openOverlay) {
+        var sheet = openOverlay.querySelector('.sheet');
+        var f = $$('a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])', sheet)
+          .filter(function (el) { return el.offsetParent !== null; });
+        if (!f.length) { e.preventDefault(); sheet.focus(); return; }
+        var first = f[0], last = f[f.length - 1];
+        if (e.shiftKey && (document.activeElement === first || document.activeElement === sheet)) { e.preventDefault(); last.focus(); }
+        else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+      }
+    });
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+  else init();
+})();
