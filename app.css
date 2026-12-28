@@ -985,3 +985,7 @@ html[data-lang="es"] .hero h1 { font-size: clamp(29px, 4.5vw, 48px); line-height
 .cv-links { display: flex; flex-wrap: wrap; gap: 8px; }
 .cv-links .btn { flex: 1 1 auto; }
 .cv-chan { align-self: stretch; }
+
+/* video iframe is only interactive once the YouTube player is actually playing; poster + play link stay until then */
+.vframe .viframe { pointer-events: none; }
+.vframe.vf-loaded .viframe { pointer-events: auto; }

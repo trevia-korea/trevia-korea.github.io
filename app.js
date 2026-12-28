@@ -390,22 +390,52 @@
     openSheet('image');
   }
 
-  /* ---------------- videos: upgrade poster frames to YouTube embeds ---------------- */
+  /* ---------------- videos: poster + YouTube embed (reveal only once the player really starts) ---------------- */
   function initVideos() {
     if (!/^https?:$/.test(window.location.protocol)) return;
-    $$('.vframe[data-video]').forEach(function (f) {
+    var pending = [];
+    $$('.vframe[data-video]').forEach(function (f, i) {
       var id = f.getAttribute('data-video');
       if (!id || f.querySelector('iframe')) return;
       var ifr = document.createElement('iframe');
       ifr.className = 'viframe';
-      ifr.setAttribute('src', 'https://www.youtube-nocookie.com/embed/' + id + '?autoplay=1&mute=1&loop=1&playlist=' + id + '&controls=1&rel=0&playsinline=1&modestbranding=1');
+      var q = 'autoplay=1&mute=1&loop=1&playlist=' + id + '&controls=1&rel=0&playsinline=1&modestbranding=1&enablejsapi=1';
+      try { q += '&origin=' + encodeURIComponent(window.location.origin); } catch (e) {}
+      ifr.setAttribute('src', 'https://www.youtube-nocookie.com/embed/' + id + '?' + q);
       ifr.setAttribute('title', 'tvi트비 YouTube');
       ifr.setAttribute('allow', 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share');
       ifr.setAttribute('allowfullscreen', '');
       ifr.setAttribute('loading', f.hasAttribute('data-video-lazy') ? 'lazy' : 'eager');
       ifr.setAttribute('referrerpolicy', 'strict-origin-when-cross-origin');
-      ifr.addEventListener('load', function () { f.classList.add('vf-loaded'); });
       f.appendChild(ifr);
+      pending.push({ frame: f, iframe: ifr, id: 'tviyt' + i });
+    });
+    if (!pending.length) return;
+    var timer = window.setInterval(function () {
+      if (!pending.length) { window.clearInterval(timer); return; }
+      pending.forEach(function (p) {
+        try { p.iframe.contentWindow.postMessage(JSON.stringify({ event: 'listening', id: p.id, channel: 'widget' }), '*'); } catch (e) {}
+      });
+    }, 1200);
+    window.addEventListener('message', function (e) {
+      if (!e.origin || e.origin.indexOf('youtube') < 0) return;
+      var d = e.data;
+      if (typeof d === 'string') { try { d = JSON.parse(d); } catch (err) { return; } }
+      if (!d || typeof d !== 'object') return;
+      var playing = false;
+      if (d.event === 'infoDelivery' && d.info) {
+        if (d.info.playerState === 1 || (d.info.currentTime || 0) > 0.2) playing = true;
+      }
+      if (!playing) return;
+      var matched = false;
+      pending = pending.filter(function (p) {
+        if (d.id && p.id !== d.id) return true;
+        p.frame.classList.add('vf-loaded');
+        matched = true;
+        return false;
+      });
+      if (!matched) pending.forEach(function (p) { p.frame.classList.add('vf-loaded'); });
+      if (!pending.length) window.clearInterval(timer);
     });
   }
 
