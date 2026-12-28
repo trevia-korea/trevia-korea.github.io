@@ -24,6 +24,7 @@ window.TVI_DATA = (function () {
       'nav.programs': 'Programs',
       'nav.myeongin': 'Artisans Road',
       'nav.vip': 'VIP Concierge',
+      'nav.goods': 'Goods',
       'nav.support': 'Support',
       'nav.my': 'My requests',
       'lang.aria': 'Language',
@@ -97,6 +98,33 @@ window.TVI_DATA = (function () {
 
       'common.close': 'Close',
       'common.required': 'Required',
+
+      'guides.title': 'Meet our guides & mascots',
+      'guides.sub': 'tvi트비 travels with an AI narrator and two mascots — Daon, Pyobi and Kkabi. They lead every tour, explain what you are seeing, and bring a little humour along the way.',
+      'guides.daon.name': 'Daon',
+      'guides.daon.role': 'AI Narrator & Guide',
+      'guides.daon.desc': 'The voice and face of tvi트비 — an AI narrator who introduces Korea’s flavours, artisans and night views.',
+      'guides.pyobi.name': 'Pyobi',
+      'guides.pyobi.role': 'Mascot · Black Panther',
+      'guides.pyobi.desc': 'A cheerful black panther with the Big Dipper on his side — a snack-loving explorer who turns every stop into an adventure.',
+      'guides.kkabi.name': 'Kkabi',
+      'guides.kkabi.role': 'Mascot · Magpie',
+      'guides.kkabi.desc': 'A sharp-witted magpie who knows every route and every fact — the crew’s walking guidebook and reality check.',
+      'guides.lineupAlt': 'The tvi트비 crew — Pyobi, Kkabi and Daon in hanbok and travel looks',
+      'guides.lineupCap': 'Pyobi, Kkabi and Daon — in hanbok for the K-Master Artisans Road and in travel wear for the K-Food tour.',
+
+      'goods.title': 'Official Goods',
+      'goods.sub': 'Character goods of Pyobi and Kkabi, and the tvi트비 crest — small keepsakes of your Korea trip. Pre-order or ask us for a quote.',
+      'goods.tag': 'Inquire / Pre-order',
+      'goods.cta': 'Details',
+      'goods.specTitle': 'Proposed specification',
+      'goods.notice': 'Price is confirmed with your order — this is a pre-order inquiry, and no payment is taken on this page. Tell us the item, quantity and delivery country, and our team replies within 24 hours (KST).',
+      'goods.kakaoBtn': 'Ask on KakaoTalk',
+      'goods.mailBtn': 'Inquire by email',
+      'goods.mailSubject': 'tvi트비 · Official goods inquiry',
+      'goods.mailBody': 'Hello tvi트비 team,\n\nI would like to inquire about / pre-order: {item}\n\n- Quantity:\n- Delivery country:\n\nThank you.',
+      'goods.bannerTitle': 'Pre-order & group inquiries',
+      'goods.bannerSub': 'Keepsakes for K-Food tour students, welcome kits for K-Master Road groups, or a single souvenir — message us on KakaoTalk or by email and we will confirm availability and price.',
 
       'footer.desc': 'Korea inbound by TREVIA Co., Ltd. (Est. 2011) — K-Food factory & media tours, Iksan heritage & artisan road, and VIP & embassy private concierge for international guests.',
       'footer.phone': 'International line · TREVIA Co., Ltd.',
@@ -220,6 +248,7 @@ window.TVI_DATA = (function () {
       'nav.programs': 'プログラム',
       'nav.myeongin': 'K-名人ロード',
       'nav.vip': 'VIPコンシェルジュ',
+      'nav.goods': 'グッズ',
       'nav.support': 'サポート',
       'nav.my': 'お申込み',
       'lang.aria': '言語',
@@ -293,6 +322,33 @@ window.TVI_DATA = (function () {
 
       'common.close': '閉じる',
       'common.required': '必須',
+
+      'guides.title': 'ガイド＆マスコット紹介',
+      'guides.sub': 'tvi트비 の旅には、AIナレーターのダオンと2匹のマスコット、ピョビ・カビが同行します。ツアーを案内し、見どころを伝え、ちょっとした笑いも添えてくれます。',
+      'guides.daon.name': 'ダオン',
+      'guides.daon.role': 'AIナレーター・ガイド',
+      'guides.daon.desc': 'tvi트비 の声と顔。韓国の食、職人、夜景を紹介するAIナレーターです。',
+      'guides.pyobi.name': 'ピョビ',
+      'guides.pyobi.role': 'マスコット · クロヒョウ',
+      'guides.pyobi.desc': '北斗七星が目印の元気なクロヒョウ。おやつ大好きな冒険家で、立ち寄る場所すべてを冒険に変えます。',
+      'guides.kkabi.name': 'カビ',
+      'guides.kkabi.role': 'マスコット · カササギ',
+      'guides.kkabi.desc': '抜け目のないカササギ。ルートも情報も知り尽くした、一行の歩くガイドブック兼ツッコミ役です。',
+      'guides.lineupAlt': 'tvi트비 クルー — ピョビ、カビ、そして韓服と旅姿のダオン',
+      'guides.lineupCap': 'ピョビ、カビ、ダオン。K-名人ロードでは韓服、Kフードツアーでは旅装で登場します。',
+
+      'goods.title': 'オフィシャルグッズ',
+      'goods.sub': 'ピョビ・カビのキャラクターグッズと tvi트비 クレスト。韓国の旅の小さな記念に。ご予約・お見積りはお気軽にお問い合わせください。',
+      'goods.tag': 'お問い合わせ / 予約',
+      'goods.cta': '詳細',
+      'goods.specTitle': '仕様（案）',
+      'goods.notice': '価格はご注文時に確定します。このページは予約・お問い合わせのみで、決済は発生しません。商品名・数量・お届け先の国をご記入いただければ、24時間以内（KST）に担当者よりご連絡します。',
+      'goods.kakaoBtn': 'KakaoTalkで問い合わせ',
+      'goods.mailBtn': 'メールで問い合わせ',
+      'goods.mailSubject': 'tvi트비 · オフィシャルグッズのお問い合わせ',
+      'goods.mailBody': 'tvi트비 チームのみなさま\n\n以下について問い合わせ・予約を希望します：{item}\n\n- 数量：\n- お届け先の国：\n\nよろしくお願いいたします。',
+      'goods.bannerTitle': 'ご予約・団体のお問い合わせ',
+      'goods.bannerSub': 'Kフードツアーに参加する学生への記念品、K-名人ロード団体向けのウェルカムキット、ひとつだけの記念品まで。KakaoTalkまたはメールでご連絡ください。在庫と価格を確認してご案内します。',
 
       'footer.desc': '(株)トレビア（2011年設立）の韓国インバウンドブランド。海外からのお客様へ、Kフード 工場・メディアツアー、益山の歴史と伝統職人のロード、VIP・大使館プライベートコンシェルジュをご案内します。',
       'footer.phone': '国際電話 · (株)トレビア',
@@ -416,6 +472,7 @@ window.TVI_DATA = (function () {
       'nav.programs': '行程项目',
       'nav.myeongin': 'K-名人之路',
       'nav.vip': 'VIP 礼宾',
+      'nav.goods': '周边',
       'nav.support': '客服中心',
       'nav.my': '我的申请',
       'lang.aria': '语言',
@@ -489,6 +546,33 @@ window.TVI_DATA = (function () {
 
       'common.close': '关闭',
       'common.required': '必填',
+
+      'guides.title': '认识我们的向导与吉祥物',
+      'guides.sub': 'tvi트비 的旅程由 AI 解说员 Daon 和两位吉祥物 Pyobi、Kkabi 陪伴。他们带领每一项行程，讲解沿途见闻，也带来一点小小的幽默。',
+      'guides.daon.name': 'Daon',
+      'guides.daon.role': 'AI 解说员 · 向导',
+      'guides.daon.desc': 'tvi트비 的声音与面孔——介绍韩国美食、匠人与夜景的 AI 解说员。',
+      'guides.pyobi.name': 'Pyobi',
+      'guides.pyobi.role': '吉祥物 · 黑豹',
+      'guides.pyobi.desc': '身上带着北斗七星的快乐黑豹——爱吃零食的小探险家，把每一站都变成冒险。',
+      'guides.kkabi.name': 'Kkabi',
+      'guides.kkabi.role': '吉祥物 · 喜鹊',
+      'guides.kkabi.desc': '机灵的喜鹊，熟知每一条路线和每一个知识点——团队里的活体指南与冷静担当。',
+      'guides.lineupAlt': 'tvi트비 伙伴 — Pyobi、Kkabi，以及韩服与旅行装扮的 Daon',
+      'guides.lineupCap': 'Pyobi、Kkabi 与 Daon——K-名人之路着韩服，K-Food 之旅换旅行装。',
+
+      'goods.title': '官方周边',
+      'goods.sub': 'Pyobi 与 Kkabi 的角色周边，以及 tvi트비 徽标——为您的韩国之旅留下小小纪念。欢迎预订或向我们询价。',
+      'goods.tag': '咨询 / 预订',
+      'goods.cta': '详情',
+      'goods.specTitle': '规格（方案）',
+      'goods.notice': '价格以下单时确认为准——本页仅为预订咨询，不产生支付。请告知商品、数量与配送国家，我们将在24小时内（KST）回复。',
+      'goods.kakaoBtn': '通过 KakaoTalk 咨询',
+      'goods.mailBtn': '通过邮箱咨询',
+      'goods.mailSubject': 'tvi트비 · 官方周边咨询',
+      'goods.mailBody': 'tvi트비 团队您好，\n\n我想咨询／预订：{item}\n\n- 数量：\n- 配送国家：\n\n谢谢。',
+      'goods.bannerTitle': '预订与团体咨询',
+      'goods.bannerSub': '无论是给参加 K-Food 之旅学生的纪念品、K-名人之路团体的欢迎礼包，还是单独一件留念，都欢迎通过 KakaoTalk 或邮箱联系我们，我们会确认库存与价格。',
 
       'footer.desc': 'TREVIA 股份有限公司（2011年创立）的韩国入境游品牌。为海外客人提供 K-Food 工厂与媒体之旅、益山历史与传统匠人之路，以及 VIP 与使馆私人礼宾服务。',
       'footer.phone': '国际电话 · TREVIA 股份有限公司',
@@ -612,6 +696,7 @@ window.TVI_DATA = (function () {
       'nav.programs': '프로그램',
       'nav.myeongin': 'K-명인로드',
       'nav.vip': 'VIP 컨시어지',
+      'nav.goods': '굿즈',
       'nav.support': '고객센터',
       'nav.my': '내 신청',
       'lang.aria': '언어 선택',
@@ -685,6 +770,33 @@ window.TVI_DATA = (function () {
 
       'common.close': '닫기',
       'common.required': '필수',
+
+      'guides.title': '가이드 & 마스코트를 소개합니다',
+      'guides.sub': 'tvi트비의 여행에는 AI 내레이터 다온과 마스코트 표비·까비가 함께합니다. 모든 투어를 안내하고, 보이는 것을 설명하며, 한 줄 웃음도 더합니다.',
+      'guides.daon.name': '다온',
+      'guides.daon.role': 'AI 내레이터 · 가이드',
+      'guides.daon.desc': 'tvi트비의 목소리이자 얼굴. 한국의 맛과 장인, 야경을 소개하는 AI 내레이터입니다.',
+      'guides.pyobi.name': '표비',
+      'guides.pyobi.role': '마스코트 · 흑표범',
+      'guides.pyobi.desc': '옆구리에 북두칠성을 품은 씩씩한 흑표범. 간식을 좋아하는 탐험가로, 어느 곳에 서도 모험으로 바꿉니다.',
+      'guides.kkabi.name': '까비',
+      'guides.kkabi.role': '마스코트 · 까치',
+      'guides.kkabi.desc': '길도 정보도 꿰고 있는 똑똑한 까치. 일행의 걸어 다니는 안내서이자 현실 태클 담당입니다.',
+      'guides.lineupAlt': 'tvi트비 크루 — 표비, 까비, 한복 차림과 여행 차림의 다온',
+      'guides.lineupCap': '표비, 까비, 다온. K-명인로드에서는 한복으로, K-푸드 투어에서는 여행 차림으로 등장합니다.',
+
+      'goods.title': '공식 굿즈',
+      'goods.sub': '표비·까비 캐릭터 굿즈와 tvi트비 크레스트. 한국 여행의 작은 기념품입니다. 예약·견적 문의를 받고 있습니다.',
+      'goods.tag': '문의 / 예약',
+      'goods.cta': '자세히',
+      'goods.specTitle': '사양 (안)',
+      'goods.notice': '가격은 주문 시 확정됩니다. 이 페이지는 예약 문의만 받으며 결제는 이루어지지 않습니다. 상품, 수량, 받으실 국가를 알려 주시면 24시간(KST) 이내에 답변드립니다.',
+      'goods.kakaoBtn': '카카오톡으로 문의하기',
+      'goods.mailBtn': '이메일로 문의하기',
+      'goods.mailSubject': 'tvi트비 · 공식 굿즈 문의',
+      'goods.mailBody': 'tvi트비 담당자님,\n\n다음 상품을 문의·예약하고 싶습니다: {item}\n\n- 수량:\n- 받으실 국가:\n\n감사합니다.',
+      'goods.bannerTitle': '예약 · 단체 문의',
+      'goods.bannerSub': 'K-푸드 투어에 참여하는 학생 기념품, K-명인로드 단체 웰컴 키트, 하나만의 기념품까지. 카카오톡이나 이메일로 연락 주시면 재고와 가격을 확인해 안내드립니다.',
 
       'footer.desc': '(주)트레비아(2011년 설립)의 한국 인바운드 브랜드. 해외 고객을 위해 K-푸드 공장·미디어 투어, 익산 역사·전통장인 로드, VIP·대사관 프라이빗 컨시어지를 안내합니다.',
       'footer.phone': '국제 전화 · (주)트레비아',
@@ -802,6 +914,209 @@ window.TVI_DATA = (function () {
     }
   };
 
+  /* ---------------- Official goods (Pyobi & Kkabi character goods · tvi트비 crest) ---------------- */
+  /* Pre-order / inquiry only — no confirmed prices are published. */
+  var GOODS = [
+    {
+      id: 'keyring', img: 'assets/goods-keyring.webp',
+      i18n: {
+        en: {
+          cat: 'Keyring set',
+          name: 'Pyobi & Kkabi Acrylic Keyring Set',
+          desc: 'Two transparent acrylic keyrings — Pyobi and Kkabi — each die-cut around the character, with a silver split ring and short chain.',
+          alt: 'Pyobi and Kkabi acrylic keyrings with silver rings and chains',
+          specs: [['Material', 'Transparent acrylic 3 mm · silver split ring + short chain'], ['Size', 'Approx. 50 × 50 mm each'], ['Set', '2 designs — Pyobi, Kkabi · clear OPP sleeve']]
+        },
+        ja: {
+          cat: 'キーホルダーセット',
+          name: 'ピョビ・カビ アクリルキーホルダー 2種セット',
+          desc: 'ピョビとカビの透明アクリルキーホルダー2種。キャラクターの形にダイカットし、シルバーのナスカンとショートチェーンを付けています。',
+          alt: 'シルバーのリングとチェーンが付いたピョビ・カビのアクリルキーホルダー',
+          specs: [['素材', '透明アクリル3mm · シルバーのナスカン＋ショートチェーン'], ['サイズ', '各約50 × 50mm'], ['セット内容', '2種（ピョビ・カビ）· OPP袋入り']]
+        },
+        zh: {
+          cat: '钥匙扣套装',
+          name: 'Pyobi 与 Kkabi 亚克力钥匙扣（2 款套装）',
+          desc: 'Pyobi 与 Kkabi 两款透明亚克力钥匙扣，沿角色轮廓模切，配银色开口环与短链。',
+          alt: '配银色环与链条的 Pyobi、Kkabi 亚克力钥匙扣',
+          specs: [['材质', '3 mm 透明亚克力 · 银色开口环与短链'], ['尺寸', '每款约 50 × 50 mm'], ['套装', '2 款 — Pyobi、Kkabi · OPP 透明袋包装']]
+        },
+        ko: {
+          cat: '키링 세트',
+          name: '표비·까비 아크릴 키링 2종 세트',
+          desc: '표비와 까비, 투명 아크릴 키링 2종. 캐릭터 외곽을 따라 다이컷하고 실버 분할링과 숏체인을 달았습니다.',
+          alt: '실버 링과 체인이 달린 표비·까비 아크릴 키링',
+          specs: [['재질', '투명 아크릴 3mm · 실버 분할링 + 숏체인'], ['크기', '각 약 50 × 50 mm'], ['구성', '2종 — 표비, 까비 · OPP 개별 포장']]
+        }
+      }
+    },
+    {
+      id: 'ecobag-mug', img: 'assets/goods-ecobag-mug.webp',
+      i18n: {
+        en: {
+          cat: 'Eco bag & mug',
+          name: 'Deep Forest Eco Bag & Cream Mug Set',
+          desc: 'A deep forest green canvas tote printed with Pyobi, Kkabi and the cream crest, paired with a cream ceramic mug bearing the same crest.',
+          alt: 'Deep forest green eco bag with Pyobi and Kkabi, beside a cream mug',
+          specs: [['Eco bag', '12 oz canvas · approx. 370 × 380 mm · deep forest green'], ['Mug', '350 ml cream ceramic · deep forest crest · 8 × 8 cm print'], ['Set', 'Eco bag + mug']]
+        },
+        ja: {
+          cat: 'エコバッグ＆マグ',
+          name: 'ディープフォレスト エコバッグ＆クリーム マグカップ セット',
+          desc: 'ディープフォレストのキャンバス エコバッグにピョビ・カビとクリーム色のクレストをプリント。同じクレストをあしらったクリーム色のセラミック マグカップをセットにしました。',
+          alt: 'ピョビとカビがプリントされたディープフォレストのエコバッグとクリーム色のマグカップ',
+          specs: [['エコバッグ', '12ozキャンバス · 約370 × 380mm · ディープフォレスト'], ['マグカップ', '350ml クリーム色セラミック · ディープフォレスト クレスト · 約8 × 8cm印刷'], ['セット', 'エコバッグ＋マグカップ']]
+        },
+        zh: {
+          cat: '环保袋与马克杯',
+          name: '深森林绿环保袋与奶油色马克杯套装',
+          desc: '深森林绿帆布环保袋印有 Pyobi、Kkabi 与奶油色徽标，搭配同款徽标的奶油色陶瓷马克杯。',
+          alt: '印有 Pyobi、Kkabi 的深森林绿环保袋与奶油色马克杯',
+          specs: [['环保袋', '12 oz 帆布 · 约 370 × 380 mm · 深森林绿'], ['马克杯', '350 ml 奶油色陶瓷 · 深森林徽标 · 8 × 8 cm 印制'], ['套装', '环保袋 + 马克杯']]
+        },
+        ko: {
+          cat: '에코백 & 머그컵',
+          name: '딥 포레스트 에코백 & 크림 머그컵 세트',
+          desc: '딥 포레스트 캔버스 에코백에 표비·까비와 크림 크레스트를 프린트하고, 같은 크레스트를 담은 크림 세라믹 머그컵을 세트로 묶었습니다.',
+          alt: '표비·까비가 프린트된 딥 포레스트 에코백과 크림 머그컵',
+          specs: [['에코백', '12oz 캔버스 · 약 370 × 380 mm · 딥 포레스트'], ['머그컵', '350ml 크림 세라믹 · 딥 포레스트 크레스트 · 8 × 8 cm 인쇄'], ['세트', '에코백 + 머그컵']]
+        }
+      }
+    },
+    {
+      id: 'stickers', img: 'assets/goods-stickers.webp',
+      i18n: {
+        en: {
+          cat: 'Sticker sheet',
+          name: 'Pyobi & Kkabi Die-cut Sticker Sheet — 8 designs',
+          desc: 'Eight matte vinyl stickers on one A5 sheet — Pyobi and Kkabi travelling, eating chicken and tteokbokki, peeking over a hanok roof, and the tvi트비 crest.',
+          alt: 'Sheet of eight die-cut Pyobi and Kkabi stickers',
+          specs: [['Sheet', 'A5 (148 × 210 mm) · 8 die-cut stickers'], ['Finish', 'Matte vinyl · 2–3 mm white border'], ['Designs', 'Travel · K-food · tvi트비 crest']]
+        },
+        ja: {
+          cat: 'ステッカーシート',
+          name: 'ピョビ・カビ ダイカットステッカーシート 8種',
+          desc: 'A5シート1枚に8種類のマットビニールステッカー。旅をするピョビとカビ、チキンやトッポッキを食べる姿、韓屋の屋根からのぞく2匹、そして tvi트비 クレスト。',
+          alt: 'ピョビとカビのダイカットステッカー8種が並ぶシート',
+          specs: [['サイズ', 'A5（148 × 210mm）· ダイカットステッカー8種'], ['仕上げ', 'マットビニール · 白フチ2〜3mm'], ['デザイン', '旅 · Kフード · tvi트비 クレスト']]
+        },
+        zh: {
+          cat: '贴纸套装',
+          name: 'Pyobi 与 Kkabi 模切贴纸套装（8 款）',
+          desc: '一张 A5 贴纸含 8 款哑光乙烯基贴纸——旅途中、吃炸鸡与炒年糕、从韩屋屋顶探头张望的 Pyobi 和 Kkabi，以及 tvi트비 徽标。',
+          alt: '含 8 款 Pyobi 与 Kkabi 模切贴纸的贴纸页',
+          specs: [['尺寸', 'A5（148 × 210 mm）· 8 款模切贴纸'], ['材质', '哑光乙烯基 · 2–3 mm 白边'], ['图案', '旅行 · K-Food · tvi트비 徽标']]
+        },
+        ko: {
+          cat: '스티커 시트',
+          name: '표비·까비 다이컷 스티커 시트 8종',
+          desc: 'A5 한 장에 담긴 무광 비닐 스티커 8종. 여행하는 표비·까비, 치킨과 떡볶이를 먹는 모습, 한옥 지붕 너머로 엿보는 콤비, 그리고 tvi트비 크레스트.',
+          alt: '표비·까비 다이컷 스티커 8종이 담긴 시트',
+          specs: [['시트', 'A5(148 × 210 mm) · 다이컷 스티커 8종'], ['마감', '무광 비닐 · 흰 테두리 2~3 mm'], ['디자인', '여행 · K-푸드 · tvi트비 크레스트']]
+        }
+      }
+    },
+    {
+      id: 'ecobag-t', img: 'assets/goods-ecobag-t.webp',
+      i18n: {
+        en: {
+          cat: 'Mini eco bag',
+          name: 'Mini Eco Bag — T Crest',
+          desc: 'A compact deep forest green bag with a single cream round crest on the front — the quietest way to carry tvi트비.',
+          alt: 'Deep forest mini eco bag with the round T crest',
+          specs: [['Color', 'Deep forest green'], ['Print', 'One-point cream round crest (front)'], ['Style', 'Mini canvas tote · one of three designs']]
+        },
+        ja: {
+          cat: 'ミニ エコバッグ',
+          name: 'ミニ エコバッグ — Tクレスト',
+          desc: 'フロントにクリーム色の円形クレストをひとつだけ。控えめに tvi트비 を持ち歩けるコンパクトなディープフォレストのバッグ。',
+          alt: '円形のTクレストが入ったディープフォレストのミニ エコバッグ',
+          specs: [['カラー', 'ディープフォレスト'], ['プリント', 'クリーム色の円形クレスト 1点（フロント）'], ['タイプ', 'ミニ キャンバス トート · 全3種']]
+        },
+        zh: {
+          cat: '迷你环保袋',
+          name: '迷你环保袋 — T 徽标',
+          desc: '深森林绿小号布袋，正面仅一枚奶油色圆形徽标——最低调地带着 tvi트비 出门。',
+          alt: '印有圆形 T 徽标的深森林绿迷你环保袋',
+          specs: [['颜色', '深森林绿'], ['印花', '奶油色圆形徽标一处（正面）'], ['款式', '迷你帆布托特包 · 共 3 款']]
+        },
+        ko: {
+          cat: '미니 에코백',
+          name: '미니 에코백 — T 크레스트',
+          desc: '앞면에 크림 원형 크레스트 하나만 얹은 콤팩트한 딥 포레스트 가방. 가장 조용하게 tvi트비를 들고 다니는 방법입니다.',
+          alt: '원형 T 크레스트가 들어간 딥 포레스트 미니 에코백',
+          specs: [['컬러', '딥 포레스트'], ['프린트', '크림 원형 크레스트 원포인트 (앞면)'], ['스타일', '미니 캔버스 토트 · 3종 중 1']]
+        }
+      }
+    },
+    {
+      id: 'ecobag-pyobi', img: 'assets/goods-ecobag-pyobi.webp',
+      i18n: {
+        en: {
+          cat: 'Mini eco bag',
+          name: 'Mini Eco Bag — Pyobi',
+          desc: 'Deep forest green bag with a single Pyobi print on the front — the black panther with the cream T on his chest.',
+          alt: 'Deep forest mini eco bag printed with Pyobi',
+          specs: [['Color', 'Deep forest green'], ['Print', 'One-point Pyobi print (front)'], ['Style', 'Mini canvas tote · one of three designs']]
+        },
+        ja: {
+          cat: 'ミニ エコバッグ',
+          name: 'ミニ エコバッグ — ピョビ',
+          desc: 'フロントにピョビをひとりだけプリント。胸にクリーム色のTを抱えたクロヒョウのミニ エコバッグ。',
+          alt: 'ピョビがプリントされたディープフォレストのミニ エコバッグ',
+          specs: [['カラー', 'ディープフォレスト'], ['プリント', 'ピョビ 1点（フロント）'], ['タイプ', 'ミニ キャンバス トート · 全3種']]
+        },
+        zh: {
+          cat: '迷你环保袋',
+          name: '迷你环保袋 — Pyobi',
+          desc: '深森林绿布袋，正面只印一只 Pyobi——胸口带奶油色 T 的黑豹。',
+          alt: '印有 Pyobi 的深森林绿迷你环保袋',
+          specs: [['颜色', '深森林绿'], ['印花', 'Pyobi 一处（正面）'], ['款式', '迷你帆布托特包 · 共 3 款']]
+        },
+        ko: {
+          cat: '미니 에코백',
+          name: '미니 에코백 — 표비',
+          desc: '앞면에 표비 하나만 프린트한 딥 포레스트 가방. 가슴에 크림 T를 얹은 흑표범입니다.',
+          alt: '표비가 프린트된 딥 포레스트 미니 에코백',
+          specs: [['컬러', '딥 포레스트'], ['프린트', '표비 원포인트 (앞면)'], ['스타일', '미니 캔버스 토트 · 3종 중 1']]
+        }
+      }
+    },
+    {
+      id: 'ecobag-kkabi', img: 'assets/goods-ecobag-kkabi.webp',
+      i18n: {
+        en: {
+          cat: 'Mini eco bag',
+          name: 'Mini Eco Bag — Kkabi',
+          desc: 'Deep forest green bag with a single Kkabi print on the front — the magpie with the T on its white chest.',
+          alt: 'Deep forest mini eco bag printed with Kkabi',
+          specs: [['Color', 'Deep forest green'], ['Print', 'One-point Kkabi print (front)'], ['Style', 'Mini canvas tote · one of three designs']]
+        },
+        ja: {
+          cat: 'ミニ エコバッグ',
+          name: 'ミニ エコバッグ — カビ',
+          desc: 'フロントにカビをひとりだけプリント。白い胸にTを抱えたカササギのミニ エコバッグ。',
+          alt: 'カビがプリントされたディープフォレストのミニ エコバッグ',
+          specs: [['カラー', 'ディープフォレスト'], ['プリント', 'カビ 1点（フロント）'], ['タイプ', 'ミニ キャンバス トート · 全3種']]
+        },
+        zh: {
+          cat: '迷你环保袋',
+          name: '迷你环保袋 — Kkabi',
+          desc: '深森林绿布袋，正面只印一只 Kkabi——白色胸口带 T 的喜鹊。',
+          alt: '印有 Kkabi 的深森林绿迷你环保袋',
+          specs: [['颜色', '深森林绿'], ['印花', 'Kkabi 一处（正面）'], ['款式', '迷你帆布托特包 · 共 3 款']]
+        },
+        ko: {
+          cat: '미니 에코백',
+          name: '미니 에코백 — 까비',
+          desc: '앞면에 까비 하나만 프린트한 딥 포레스트 가방. 하얀 가슴에 T를 품은 까치입니다.',
+          alt: '까비가 프린트된 딥 포레스트 미니 에코백',
+          specs: [['컬러', '딥 포레스트'], ['프린트', '까비 원포인트 (앞면)'], ['스타일', '미니 캔버스 토트 · 3종 중 1']]
+        }
+      }
+    }
+  ];
+
   /* ---------------- FAQ for international guests ---------------- */
   var FAQ = [
     {
@@ -891,7 +1206,7 @@ window.TVI_DATA = (function () {
   ];
 
   return {
-    STR: STR, FAQ: FAQ, DATES: DATES, PRICE_HARIM: PRICE_HARIM,
+    STR: STR, FAQ: FAQ, GOODS: GOODS, DATES: DATES, PRICE_HARIM: PRICE_HARIM,
     HARIM_MIN: HARIM_MIN, HARIM_MAX: HARIM_MAX, INQ_MAX: INQ_MAX, DESK_EMAIL: DESK_EMAIL, KAKAO_URL: KAKAO_URL, FORM_ENDPOINT: FORM_ENDPOINT, FORM_KEY: FORM_KEY,
     LANGS: ['en', 'ja', 'zh', 'ko'], DEFAULT_LANG: 'en'
   };

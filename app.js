@@ -5,6 +5,7 @@
   var D = window.TVI_DATA;
   var STR = D.STR, FAQ = D.FAQ, DATES = D.DATES;
   var DATA = window.TVI_PRODUCTS || [];
+  var GOODS = D.GOODS || [];
   var PRICE_HARIM = D.PRICE_HARIM, HARIM_MIN = D.HARIM_MIN, HARIM_MAX = D.HARIM_MAX, INQ_MAX = D.INQ_MAX;
   var DESK_EMAIL = D.DESK_EMAIL || 'all@trevia.co.kr', KAKAO_URL = D.KAKAO_URL || 'https://pf.kakao.com/_xixjNQl', FORM_ENDPOINT = D.FORM_ENDPOINT || '', FORM_KEY = D.FORM_KEY || '';
   var DEFAULT_LANG = D.DEFAULT_LANG || 'en';
@@ -38,6 +39,7 @@
   var lang = 'ko';
   var filter = 'all';
   var detail = null;          // { id, date, count, gIdx, result }
+  var goodsId = null;         // current goods detail id
   var csState = null;         // { rec, delivered }
   var myTab = 'bookings';
   var openFaq = { 0: true };
@@ -159,10 +161,12 @@
     lsSet('tvi.lang', l);
     applyI18n();
     renderCards();
+    renderGoods();
     renderFaq();
     renderCsRecent();
     updateBadges();
     if (openOverlay === $('#overlayMy')) renderMy();
+    if (openOverlay === $('#overlayGoods')) renderGoodsDetail();
     if (detail && detail.result) renderFormResult();
     renderCsResult();
   }
@@ -205,6 +209,67 @@
         '</div>' +
       '</button>';
     }).join('');
+  }
+
+  /* ---------------- official goods ---------------- */
+  function goodById(id) {
+    for (var i = 0; i < GOODS.length; i++) if (GOODS[i].id === id) return GOODS[i];
+    return null;
+  }
+  function gl(g) { return g.i18n[lang] || g.i18n.ko; }
+  function goodsMailHref(L) {
+    var subject = t('goods.mailSubject') + ' — ' + L.name;
+    var body = t('goods.mailBody').replace('{item}', L.name + ' (' + L.cat + ')');
+    return 'mailto:' + DESK_EMAIL + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+  }
+  function renderGoods() {
+    var wrap = $('#goodsGrid');
+    if (!wrap) return;
+    wrap.innerHTML = GOODS.map(function (g) {
+      var L = gl(g);
+      return '<button type="button" class="goods-card" data-goods="' + esc(g.id) + '">' +
+        '<div class="goods-media"><img src="' + esc(g.img) + '" alt="' + esc(L.alt) + '" width="960" height="540" loading="lazy"></div>' +
+        '<div class="goods-body">' +
+          '<span class="goods-cat">' + esc(L.cat) + '</span>' +
+          '<h3 class="goods-name">' + esc(L.name) + '</h3>' +
+          '<p class="goods-desc">' + esc(L.desc) + '</p>' +
+          '<div class="goods-foot">' +
+            '<span class="goods-tag">' + esc(t('goods.tag')) + '</span>' +
+            '<span class="goods-more">' + esc(t('goods.cta')) + ' ' + ICO.arrow + '</span>' +
+          '</div>' +
+        '</div>' +
+      '</button>';
+    }).join('');
+  }
+  function renderGoodsDetail() {
+    var g = goodById(goodsId);
+    if (!g) return;
+    var L = gl(g);
+    var kicker = $('#goodsKicker'), heading = $('#goodsHeading'), body = $('#goodsBody');
+    if (kicker) kicker.textContent = L.cat;
+    if (heading) heading.textContent = L.name;
+    if (!body) return;
+    var rows = (L.specs || []).map(function (r) {
+      return '<div class="fact-row"><dt>' + esc(r[0]) + '</dt><dd>' + esc(r[1]) + '</dd></div>';
+    }).join('');
+    body.innerHTML = '<div class="sheet-body-inner">' +
+      '<div class="g-stage"><img src="' + esc(g.img) + '" alt="' + esc(L.alt) + '"></div>' +
+      '<p class="g-desc">' + esc(L.desc) + '</p>' +
+      '<section class="d-sec"><h3 class="d-sec-title">' + esc(t('goods.specTitle')) + '</h3>' +
+        '<dl class="fact-grid">' + rows + '</dl></section>' +
+      '<div class="note g-note">' + esc(t('goods.notice')) + '</div>' +
+      '<div class="g-actions">' +
+        '<a class="btn btn-kakao" href="' + esc(KAKAO_URL) + '" target="_blank" rel="noopener">' + ICO.kakao + esc(t('goods.kakaoBtn')) + '</a>' +
+        '<a class="btn btn-primary" href="' + esc(goodsMailHref(L)) + '">' + ICO.mail + esc(t('goods.mailBtn')) + '</a>' +
+      '</div>' +
+    '</div>';
+    body.scrollTop = 0;
+  }
+  function openGoods(id) {
+    if (!goodById(id)) return;
+    goodsId = id;
+    renderGoodsDetail();
+    openSheet('goods');
   }
 
   /* ---------------- FAQ ---------------- */
@@ -808,7 +873,7 @@
 
   /* ---------------- overlay ---------------- */
   function openSheet(which) {
-    var ov = which === 'detail' ? $('#overlayDetail') : $('#overlayMy');
+    var ov = which === 'detail' ? $('#overlayDetail') : which === 'goods' ? $('#overlayGoods') : $('#overlayMy');
     if (openOverlay && openOverlay !== ov) {
       openOverlay.classList.remove('open');
       openOverlay.setAttribute('aria-hidden', 'true');
@@ -847,6 +912,7 @@
 
     applyI18n();
     setFilter(filter);
+    renderGoods();
     renderFaq();
     renderCsRecent();
     updateBadges();
@@ -888,6 +954,15 @@
       cards.addEventListener('click', function (e) {
         var c = e.target.closest('[data-product]');
         if (c) openDetail(c.getAttribute('data-product'));
+      });
+    }
+
+    /* official goods cards */
+    var goodsGrid = $('#goodsGrid');
+    if (goodsGrid) {
+      goodsGrid.addEventListener('click', function (e) {
+        var g = e.target.closest('[data-goods]');
+        if (g) openGoods(g.getAttribute('data-goods'));
       });
     }
 
