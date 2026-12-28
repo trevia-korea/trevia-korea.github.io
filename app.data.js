@@ -9,7 +9,8 @@ window.TVI_DATA = (function () {
     '2027-03-03', '2027-03-10', '2027-03-17', '2027-03-24', '2027-03-31',
     '2027-04-07', '2027-04-14', '2027-04-21', '2027-04-28'
   ];
-  var DESK_EMAIL = 'kym7217@naver.com';
+  var DESK_EMAIL = 'all@trevia.co.kr';
+  var KAKAO_URL = 'https://pf.kakao.com/_xixjNQl';
   /* Optional form endpoint (e.g. Formspree / Web3Forms). Leave '' to hand requests over by email. */
   var FORM_ENDPOINT = '';
   /* Optional access key for endpoints that need one (e.g. Web3Forms access_key). */
@@ -62,7 +63,7 @@ window.TVI_DATA = (function () {
       'cs.faqTitle': 'Frequently asked questions',
       'cs.formTitle': '1:1 Inquiry',
       'cs.badge': 'Reply within 24h',
-      'cs.formNote': 'Our multilingual team (English · 日本語 · 中文 · 한국어) reviews every inquiry and replies within 24 hours (KST). For urgent matters, call +82-2-1644-6681 or email kym7217@naver.com.',
+      'cs.formNote': 'Our multilingual team (English · 日本語 · 中文 · 한국어) reviews every inquiry and replies within 24 hours (KST). For urgent matters, call +82-2-1644-6681, email all@trevia.co.kr, or chat on KakaoTalk.',
       'cs.catLabel': 'Topic',
       'cs.cat0': 'Booking · payment',
       'cs.cat1': 'K-Food tour · groups',
@@ -83,7 +84,10 @@ window.TVI_DATA = (function () {
       'cs.phoneLabel': 'International line · TREVIA Co., Ltd.',
       'cs.emailLabel': 'Email',
       'cs.ytLabel': 'tvi트비 on YouTube',
-      'cs.company': 'tvi트비 is the Korea inbound brand of TREVIA Co., Ltd. (Seoul). Phone and email reach the company’s main desk.',
+      'cs.company': 'tvi트비 is the Korea inbound brand of TREVIA Co., Ltd. (Seoul). Phone, email and KakaoTalk reach the company’s main desk.',
+      'cs.kakaoLabel': 'KakaoTalk Inquiry',
+      'cs.kakaoName': 'TREVIA Travel · 트레비아여행사',
+      'cs.kakaoQuick': 'Chat on KakaoTalk',
       'cs.errTitle': 'Please enter a subject.',
       'cs.errContact': 'Please enter an email or phone number.',
       'cs.errBody': 'Please enter your message.',
@@ -98,6 +102,7 @@ window.TVI_DATA = (function () {
       'footer.phone': 'International line · TREVIA Co., Ltd.',
       'footer.email': 'Email',
       'footer.ytSmall': 'Official YouTube channel',
+      'footer.kakao': 'KakaoTalk Inquiry',
       'footer.companyInfo': 'TREVIA Co., Ltd. · CEO Lim Hee-sung · Business Reg. No. 109-86-28731 · 14F-7, Seongwoo Bldg., 49 Mapo-daero, Mapo-gu, Seoul, Korea',
       'footer.disclaimer': 'tvi트비 is the Korea inbound travel brand of TREVIA Co., Ltd. (est. 2011). Prices shown are indicative and are confirmed in your written quotation. No payment is taken on this page: after itinerary confirmation, we send a secure payment link (Visa · Mastercard · JCB · Amex · PayPal) or an official B2G wire-transfer invoice.',
       'footer.pay': 'Payment methods: Visa · Mastercard · JCB · Amex · PayPal · Wire Transfer (B2G)',
@@ -108,6 +113,7 @@ window.TVI_DATA = (function () {
       'dock.support': 'Support',
       'dock.my': 'My requests',
       'dock.call': 'Call',
+      'dock.kakao': 'KakaoTalk',
 
       'my.title': 'My requests & inquiries',
       'my.tabBookings': 'Requests',
@@ -253,7 +259,7 @@ window.TVI_DATA = (function () {
       'cs.faqTitle': 'よくある質問',
       'cs.formTitle': '1:1 お問い合わせ',
       'cs.badge': '24時間以内に返信',
-      'cs.formNote': '英語・日本語・中国語・韓国語の多言語チームがすべてのお問い合わせを確認し、24時間以内（KST）にご返信します。お急ぎの場合は +82-2-1644-6681 または kym7217@naver.com までご連絡ください。',
+      'cs.formNote': '英語・日本語・中国語・韓国語の多言語チームがすべてのお問い合わせを確認し、24時間以内（KST）にご返信します。お急ぎの場合は +82-2-1644-6681、all@trevia.co.kr、または KakaoTalk までご連絡ください。',
       'cs.catLabel': 'お問い合わせ種別',
       'cs.cat0': '予約・決済',
       'cs.cat1': 'Kフードツアー・団体',
@@ -274,7 +280,10 @@ window.TVI_DATA = (function () {
       'cs.phoneLabel': '国際電話 · (株)トレビア',
       'cs.emailLabel': 'メール',
       'cs.ytLabel': 'tvi트비 YouTube',
-      'cs.company': 'tvi트비は(株)トレビア（ソウル）が運営する韓国インバウンドブランドです。電話・メールは会社の代表窓口につながります。',
+      'cs.company': 'tvi트비は(株)トレビア（ソウル）が運営する韓国インバウンドブランドです。電話・メール・KakaoTalkは会社の代表窓口につながります。',
+      'cs.kakaoLabel': 'KakaoTalk お問い合わせ',
+      'cs.kakaoName': 'トレビア旅行 · 트레비아여행사',
+      'cs.kakaoQuick': 'KakaoTalkで相談',
       'cs.errTitle': '件名をご記入ください。',
       'cs.errContact': 'メールアドレスまたは電話番号をご記入ください。',
       'cs.errBody': 'お問い合わせ内容をご記入ください。',
@@ -289,6 +298,7 @@ window.TVI_DATA = (function () {
       'footer.phone': '国際電話 · (株)トレビア',
       'footer.email': 'メールでのお問い合わせ',
       'footer.ytSmall': '公式YouTubeチャンネル',
+      'footer.kakao': 'KakaoTalk お問い合わせ',
       'footer.companyInfo': '(株)トレビア · 代表 イム・ヒソン · 事業者登録番号 109-86-28731 · ソウル市麻浦区麻浦大路49 ソンウビルディング14階7号',
       'footer.disclaimer': 'tvi트비は(株)トレビア（2011年設立）の韓国インバウンドブランドです。表示価格は参考値であり、正式なお見積書にて確定します。このページでは決済は発生しません。日程確定後、安全な決済リンク（Visa · Mastercard · JCB · Amex · PayPal）またはB2G向けの正式な請求書（銀行振込）をお送りします。',
       'footer.pay': '決済方法：Visa · Mastercard · JCB · Amex · PayPal · Wire Transfer（B2G）',
@@ -299,6 +309,7 @@ window.TVI_DATA = (function () {
       'dock.support': 'サポート',
       'dock.my': 'お申込み',
       'dock.call': '電話',
+      'dock.kakao': 'KakaoTalk',
 
       'my.title': 'お申込み・お問い合わせ',
       'my.tabBookings': '予約',
@@ -444,7 +455,7 @@ window.TVI_DATA = (function () {
       'cs.faqTitle': '常见问题',
       'cs.formTitle': '一对一咨询',
       'cs.badge': '24小时内回复',
-      'cs.formNote': '英语、日语、中文与韩语多语种团队会查看每一条咨询，并在24小时内（KST）回复。如有急事，请致电 +82-2-1644-6681 或发送邮件至 kym7217@naver.com。',
+      'cs.formNote': '英语、日语、中文与韩语多语种团队会查看每一条咨询，并在24小时内（KST）回复。如有急事，请致电 +82-2-1644-6681、发送邮件至 all@trevia.co.kr，或通过 KakaoTalk 咨询。',
       'cs.catLabel': '咨询类型',
       'cs.cat0': '预订与支付',
       'cs.cat1': 'K-Food 之旅与团体',
@@ -465,7 +476,10 @@ window.TVI_DATA = (function () {
       'cs.phoneLabel': '国际电话 · TREVIA 股份有限公司',
       'cs.emailLabel': '电子邮箱',
       'cs.ytLabel': 'tvi트비 YouTube',
-      'cs.company': 'tvi트비 是 TREVIA 股份有限公司（首尔）运营的韩国入境游品牌。电话与邮箱直达公司总台。',
+      'cs.company': 'tvi트비 是 TREVIA 股份有限公司（首尔）运营的韩国入境游品牌。电话、邮箱与 KakaoTalk 直达公司总台。',
+      'cs.kakaoLabel': 'KakaoTalk 咨询',
+      'cs.kakaoName': 'TREVIA 旅行 · 트레비아여행사',
+      'cs.kakaoQuick': '通过 KakaoTalk 咨询',
       'cs.errTitle': '请填写主题。',
       'cs.errContact': '请填写邮箱或电话号码。',
       'cs.errBody': '请填写留言内容。',
@@ -480,6 +494,7 @@ window.TVI_DATA = (function () {
       'footer.phone': '国际电话 · TREVIA 股份有限公司',
       'footer.email': '电子邮箱',
       'footer.ytSmall': '官方 YouTube 频道',
+      'footer.kakao': 'KakaoTalk 咨询',
       'footer.companyInfo': 'TREVIA 股份有限公司 · 代表 Lim Hee-sung · 营业执照号 109-86-28731 · 首尔特别市麻浦区麻浦大路49 星宇大厦14层7号',
       'footer.disclaimer': 'tvi트비 是 TREVIA 股份有限公司（创立于2011年）的韩国入境游品牌。所示价格为参考价，以书面报价为准。本页面不产生实际支付：行程确认后，我们会发送安全支付链接（Visa · Mastercard · JCB · Amex · PayPal）或 B2G 正式发票（银行转账）。',
       'footer.pay': '支付方式：Visa · Mastercard · JCB · Amex · PayPal · Wire Transfer（B2G）',
@@ -490,6 +505,7 @@ window.TVI_DATA = (function () {
       'dock.support': '客服',
       'dock.my': '我的申请',
       'dock.call': '电话',
+      'dock.kakao': 'KakaoTalk',
 
       'my.title': '我的申请与咨询',
       'my.tabBookings': '预订',
@@ -635,7 +651,7 @@ window.TVI_DATA = (function () {
       'cs.faqTitle': '자주 묻는 질문',
       'cs.formTitle': '1:1 문의',
       'cs.badge': '24시간 내 답변',
-      'cs.formNote': '영어·일본어·중국어·한국어 다국어 팀이 모든 문의를 확인하고 24시간(KST) 이내 답변드립니다. 급한 문의는 +82-2-1644-6681 또는 kym7217@naver.com으로 연락 주세요.',
+      'cs.formNote': '영어·일본어·중국어·한국어 다국어 팀이 모든 문의를 확인하고 24시간(KST) 이내 답변드립니다. 급한 문의는 +82-2-1644-6681, all@trevia.co.kr 또는 카카오톡으로 연락 주세요.',
       'cs.catLabel': '문의 유형',
       'cs.cat0': '예약 · 결제',
       'cs.cat1': 'K-푸드 투어 · 단체',
@@ -656,7 +672,10 @@ window.TVI_DATA = (function () {
       'cs.phoneLabel': '국제 전화 · (주)트레비아',
       'cs.emailLabel': '이메일',
       'cs.ytLabel': 'tvi트비 유튜브',
-      'cs.company': 'tvi트비는 (주)트레비아(서울)가 운영하는 한국 인바운드 브랜드입니다. 전화·이메일은 회사 대표 창구로 연결됩니다.',
+      'cs.company': 'tvi트비는 (주)트레비아(서울)가 운영하는 한국 인바운드 브랜드입니다. 전화·이메일·카카오톡은 회사 대표 창구로 연결됩니다.',
+      'cs.kakaoLabel': '카카오톡 문의',
+      'cs.kakaoName': '트레비아여행사',
+      'cs.kakaoQuick': '카카오톡으로 문의하기',
       'cs.errTitle': '제목을 입력해 주세요.',
       'cs.errContact': '이메일 또는 전화번호를 입력해 주세요.',
       'cs.errBody': '문의 내용을 입력해 주세요.',
@@ -671,6 +690,7 @@ window.TVI_DATA = (function () {
       'footer.phone': '국제 전화 · (주)트레비아',
       'footer.email': '이메일 문의',
       'footer.ytSmall': '공식 유튜브 채널',
+      'footer.kakao': '카카오톡 문의',
       'footer.companyInfo': '(주)트레비아 · 대표 임희성 · 사업자등록번호 109-86-28731 · 서울 마포구 마포대로 49 성우빌딩 14층 7호',
       'footer.disclaimer': 'tvi트비는 (주)트레비아(2011년 설립)의 한국 인바운드 브랜드입니다. 표시 금액은 참고가이며 서면 견적으로 확정됩니다. 이 페이지에서는 결제가 이루어지지 않으며, 일정 확정 후 안전한 결제 링크(Visa · Mastercard · JCB · Amex · PayPal) 또는 B2G 공식 인보이스(해외 송금)를 보내드립니다.',
       'footer.pay': '결제 수단: Visa · Mastercard · JCB · Amex · PayPal · Wire Transfer (B2G)',
@@ -681,6 +701,7 @@ window.TVI_DATA = (function () {
       'dock.support': '고객센터',
       'dock.my': '내 신청',
       'dock.call': '전화',
+      'dock.kakao': '카톡 문의',
 
       'my.title': '내 신청 · 문의 내역',
       'my.tabBookings': '예약',
@@ -871,7 +892,7 @@ window.TVI_DATA = (function () {
 
   return {
     STR: STR, FAQ: FAQ, DATES: DATES, PRICE_HARIM: PRICE_HARIM,
-    HARIM_MIN: HARIM_MIN, HARIM_MAX: HARIM_MAX, INQ_MAX: INQ_MAX, DESK_EMAIL: DESK_EMAIL, FORM_ENDPOINT: FORM_ENDPOINT, FORM_KEY: FORM_KEY,
+    HARIM_MIN: HARIM_MIN, HARIM_MAX: HARIM_MAX, INQ_MAX: INQ_MAX, DESK_EMAIL: DESK_EMAIL, KAKAO_URL: KAKAO_URL, FORM_ENDPOINT: FORM_ENDPOINT, FORM_KEY: FORM_KEY,
     LANGS: ['en', 'ja', 'zh', 'ko'], DEFAULT_LANG: 'en'
   };
 })();

@@ -6,7 +6,7 @@
   var STR = D.STR, FAQ = D.FAQ, DATES = D.DATES;
   var DATA = window.TVI_PRODUCTS || [];
   var PRICE_HARIM = D.PRICE_HARIM, HARIM_MIN = D.HARIM_MIN, HARIM_MAX = D.HARIM_MAX, INQ_MAX = D.INQ_MAX;
-  var DESK_EMAIL = D.DESK_EMAIL || 'kym7217@naver.com', FORM_ENDPOINT = D.FORM_ENDPOINT || '', FORM_KEY = D.FORM_KEY || '';
+  var DESK_EMAIL = D.DESK_EMAIL || 'all@trevia.co.kr', KAKAO_URL = D.KAKAO_URL || 'https://pf.kakao.com/_xixjNQl', FORM_ENDPOINT = D.FORM_ENDPOINT || '', FORM_KEY = D.FORM_KEY || '';
   var DEFAULT_LANG = D.DEFAULT_LANG || 'en';
 
   /* ---------------- helpers ---------------- */
@@ -25,7 +25,8 @@
     minus: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14"/></svg>',
     plus: '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>',
     ext: '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M10 6H6a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-4"/></svg>',
-    mail: '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M4 7l8 6 8-6"/></svg>'
+    mail: '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M4 7l8 6 8-6"/></svg>',
+    kakao: '<svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M12 3.6c-4.9 0-8.9 3.1-8.9 7 0 2.5 1.7 4.7 4.2 6l-1 3.6c-.1.4.3.7.7.5l4.2-2.7c.3 0 .5.1.8.1 4.9 0 8.9-3.1 8.9-7.1s-4-7-8.9-7z"/></svg>'
   };
 
   var DOW_KO = ['일', '월', '화', '수', '목', '금', '토'];
@@ -467,6 +468,9 @@
   function mailBtnHtml(rec) {
     return '<a class="btn btn-primary btn-sm" href="' + esc(mailtoHref(requestSubject(rec), requestMessage(rec))) + '">' + ICO.mail + esc(t('mail.btn')) + '</a>';
   }
+  function kakaoBtnHtml() {
+    return '<a class="btn btn-kakao btn-sm" href="' + esc(KAKAO_URL) + '" target="_blank" rel="noopener">' + ICO.kakao + esc(t('cs.kakaoQuick')) + '</a>';
+  }
 
   function renderFormResult() {
     var box = $('#formResult');
@@ -491,6 +495,7 @@
       '<p class="success-body">' + esc(body) + '</p>' +
       '<div class="success-actions">' +
         (viaMail ? mailBtnHtml(rec) : '') +
+        kakaoBtnHtml() +
         '<button type="button" class="btn ' + (viaMail ? 'btn-ghost' : 'btn-primary') + ' btn-sm" data-act="open-my" data-tab="' + (r.kind === 'book' ? 'bookings' : 'inquiries') + '">' + esc(t('d.viewMy')) + '</button>' +
         '<button type="button" class="btn btn-ghost btn-sm" data-act="dismiss-success">' + esc(t('d.continue')) + '</button>' +
       '</div></div>';
@@ -652,6 +657,7 @@
       '<p class="success-body">' + esc(body) + '</p>' +
       '<div class="success-actions">' +
         (viaMail ? mailBtnHtml(rec) : '') +
+        kakaoBtnHtml() +
         '<button type="button" class="btn ' + (viaMail ? 'btn-ghost' : 'btn-primary') + ' btn-sm" data-act="open-my-cs">' + esc(t('cs.viewMy')) + '</button>' +
       '</div></div>';
   }
