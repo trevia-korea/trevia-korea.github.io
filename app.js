@@ -957,12 +957,14 @@
         '<div class="v-meta"><p>' + esc(p.addressLine) + '</p><p>' + esc(p.hoursLine) + '</p></div>' +
         '<p class="v-save">' + esc(L.vSaveNote) + '</p>' +
       '</article>' +
-      '<div class="v-caution"><strong>' + esc(L.vCautionTitle) + '</strong>' + caut + '</div>' +
-      '<div class="v-actions">' +
-        '<button type="button" class="btn btn-primary" data-act="copy-code">' + esc(L.vCopy) + '</button>' +
-        '<button type="button" class="btn btn-outline" data-act="voucher-print">' + esc(L.vPrint) + '</button>' +
-        '<a class="btn btn-outline" href="' + esc(voucherWhatsappHref(rec, L)) + '" target="_blank" rel="noopener">' + esc(L.vWhatsapp) + '</a>' +
-        '<button type="button" class="btn btn-ghost" data-act="voucher-close">' + esc(L.vClose) + '</button>' +
+      '<div class="v-side">' +
+        '<div class="v-caution"><strong>' + esc(L.vCautionTitle) + '</strong>' + caut + '</div>' +
+        '<div class="v-actions">' +
+          '<button type="button" class="btn btn-primary" data-act="copy-code">' + esc(L.vCopy) + '</button>' +
+          '<button type="button" class="btn btn-outline" data-act="voucher-print">' + esc(L.vPrint) + '</button>' +
+          '<a class="btn btn-outline" href="' + esc(voucherWhatsappHref(rec, L)) + '" target="_blank" rel="noopener">' + esc(L.vWhatsapp) + '</a>' +
+          '<button type="button" class="btn btn-ghost" data-act="voucher-close">' + esc(L.vClose) + '</button>' +
+        '</div>' +
       '</div>' +
     '</div>';
     body.scrollTop = 0;

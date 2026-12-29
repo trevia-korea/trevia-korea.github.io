@@ -1684,3 +1684,103 @@ html[data-lang="en"] .goods-name { font-weight: 600; font-size: 18px; line-heigh
   .v-card { -webkit-print-color-adjust: exact; print-color-adjust: exact; box-shadow: none !important; }
   .v-caution { page-break-inside: avoid; }
 }
+
+/* ==========================================================================
+   v11 — compact voucher: one-glance layout for laptop screens (1280×720 / 1366×768)
+   desktop (≥760px): 2 columns — dark voucher card left (~56%) · note + 4 actions right (~44%)
+   mobile (≤759px): tight single column so the whole dark card fits one phone screen
+   ========================================================================== */
+
+/* right column wrapper (caution + actions) */
+.v-side { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+
+@media (max-width: 759px) {
+  .v-card { padding: 14px 13px 12px; }
+  .v-card::before { inset: 5px; }
+  .v-top { padding-bottom: 9px; gap: 8px; flex-wrap: nowrap; }
+  .v-brand { gap: 7px; }
+  .v-brand img { width: 26px; height: 26px; }
+  .v-brand-wm { font-size: 16px; }
+  .v-badge { font-size: 9.5px; letter-spacing: .1em; padding: 3px 7px; }
+  .v-venue { padding: 10px 0 0; display: flex; align-items: baseline; flex-wrap: wrap; gap: 0 8px; }
+  .v-venue-en { font-size: 20px; }
+  .v-venue-ko { margin: 0; font-size: 11.5px; }
+  .v-code-wrap { margin-top: 8px; padding: 8px 9px 8px 11px; gap: 4px 10px; }
+  .v-code-lbl { font-size: 9.5px; line-height: 1.3; }
+  .v-code { font-size: 20px; line-height: 1.15; }
+  .v-copy { min-height: 34px; padding: 0 10px; font-size: 11.5px; }
+  .v-grid { margin-top: 7px; column-gap: 14px; }
+  .v-grid > div { padding: 6px 0; }
+  .v-grid dt { font-size: 9.5px; line-height: 1.25; margin-bottom: 1px; }
+  .v-grid dd { font-size: 13px; line-height: 1.35; }
+  .v-timenote { margin: 6px 0 0; font-size: 10.5px; line-height: 1.45; }
+  .v-pay { padding: 7px 0 0; }
+  .v-pay span { font-size: 10.5px; }
+  .v-pay strong { font-size: 25px; }
+  .v-instr { margin-top: 6px; padding: 7px 10px; }
+  .v-instr p { font-size: 11.5px; line-height: 1.45; }
+  .v-instr p + p { margin-top: 2px; }
+  .v-meta { margin-top: 6px; font-size: 10.5px; line-height: 1.45; }
+  .v-save { margin-top: 5px; font-size: 10px; line-height: 1.4; }
+  .v-side { gap: 10px; }
+  .v-caution { padding: 11px 12px; font-size: 11.5px; line-height: 1.55; }
+  .v-caution strong { font-size: 9.5px; margin-bottom: 4px; }
+  .v-caution p + p { margin-top: 5px; }
+  .v-caution .vc-alt { font-size: 10.5px; line-height: 1.5; }
+  .v-actions { gap: 7px; }
+  .v-actions .btn { min-height: 42px; padding: 0 12px; font-size: 12.5px; }
+}
+
+@media (min-width: 760px) {
+  #overlayVoucher .sheet.v-sheet { width: min(940px, 94vw); }
+  #overlayVoucher .sheet-head { padding: 9px 14px 9px 22px; }
+  #overlayVoucher .sheet-head-txt { gap: 0; }
+  #overlayVoucher .sheet-kicker { font-size: 10px; line-height: 1.3; }
+  #overlayVoucher .sheet-title { font-size: 16px; line-height: 1.25; }
+  #overlayVoucher .icon-btn { width: 38px; height: 38px; }
+  .v-sheet .sheet-body { padding: 12px 14px 14px; }
+  .v-wrap {
+    max-width: none; margin: 0; display: grid; align-items: start; align-content: start;
+    grid-template-columns: minmax(0, 1.24fr) minmax(0, 1fr); column-gap: 16px; row-gap: 0;
+  }
+  .v-side { gap: 8px; }
+  .v-card { padding: 12px 16px 11px; border-radius: 3px; }
+  .v-card::before { inset: 5px; }
+  .v-top { padding-bottom: 8px; gap: 8px; flex-wrap: nowrap; }
+  .v-brand { gap: 7px; }
+  .v-brand img { width: 24px; height: 24px; }
+  .v-brand-wm { font-size: 15.5px; }
+  .v-badge { font-size: 9px; letter-spacing: .1em; padding: 3px 7px; }
+  .v-venue { padding: 8px 0 0; display: flex; align-items: baseline; flex-wrap: wrap; gap: 0 9px; }
+  .v-venue-en { font-size: 21px; line-height: 1.15; }
+  .v-venue-ko { margin: 0; font-size: 11.5px; letter-spacing: .03em; }
+  .v-code-wrap { margin-top: 8px; padding: 6px 8px 6px 10px; gap: 4px 10px; }
+  .v-code-lbl { font-size: 9px; letter-spacing: .12em; line-height: 1.25; }
+  .v-code { font-size: 21px; line-height: 1.15; letter-spacing: .02em; }
+  .v-copy { min-height: 30px; padding: 0 9px; font-size: 11px; }
+  .v-grid { margin-top: 6px; column-gap: 14px; }
+  .v-grid > div { padding: 5px 0; }
+  .v-grid dt { font-size: 9px; letter-spacing: .08em; margin-bottom: 1px; line-height: 1.25; }
+  .v-grid dd { font-size: 12.5px; line-height: 1.3; }
+  .v-timenote { margin: 5px 0 0; font-size: 10px; line-height: 1.4; }
+  .v-pay { padding: 5px 0 0; }
+  .v-pay span { font-size: 10px; letter-spacing: .05em; }
+  .v-pay strong { font-size: 24px; line-height: 1.1; }
+  .v-instr { margin-top: 6px; padding: 5px 9px; }
+  .v-instr p { font-size: 11px; line-height: 1.45; }
+  .v-instr p + p { margin-top: 1px; }
+  .v-meta { margin-top: 5px; font-size: 10.5px; line-height: 1.4; }
+  .v-save { margin-top: 3px; font-size: 10px; line-height: 1.35; }
+  .v-caution { padding: 9px 11px; font-size: 11.5px; line-height: 1.5; }
+  .v-caution strong { font-size: 9.5px; letter-spacing: .1em; margin-bottom: 3px; }
+  .v-caution p + p { margin-top: 4px; }
+  .v-caution .vc-alt { font-size: 10.5px; line-height: 1.45; }
+  .v-actions { grid-template-columns: 1fr; gap: 6px; }
+  .v-actions .btn { min-height: 40px; padding: 0 12px; font-size: 12.5px; }
+}
+
+@media print {
+  .v-wrap { display: block !important; }
+  .v-side { display: block !important; }
+  .v-caution { margin-top: 10px; }
+}

@@ -713,7 +713,7 @@ window.TVI_PRODUCTS.push({
   partnerBadge: 'TREVIA PARTNER · 10% OFF',
   instrKo: '명동머드 카운터 제시용 · 현장 결제 시 10% 할인 적용',
   instrEn: 'Show this voucher at MyeongDong Mud counter for 10% off',
-  addressLine: '서울 중구 명동8나길 24, 3층 · 24, Myeongdong 8na-gil, Jung-gu, Seoul (3F)',
+  addressLine: '서울특별시 중구 명동8나길 22, 3층 · 22, Myeongdong 8na-gil, Jung-gu, Seoul (3F)',
   hoursLine: '매일 09:00–22:30 · Daily 09:00–22:30 · 02-572-1919',
   cautionKo: '안내: 명동머드 스파의 예약 시스템은 아직 트레비아 제휴 할인과 연동되어 있지 않습니다. 방문 전 WhatsApp(+82-10-5655-6115) 또는 전화(02-572-1919)로 예약하시고, 예약 시 이 바우처 코드를 함께 알려 주세요. 10% 할인은 현장 결제 시 적용됩니다.',
   cautionEn: 'Please note: MyeongDong Mud Spa’s booking system is not yet linked to the TREVIA partner discount. Before your visit, please book by WhatsApp (+82-10-5655-6115) or phone (02-572-1919) and mention this voucher code. The 10% discount is applied when you pay at the venue.',
@@ -748,7 +748,7 @@ window.TVI_PRODUCTS.push({
       menuNotes: ['', '', '', '', '', '', 'Dry massage for back & legs · Herbal patch · Far-infrared therapy · 90 minutes massage time', '', ''],
       factsTitle: 'Venue & contact',
       factsDetail: [
-        ['Address', '24, Myeongdong 8na-gil, Jung-gu, Seoul · 3F (near Myeongdong Stn Exit 5)'],
+        ['Address', '22, Myeongdong 8na-gil, Jung-gu, Seoul · 3F (near Myeongdong Stn Exit 5)'],
         ['Hours', 'Every day 09:00 – 22:30'],
         ['Phone', '02-572-1919'],
         ['WhatsApp', '+82-10-5655-6115'],
@@ -804,7 +804,7 @@ window.TVI_PRODUCTS.push({
       menuNotes: ['', '', '', '', '', '', 'Masaje en seco de espalda y piernas · Parche herbal · Terapia infrarroja lejana · 90 minutos de masaje', '', ''],
       factsTitle: 'Local y contacto',
       factsDetail: [
-        ['Dirección', '24, Myeongdong 8na-gil, Jung-gu, Seúl · 3.er piso (cerca de la salida 5 de la estación Myeongdong)'],
+        ['Dirección', '22, Myeongdong 8na-gil, Jung-gu, Seúl · 3.er piso (cerca de la salida 5 de la estación Myeongdong)'],
         ['Horario', 'Todos los días 09:00 – 22:30'],
         ['Teléfono', '02-572-1919'],
         ['WhatsApp', '+82-10-5655-6115'],
@@ -860,7 +860,7 @@ window.TVI_PRODUCTS.push({
       menuNotes: ['', '', '', '', '', '', '背中・脚のドライマッサージ · 韓方パッチ · 遠赤外線 · マッサージ90分', '', ''],
       factsTitle: '場所・連絡先',
       factsDetail: [
-        ['住所', 'ソウル市中区明洞8ナギル24、3階（明洞駅5番出口付近）'],
+        ['住所', 'ソウル市中区明洞8ナギル22、3階（明洞駅5番出口付近）'],
         ['営業時間', '毎日 09:00 – 22:30'],
         ['電話', '02-572-1919'],
         ['WhatsApp', '+82-10-5655-6115'],
@@ -916,7 +916,7 @@ window.TVI_PRODUCTS.push({
       menuNotes: ['', '', '', '', '', '', '背部·腿部干式按摩 · 韩方贴敷 · 远红外 · 按摩 90 分钟', '', ''],
       factsTitle: '地点与联系方式',
       factsDetail: [
-        ['地址', '首尔市中区明洞8街 24，3层（明洞站 5 号出口附近）'],
+        ['地址', '首尔市中区明洞8街 22，3层（明洞站 5 号出口附近）'],
         ['营业时间', '每日 09:00 – 22:30'],
         ['电话', '02-572-1919'],
         ['WhatsApp', '+82-10-5655-6115'],
@@ -972,7 +972,7 @@ window.TVI_PRODUCTS.push({
       menuNotes: ['', '', '', '', '', '', '등·다리 드라이 마사지 · 한방 패치 · 원적외선 · 마사지 90분', '', ''],
       factsTitle: '위치 · 연락처',
       factsDetail: [
-        ['주소', '서울 중구 명동8나길 24, 3층 (명동역 5번 출구 인근)'],
+        ['주소', '서울특별시 중구 명동8나길 22, 3층 (명동역 5번 출구 인근)'],
         ['운영시간', '매일 09:00 – 22:30'],
         ['전화', '02-572-1919'],
         ['WhatsApp', '+82-10-5655-6115'],
