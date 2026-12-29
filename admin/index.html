@@ -183,6 +183,19 @@ html[data-dark="1"] .pw-field input:focus { box-shadow: 0 0 0 3px rgba(243, 238,
 .brand-wm { font-weight: 800; font-size: 19px; letter-spacing: -.02em; white-space: nowrap; }
 .brand-sep { width: 1px; height: 16px; background: var(--line-2); margin: 0 2px; }
 .brand-role { font-size: 13px; font-weight: 700; color: var(--muted); letter-spacing: .02em; white-space: nowrap; }
+.navtabs {
+  display: inline-flex; gap: 3px; padding: 3px; max-width: 100%; overflow-x: auto;
+  border-radius: 12px; background: var(--surface-2); border: 1px solid var(--line);
+  scrollbar-width: none;
+}
+.navtabs::-webkit-scrollbar { display: none; }
+.navtab {
+  display: inline-flex; align-items: center; flex: none; height: 34px; padding: 0 13px;
+  border-radius: 9px; font-size: 13px; font-weight: 700; color: var(--muted);
+  text-decoration: none; white-space: nowrap; transition: background-color .15s ease, color .15s ease;
+}
+.navtab:hover { color: var(--ink); }
+.navtab[aria-current="page"] { background: var(--key); color: var(--on-key); }
 .top-actions { margin-left: auto; display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
 .sync { font-size: 12.5px; color: var(--muted); margin-right: 4px; white-space: nowrap; }
 
@@ -507,7 +520,7 @@ html[data-dark="1"] .mini.wa { color: #74D6A4; border-color: rgba(116, 214, 164,
       <p class="login-err" id="loginErr" role="alert" hidden></p>
       <button type="submit" class="btn primary" id="loginBtn">로그인</button>
     </form>
-    <p class="login-foot">비밀번호는 저장되지 않으며 서버에서 해시로만 검증합니다. 로그인하면 12시간 동안 유효한 임시 토큰만 이 브라우저에 보관합니다.<br><a href="https://trevia-korea.github.io/" target="_blank" rel="noopener">tvi트비 홈페이지 ↗</a></p>
+    <p class="login-foot">비밀번호는 저장되지 않으며 서버에서 해시로만 검증합니다. 로그인하면 12시간 동안 유효한 임시 토큰만 이 브라우저에 보관합니다.<br><a href="https://trevia-korea.github.io/" target="_blank" rel="noopener">tvi트비 홈페이지 ↗</a> · <a href="./bsc.html">2027 BSC 목표달성관리 →</a></p>
   </section>
 </main>
 
@@ -521,6 +534,10 @@ html[data-dark="1"] .mini.wa { color: #74D6A4; border-color: rgba(116, 214, 164,
         <span class="brand-sep" aria-hidden="true"></span>
         <span class="brand-role">관리자</span>
       </div>
+      <nav class="navtabs" aria-label="관리자 화면 전환">
+        <a class="navtab" href="./" aria-current="page">인바운드 접수 관리</a>
+        <a class="navtab" href="./bsc.html">2027 BSC 목표달성관리</a>
+      </nav>
       <div class="top-actions">
         <span class="sync" id="syncText">마지막 새로고침 —</span>
         <button type="button" class="btn" id="refreshBtn">
