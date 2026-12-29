@@ -153,6 +153,62 @@ window.TVI_DATA = (function () {
       'dock.kakao': 'KakaoTalk',
 
       'my.title': 'My requests & inquiries',
+
+      "lk.title": "Check status in real time",
+
+      "lk.sub": "Already sent a request? Enter your reference number and the email or phone you used — the current status comes straight from our register.",
+
+      "lk.refLabel": "Reference no. / voucher code",
+
+      "lk.refPh": "e.g. TVI-MUD-20261229-A1B2",
+
+      "lk.contactLabel": "Email or phone",
+
+      "lk.contactPh": "Email or phone you entered",
+
+      "lk.btn": "Check status",
+
+      "lk.checking": "Checking…",
+
+      "lk.errRef": "Please enter your reference number.",
+
+      "lk.errContact": "Please enter the email or phone you used.",
+
+      "lk.notFound": "No request matches that reference number and contact. Please check both and try again.",
+
+      "lk.netErr": "Could not check the status right now. Please try again in a moment.",
+
+      "lk.voucherKind": "MyeongDong Mud Spa · 10% voucher",
+
+      "lk.bookingKind": "Reservation / quote request",
+
+      "lk.ref": "Reference",
+
+      "lk.date": "Preferred date",
+
+      "lk.people": "Guests",
+
+      "lk.total": "Amount",
+
+      "lk.pending": "Quote after review",
+
+      "lk.sNotVisited": "Not visited yet",
+
+      "lk.sVisited": "Visited",
+
+      "lk.sCancelled": "Cancelled",
+
+      "lk.sNew": "Received",
+
+      "lk.sQuoteSent": "Quote sent",
+
+      "lk.sConfirmed": "Confirmed",
+
+      "lk.sDone": "Completed",
+
+      "lk.sHold": "On hold",
+
+      "lk.sChecking": "Under review",
       'my.tabBookings': 'Requests',
       'my.tabInquiries': 'Quotes',
       'my.tabCs': '1:1',
@@ -442,6 +498,34 @@ window.TVI_DATA = (function () {
       'dock.call': 'Llamar',
       'dock.kakao': 'KakaoTalk',
       'my.title': 'Mis solicitudes y consultas',
+      "lk.title": "Consulta el estado en tiempo real",
+      "lk.sub": "¿Ya enviaste tu solicitud? Introduce tu número de referencia y el correo o teléfono que usaste para ver el estado actualizado.",
+      "lk.refLabel": "N.º de referencia / código de vale",
+      "lk.refPh": "Ej. TVI-MUD-20261229-A1B2",
+      "lk.contactLabel": "Correo o teléfono",
+      "lk.contactPh": "El correo o teléfono que indicaste",
+      "lk.btn": "Consultar estado",
+      "lk.checking": "Consultando…",
+      "lk.errRef": "Introduce tu número de referencia.",
+      "lk.errContact": "Introduce el correo o teléfono que usaste.",
+      "lk.notFound": "No encontramos ninguna solicitud con ese número y contacto. Revísalos e inténtalo de nuevo.",
+      "lk.netErr": "No se pudo consultar el estado ahora mismo. Inténtalo de nuevo en un momento.",
+      "lk.voucherKind": "MyeongDong Mud Spa · vale de 10 %",
+      "lk.bookingKind": "Solicitud de reserva / cotización",
+      "lk.ref": "Referencia",
+      "lk.date": "Fecha preferida",
+      "lk.people": "Personas",
+      "lk.total": "Importe",
+      "lk.pending": "Cotización tras revisión",
+      "lk.sNotVisited": "Aún sin visitar",
+      "lk.sVisited": "Visitado",
+      "lk.sCancelled": "Cancelado",
+      "lk.sNew": "Recibido",
+      "lk.sQuoteSent": "Cotización enviada",
+      "lk.sConfirmed": "Confirmado",
+      "lk.sDone": "Completado",
+      "lk.sHold": "En espera",
+      "lk.sChecking": "En revisión",
       'my.tabBookings': 'Solicitudes',
       'my.tabInquiries': 'Cotizaciones',
       'my.tabCs': '1:1',
@@ -736,6 +820,62 @@ window.TVI_DATA = (function () {
       'dock.kakao': 'KakaoTalk',
 
       'my.title': 'お申込み・お問い合わせ',
+
+      "lk.title": "現在のステータスを確認",
+
+      "lk.sub": "お申込み済みの方は、受付番号とご入力のメールアドレスまたは電話番号で最新のステータスを確認できます。",
+
+      "lk.refLabel": "受付番号 / バウチャー番号",
+
+      "lk.refPh": "例：TVI-MUD-20261229-A1B2",
+
+      "lk.contactLabel": "メールアドレスまたは電話番号",
+
+      "lk.contactPh": "ご入力のメールアドレス・電話番号",
+
+      "lk.btn": "ステータスを確認",
+
+      "lk.checking": "確認中…",
+
+      "lk.errRef": "受付番号を入力してください。",
+
+      "lk.errContact": "ご入力のメールアドレスまたは電話番号を入力してください。",
+
+      "lk.notFound": "受付番号と連絡先が一致するお申込みが見つかりませんでした。ご確認のうえ、もう一度お試しください。",
+
+      "lk.netErr": "現在ステータスを確認できません。しばらくしてから再度お試しください。",
+
+      "lk.voucherKind": "MyeongDong Mud Spa · 10%割引バウチャー",
+
+      "lk.bookingKind": "予約・見積もりお申込み",
+
+      "lk.ref": "受付番号",
+
+      "lk.date": "ご希望日",
+
+      "lk.people": "人数",
+
+      "lk.total": "金額",
+
+      "lk.pending": "内容確認後に見積もり",
+
+      "lk.sNotVisited": "未訪問",
+
+      "lk.sVisited": "来店済み",
+
+      "lk.sCancelled": "キャンセル",
+
+      "lk.sNew": "受付済み",
+
+      "lk.sQuoteSent": "見積もり送付済み",
+
+      "lk.sConfirmed": "確定",
+
+      "lk.sDone": "完了",
+
+      "lk.sHold": "保留",
+
+      "lk.sChecking": "確認中",
       'my.tabBookings': '予約',
       'my.tabInquiries': '見積',
       'my.tabCs': '1:1',
@@ -1033,6 +1173,62 @@ window.TVI_DATA = (function () {
       'dock.kakao': 'KakaoTalk',
 
       'my.title': '我的申请与咨询',
+
+      "lk.title": "实时查询申请状态",
+
+      "lk.sub": "已提交申请的客人，请输入受理编号和提交时填写的邮箱或电话，即可查询最新状态。",
+
+      "lk.refLabel": "受理编号 / 优惠券编号",
+
+      "lk.refPh": "例：TVI-MUD-20261229-A1B2",
+
+      "lk.contactLabel": "邮箱或电话",
+
+      "lk.contactPh": "提交时填写的邮箱或电话",
+
+      "lk.btn": "查询状态",
+
+      "lk.checking": "查询中…",
+
+      "lk.errRef": "请输入受理编号。",
+
+      "lk.errContact": "请输入提交时填写的邮箱或电话。",
+
+      "lk.notFound": "未找到编号与联系方式一致的申请。请核对后重试。",
+
+      "lk.netErr": "暂时无法查询状态，请稍后再试。",
+
+      "lk.voucherKind": "MyeongDong Mud Spa · 9折优惠券",
+
+      "lk.bookingKind": "预订 / 报价申请",
+
+      "lk.ref": "受理编号",
+
+      "lk.date": "意向日期",
+
+      "lk.people": "人数",
+
+      "lk.total": "金额",
+
+      "lk.pending": "审核后报价",
+
+      "lk.sNotVisited": "未到店",
+
+      "lk.sVisited": "已到店",
+
+      "lk.sCancelled": "已取消",
+
+      "lk.sNew": "已受理",
+
+      "lk.sQuoteSent": "已发送报价",
+
+      "lk.sConfirmed": "已确认",
+
+      "lk.sDone": "已完成",
+
+      "lk.sHold": "暂缓",
+
+      "lk.sChecking": "审核中",
       'my.tabBookings': '预订',
       'my.tabInquiries': '报价',
       'my.tabCs': '1:1',
@@ -1330,6 +1526,62 @@ window.TVI_DATA = (function () {
       'dock.kakao': '카톡 문의',
 
       'my.title': '내 신청 · 문의 내역',
+
+      "lk.title": "실시간 접수 상태 조회",
+
+      "lk.sub": "접수번호와 신청하실 때 적은 이메일 또는 전화번호를 입력하면 현재 처리 상태를 바로 확인할 수 있습니다.",
+
+      "lk.refLabel": "접수번호 · 바우처 코드",
+
+      "lk.refPh": "예: TVI-MUD-20261229-A1B2",
+
+      "lk.contactLabel": "이메일 또는 전화번호",
+
+      "lk.contactPh": "신청할 때 입력한 이메일 · 전화번호",
+
+      "lk.btn": "상태 조회",
+
+      "lk.checking": "조회 중…",
+
+      "lk.errRef": "접수번호를 입력해 주세요.",
+
+      "lk.errContact": "신청하실 때 적은 이메일 또는 전화번호를 입력해 주세요.",
+
+      "lk.notFound": "접수번호와 연락처가 일치하는 신청 내역이 없습니다. 다시 확인해 주세요.",
+
+      "lk.netErr": "지금은 상태를 조회할 수 없습니다. 잠시 뒤 다시 시도해 주세요.",
+
+      "lk.voucherKind": "명동머드 스파 · 10% 할인 바우처",
+
+      "lk.bookingKind": "예약 · 견적 신청",
+
+      "lk.ref": "접수번호",
+
+      "lk.date": "희망일",
+
+      "lk.people": "인원",
+
+      "lk.total": "금액",
+
+      "lk.pending": "검토 후 견적 안내",
+
+      "lk.sNotVisited": "미방문",
+
+      "lk.sVisited": "방문완료",
+
+      "lk.sCancelled": "취소",
+
+      "lk.sNew": "접수",
+
+      "lk.sQuoteSent": "견적 발송",
+
+      "lk.sConfirmed": "확정",
+
+      "lk.sDone": "완료",
+
+      "lk.sHold": "보류",
+
+      "lk.sChecking": "확인 중",
       'my.tabBookings': '예약',
       'my.tabInquiries': '견적',
       'my.tabCs': '1:1',

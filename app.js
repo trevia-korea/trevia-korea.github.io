@@ -52,6 +52,7 @@
   var goodsId = null;         // current goods detail id
   var csState = null;         // { rec, delivered }
   var myTab = 'bookings';
+  var lookup = { ref: '', contact: '', loading: false, error: '', result: null }; // '내 신청' 실시간 상태 조회 (public_lookup)
   var openFaq = { 0: true };
   var openOverlay = null;
   var lastFocus = null;
@@ -1409,6 +1410,101 @@
       '</article>';
   }
 
+  /* ---------------- My requests — real-time status lookup (public_lookup) ---------------- */
+  function lookupStatusLabel(s) {
+    var map = {
+      '미방문': 'lk.sNotVisited', '방문완료': 'lk.sVisited', '취소': 'lk.sCancelled',
+      '신규': 'lk.sNew', '견적발송': 'lk.sQuoteSent', '확정': 'lk.sConfirmed', '완료': 'lk.sDone',
+      '보류': 'lk.sHold', '확인중': 'lk.sChecking', '답변완료': 'lk.sDone'
+    };
+    return map[s] ? t(map[s]) : String(s || '—');
+  }
+  function lookupBadgeClass(s) {
+    if (s === '방문완료' || s === '확정' || s === '완료' || s === '답변완료') return 'badge badge-ok';
+    if (s === '취소') return 'badge badge-muted';
+    return 'badge badge-gold';
+  }
+  function lookupResultHtml() {
+    if (lookup.loading) return '<p class="lk-loading">' + esc(t('lk.checking')) + '</p>';
+    var r = lookup.result;
+    if (!r) return '';
+    var isV = r.kind === 'voucher';
+    var kindText = isV ? t('lk.voucherKind') : t('lk.bookingKind');
+    var rows = [[t('lk.ref'), r.ref || '—']];
+    if (r.title) rows.push([isV ? t('my.course') : t('my.product'), r.title]);
+    rows.push([t('lk.date'), (r.date ? fmtDate(r.date) : t('my.noneDate')) + (r.time ? ' · ' + r.time : '')]);
+    if (r.count !== '' && r.count != null) rows.push([t('lk.people'), ppl(+r.count)]);
+    var totalTxt = (r.total === '' || r.total == null || isNaN(+r.total)) ? t('lk.pending') : money(r.total);
+    rows.push([t('lk.total'), totalTxt]);
+    var grid = rows.map(function (x) { return '<div><dt>' + esc(x[0]) + '</dt><dd>' + esc(x[1]) + '</dd></div>'; }).join('');
+    return '<article class="rec lk-rec" data-lk="result">' +
+      '<div class="rec-top"><span class="' + lookupBadgeClass(r.status) + '">' + esc(lookupStatusLabel(r.status)) + '</span>' +
+      '<span class="rec-no">' + esc(kindText) + '</span></div>' +
+      '<h3 class="rec-title">' + esc(r.title || kindText) + '</h3>' +
+      '<dl class="rec-grid">' + grid + '</dl>' +
+      '</article>';
+  }
+  function lookupFormHtml() {
+    var dis = lookup.loading ? ' disabled' : '';
+    return '<section class="lk" aria-labelledby="lkTitle">' +
+      '<h3 class="lk-title" id="lkTitle">' + esc(t('lk.title')) + '</h3>' +
+      '<p class="lk-sub">' + esc(t('lk.sub')) + '</p>' +
+      '<form class="lk-form" id="lkForm" novalidate>' +
+        '<div class="lk-row">' +
+          '<label class="field"><span class="field-label">' + esc(t('lk.refLabel')) + '</span>' +
+            '<input class="input" id="lkRef" name="lkRef" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="' + esc(t('lk.refPh')) + '" value="' + esc(lookup.ref) + '"></label>' +
+          '<label class="field"><span class="field-label">' + esc(t('lk.contactLabel')) + '</span>' +
+            '<input class="input" id="lkContact" name="lkContact" type="text" autocomplete="off" spellcheck="false" placeholder="' + esc(t('lk.contactPh')) + '" value="' + esc(lookup.contact) + '"></label>' +
+        '</div>' +
+        '<div class="lk-actions">' +
+          '<button type="submit" class="btn btn-primary btn-sm lk-btn" id="lkBtn"' + dis + '>' + esc(t(lookup.loading ? 'lk.checking' : 'lk.btn')) + '</button>' +
+        '</div>' +
+        '<p class="field-err lk-err" id="lkErr" role="alert">' + (lookup.error ? esc(lookup.error) : '') + '</p>' +
+      '</form>' +
+      '<div class="lk-result" id="lkResult" aria-live="polite">' + lookupResultHtml() + '</div>' +
+    '</section>';
+  }
+  function postLookup(payload) {
+    if (!FORM_ENDPOINT) return Promise.reject(new Error('no endpoint'));
+    var body = { type: 'public_lookup', ref: payload.ref, contact: payload.contact };
+    if (FORM_TOKEN) body.token = FORM_TOKEN;
+    return fetch(FORM_ENDPOINT, {
+      method: 'POST',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify(body),
+      redirect: 'follow'
+    }).then(function (r) {
+      if (!r || !r.ok) throw new Error('http');
+      return r.text().then(function (txt) { try { return JSON.parse(txt); } catch (e) { throw new Error('bad'); } });
+    });
+  }
+  function refreshLookup() {
+    var box = $('#lkResult'), err = $('#lkErr'), btn = $('#lkBtn');
+    if (box) box.innerHTML = lookupResultHtml();
+    if (err) err.textContent = lookup.error || '';
+    if (btn) { btn.disabled = !!lookup.loading; btn.textContent = t(lookup.loading ? 'lk.checking' : 'lk.btn'); }
+  }
+  function runLookup() {
+    if (lookup.loading) return;
+    var ref = String(lookup.ref || '').trim();
+    var contact = String(lookup.contact || '').trim();
+    lookup.error = '';
+    lookup.result = null;
+    if (!ref) { lookup.error = t('lk.errRef'); refreshLookup(); return; }
+    if (!contact) { lookup.error = t('lk.errContact'); refreshLookup(); return; }
+    lookup.loading = true;
+    refreshLookup();
+    postLookup({ ref: ref, contact: contact }).then(function (j) {
+      lookup.loading = false;
+      if (j && j.ok) { lookup.result = j; lookup.error = ''; }
+      else if (j && j.error === 'not_found') { lookup.result = null; lookup.error = t('lk.notFound'); }
+      else { lookup.result = null; lookup.error = t('lk.netErr'); }
+      refreshLookup();
+    }).catch(function () {
+      lookup.loading = false; lookup.result = null; lookup.error = t('lk.netErr'); refreshLookup();
+    });
+  }
+
   function renderMy() {
     var body = $('#myBody');
     if (!body) return;
@@ -1430,7 +1526,7 @@
     else if (myTab === 'vouchers') listHtml = vouchers.length ? vouchers.map(renderVoucherRec).join('') : emptyHtml('my.emptyVouchers');
     else listHtml = cs.length ? cs.map(renderCs).join('') : emptyHtml('my.emptyCs');
 
-    body.innerHTML = '<div class="sheet-body-inner">' + tabs + '<p class="my-note">' + esc(t('my.note')) + '</p>' + listHtml + '</div>';
+    body.innerHTML = '<div class="sheet-body-inner">' + lookupFormHtml() + tabs + '<p class="my-note">' + esc(t('my.note')) + '</p>' + listHtml + '</div>';
     body.scrollTop = prevScroll;
   }
 
@@ -1739,6 +1835,14 @@
     /* my body interactions */
     var myBody = $('#myBody');
     if (myBody) {
+      myBody.addEventListener('submit', function (e) {
+        if (e.target && e.target.id === 'lkForm') { e.preventDefault(); runLookup(); }
+      });
+      myBody.addEventListener('input', function (e) {
+        var id = e.target && e.target.id;
+        if (id === 'lkRef') lookup.ref = e.target.value;
+        else if (id === 'lkContact') lookup.contact = e.target.value;
+      });
       myBody.addEventListener('click', function (e) {
         var tab = e.target.closest('[data-mytab]');
         if (tab) { myTab = tab.getAttribute('data-mytab'); renderMy(); return; }

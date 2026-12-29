@@ -1784,3 +1784,22 @@ html[data-lang="en"] .goods-name { font-weight: 600; font-size: 18px; line-heigh
   .v-side { display: block !important; }
   .v-caution { margin-top: 10px; }
 }
+
+/* ---------- My requests: real-time status lookup (public_lookup) ---------- */
+.lk { border: 1px solid var(--hair); background: #FFFFFF; padding: 18px 18px 16px; margin: 0 0 20px; }
+.lk-title { margin: 0 0 6px; font-size: 17px; font-weight: 600; letter-spacing: -.02em; color: var(--ink); }
+.lk-sub { margin: 0 0 14px; font-size: 13px; line-height: 1.65; color: var(--muted); }
+.lk-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.lk .field-label { font-size: 12.5px; }
+.lk .input { min-height: 44px; font-size: 14.5px; padding: 10px 12px; }
+.lk-actions { margin-top: 12px; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.lk-btn { min-height: 44px; }
+.lk-err { margin: 10px 0 0; }
+.lk-result { margin-top: 14px; }
+.lk-result:empty { display: none; }
+.lk-loading { margin: 0; font-size: 13px; color: var(--muted); }
+.lk-rec { margin-bottom: 0; }
+.lk-rec .rec-top { margin-bottom: 6px; }
+.lk-rec .rec-title { margin-bottom: 10px; }
+.lk-rec .rec-no { font-size: 13px; letter-spacing: 0; }
+@media (max-width: 560px) { .lk-row { grid-template-columns: 1fr; } }
