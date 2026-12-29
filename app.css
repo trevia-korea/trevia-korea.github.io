@@ -1554,3 +1554,105 @@ html[data-lang="en"] .goods-name { font-weight: 600; font-size: 18px; line-heigh
 .hp-body { padding: 9px 10px 11px; gap: 0; align-items: center; text-align: center; }
 .hp-body strong { font-size: 12.5px; font-weight: 600; letter-spacing: -.01em; line-height: 1.3; max-width: 100%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .hp-body span { display: none; }
+
+/* ==========================================================================
+   v9 — MyeongDong Mud Spa (4th program) + 10% MOBILE DISCOUNT VOUCHER
+   ========================================================================== */
+
+/* 4 programs → 2 × 2 on desktop */
+@media (min-width: 1040px) { .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; } }
+
+/* ---------- course menu (regular price → TREVIA 10% off) ---------- */
+.mud-menu { border-top: 1px solid var(--hair); }
+.mud-cat { padding: 14px 0 2px; }
+.mud-cat + .mud-cat { border-top: 1px solid var(--hair); }
+.mud-cat-head { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 4px; }
+.mud-cat-head h4 { margin: 0; font-size: 15px; font-weight: 600; color: var(--ink); letter-spacing: -.01em; line-height: 1.4; }
+.mud-women { flex: none; font-size: 10.5px; font-weight: 600; letter-spacing: .06em; color: var(--bronze); border: 1px solid var(--hair-strong); padding: 2px 7px; border-radius: 2px; line-height: 1.4; }
+.mud-items { list-style: none; margin: 0; padding: 0; }
+.mud-item { display: flex; align-items: flex-start; justify-content: space-between; gap: 14px; padding: 10px 0; border-bottom: 1px solid var(--hair); }
+.mud-item:last-child { border-bottom: 0; }
+.mi-main { min-width: 0; }
+.mi-name { display: block; font-size: 14.5px; font-weight: 600; color: var(--ink); line-height: 1.45; }
+.mi-name small { font-weight: 500; color: var(--muted); font-size: 12.5px; }
+.mi-note { display: block; font-size: 12px; color: var(--muted); line-height: 1.55; margin-top: 2px; }
+.mi-price { flex: none; display: flex; flex-direction: column; align-items: flex-end; gap: 1px; line-height: 1.3; text-align: right; }
+.mi-price s { font-size: 12px; color: var(--muted); }
+.mi-price strong { font-family: var(--disp); font-size: 16.5px; font-weight: 600; color: var(--ink); letter-spacing: -.01em; }
+.mud-fine { margin: 10px 0 0; font-size: 12px; color: var(--muted); line-height: 1.6; }
+.mud-links { display: grid; gap: 10px; margin-top: 14px; }
+.mud-links .link-card { margin: 0; }
+.mud-wa { justify-self: start; }
+
+/* ---------- estimated total box inside the voucher form ---------- */
+.v-total { display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap; padding: 14px 16px; }
+.vt-lines { display: flex; flex-direction: column; gap: 1px; min-width: 0; }
+.vt-cap { font-size: 11px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: #C9C4B9; margin-bottom: 3px; }
+.vt-row { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; }
+.vt-row .tb-label { margin: 0; font-size: 12.5px; }
+.vt-reg { font-size: 13px; color: #C9C4B9; text-decoration: line-through; }
+.vt-disc { font-size: 13px; color: #D9CBB6; font-weight: 600; }
+.vt-pay { display: flex; flex-direction: column; align-items: flex-end; gap: 1px; }
+.vt-pay .tb-label { margin: 0; font-size: 11.5px; }
+.vt-pay .tb-val { font-size: 25px; line-height: 1.2; }
+
+/* ---------- voucher sheet & premium voucher card ---------- */
+.v-sheet .sheet-body { padding: 16px 16px calc(28px + env(safe-area-inset-bottom)); }
+.v-wrap { max-width: 560px; margin: 0 auto; display: flex; flex-direction: column; gap: 14px; }
+.v-card {
+  position: relative; overflow: hidden; border-radius: 4px; padding: 20px 18px 18px;
+  background: #1E1D1B; color: var(--hanji); border: 1px solid rgba(217, 203, 182, .38);
+  box-shadow: 0 26px 50px -32px rgba(20, 19, 18, .7);
+}
+.v-card::before { content: ""; position: absolute; inset: 6px; border: 1px solid rgba(217, 203, 182, .16); border-radius: 2px; pointer-events: none; }
+.v-top { position: relative; display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; padding-bottom: 13px; border-bottom: 1px solid rgba(247, 245, 240, .18); }
+.v-brand { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.v-brand img { width: 30px; height: 30px; border-radius: 50%; box-shadow: 0 0 0 1.5px rgba(217, 203, 182, .62); flex: none; }
+.v-brand-wm { font-family: var(--font); font-weight: 600; font-size: 18px; letter-spacing: -.02em; line-height: 1; color: var(--hanji); }
+.v-brand-wm span { color: #D9CBB6; }
+.v-badge { display: inline-block; font-size: 10.5px; font-weight: 700; letter-spacing: .14em; padding: 5px 9px; border: 1px solid rgba(217, 203, 182, .58); color: #D9CBB6; border-radius: 2px; white-space: nowrap; line-height: 1.35; }
+.v-venue { position: relative; padding: 16px 0 2px; }
+.v-venue-en { margin: 0; font-family: var(--disp); font-size: clamp(21px, 5.4vw, 26px); font-weight: 600; letter-spacing: -.02em; line-height: 1.2; color: var(--hanji); }
+.v-venue-ko { margin: 4px 0 0; font-size: 13px; color: #C9C4B9; letter-spacing: .05em; }
+.v-code-wrap { position: relative; margin-top: 14px; padding: 12px 12px 12px 14px; display: flex; align-items: center; flex-wrap: wrap; gap: 6px 12px; background: rgba(247, 245, 240, .07); border: 1px dashed rgba(217, 203, 182, .55); border-radius: 2px; }
+.v-code-lbl { flex: 1 0 100%; font-size: 10.5px; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; color: #C9C4B9; line-height: 1.4; }
+.v-code { font-family: ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace; font-size: clamp(20px, 5.6vw, 27px); font-weight: 700; letter-spacing: .03em; color: #F7F5F0; line-height: 1.2; word-break: break-all; }
+.v-copy { margin-left: auto; min-height: 40px; padding: 0 12px; border-radius: 2px; border: 1px solid rgba(217, 203, 182, .58); background: transparent; color: #F7F5F0; font: inherit; font-size: 12.5px; font-weight: 600; cursor: pointer; }
+.v-copy:hover { background: rgba(247, 245, 240, .1); }
+.v-grid { position: relative; display: grid; grid-template-columns: 1fr 1fr; gap: 0 18px; margin: 12px 0 0; border-top: 1px solid rgba(247, 245, 240, .14); }
+.v-grid > div { min-width: 0; padding: 9px 0; border-bottom: 1px solid rgba(247, 245, 240, .14); }
+.v-grid dt { margin: 0 0 2px; font-size: 10.5px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: #C9C4B9; line-height: 1.4; }
+.v-grid dd { margin: 0; font-size: 14px; font-weight: 600; color: #F7F5F0; line-height: 1.45; overflow-wrap: anywhere; }
+.v-grid dd.v-reg { text-decoration: line-through; color: #C9C4B9; font-weight: 500; }
+.v-grid dd.v-disc { color: #D9CBB6; }
+.v-pay { position: relative; display: flex; align-items: baseline; justify-content: space-between; gap: 12px; padding: 12px 0 2px; }
+.v-pay span { font-size: 11.5px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: #C9C4B9; }
+.v-pay strong { font-family: var(--disp); font-size: clamp(24px, 6.4vw, 30px); font-weight: 600; color: #D9CBB6; letter-spacing: -.01em; line-height: 1.15; }
+.v-instr { position: relative; margin-top: 10px; padding: 11px 13px; background: rgba(247, 245, 240, .06); border-left: 2px solid #8B7355; border-radius: 0 2px 2px 0; }
+.v-instr p { margin: 0; font-size: 13px; line-height: 1.6; color: #F7F5F0; }
+.v-instr p + p { margin-top: 4px; }
+.v-instr .vi-cur { color: #D9CBB6; font-weight: 600; }
+.v-meta { position: relative; margin-top: 11px; font-size: 12px; color: #C9C4B9; line-height: 1.6; }
+.v-meta p { margin: 0; }
+.v-save { position: relative; margin: 10px 0 0; font-size: 11.5px; color: #C9C4B9; line-height: 1.55; }
+.v-caution { border: 1px solid var(--hair-strong); border-radius: 2px; padding: 14px 15px; background: var(--hanji-2); font-size: 13.5px; line-height: 1.68; color: #4E4B46; }
+.v-caution strong { display: block; font-size: 11px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--bronze); margin-bottom: 6px; }
+.v-caution p { margin: 0; }
+.v-caution p + p { margin-top: 6px; }
+.v-caution .vc-alt { color: var(--muted); font-size: 12.5px; line-height: 1.62; }
+.v-actions { display: grid; gap: 8px; grid-template-columns: 1fr; }
+@media (min-width: 520px) { .v-actions { grid-template-columns: 1fr 1fr; } }
+.v-actions .btn { width: 100%; padding: 0 14px; text-align: center; white-space: normal; line-height: 1.3; }
+
+/* ---------- print: only the voucher card ---------- */
+@media print {
+  body { background: #fff !important; padding: 0 !important; }
+  body > *:not(#overlayVoucher) { display: none !important; }
+  #overlayVoucher { position: static !important; display: block !important; }
+  #overlayVoucher .backdrop, #overlayVoucher .sheet-head, #overlayVoucher .v-actions { display: none !important; }
+  #overlayVoucher .sheet { position: static !important; width: auto !important; max-height: none !important; box-shadow: none !important; transform: none !important; opacity: 1 !important; overflow: visible !important; background: #fff !important; }
+  #overlayVoucher .sheet-body { overflow: visible !important; padding: 0 !important; }
+  .v-wrap { max-width: 100% !important; gap: 10px !important; }
+  .v-card { -webkit-print-color-adjust: exact; print-color-adjust: exact; box-shadow: none !important; }
+  .v-caution { page-break-inside: avoid; }
+}

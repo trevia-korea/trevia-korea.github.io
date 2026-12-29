@@ -113,6 +113,7 @@
         <button type="button" class="tab" data-filter="kfood" aria-pressed="false" data-i18n="catalog.kfood"></button>
         <button type="button" class="tab" data-filter="myeongin" aria-pressed="false" data-i18n="catalog.myeongin"></button>
         <button type="button" class="tab" data-filter="vip" aria-pressed="false" data-i18n="catalog.vip"></button>
+        <button type="button" class="tab" data-filter="wellness" aria-pressed="false" data-i18n="catalog.wellness"></button>
       </div>
       <div class="cards" id="cards"></div>
     </div>
@@ -534,6 +535,23 @@
       </button>
     </div>
     <div class="sheet-body" id="myBody"></div>
+  </div>
+</div>
+
+<!-- ============ VOUCHER SHEET ============ -->
+<div class="overlay" id="overlayVoucher" aria-hidden="true">
+  <div class="backdrop" data-close="1"></div>
+  <div class="sheet v-sheet" role="dialog" aria-modal="true" aria-labelledby="voucherHeading" tabindex="-1">
+    <div class="sheet-head">
+      <div class="sheet-head-txt">
+        <span class="sheet-kicker" id="voucherKicker"></span>
+        <span class="sheet-title" id="voucherHeading"></span>
+      </div>
+      <button type="button" class="icon-btn" data-close="1" aria-label="닫기" data-i18n-aria="common.close">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </div>
+    <div class="sheet-body" id="voucherBody"></div>
   </div>
 </div>
 

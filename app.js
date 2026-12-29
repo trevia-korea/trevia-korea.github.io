@@ -21,6 +21,10 @@
     });
   }
   function pad2(n) { return (n < 10 ? '0' : '') + n; }
+  function won(n) { return '₩' + Number(n || 0).toLocaleString('en-US'); }
+  function todayIso() { var d = new Date(); return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate()); }
+  function durText(n) { if (lang === 'ko') return n + '분'; if (lang === 'ja') return n + '分'; if (lang === 'zh') return n + '分钟'; return n + ' min'; }
+  function rand4() { var A = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789', s = ''; for (var i = 0; i < 4; i++) s += A.charAt(Math.floor(Math.random() * A.length)); return s; }
 
   var ICO = {
     arrow: '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>',
@@ -79,6 +83,7 @@
     try {
       return window.localStorage.getItem('tvi.booking.' + id) !== null ||
         window.localStorage.getItem('tvi.inquiry.' + id) !== null ||
+        window.localStorage.getItem('tvi.voucher.' + id) !== null ||
         window.localStorage.getItem('tvi.cs.' + id) !== null;
     } catch (e) { return false; }
   }
@@ -178,6 +183,7 @@
     renderCsRecent();
     updateBadges();
     if (openOverlay === $('#overlayMy')) renderMy();
+    if (openOverlay === $('#overlayVoucher')) renderVoucher();
     if (openOverlay === $('#overlayGoods')) renderGoodsDetail();
     if (openOverlay === $('#overlayBoard') && boardPost) renderBoardDetail();
     if (detail && detail.result) renderFormResult();
@@ -187,7 +193,7 @@
 
   /* ---------------- catalog ---------------- */
   function setFilter(f) {
-    if (['all', 'kfood', 'myeongin', 'vip'].indexOf(f) < 0) f = 'all';
+    if (['all', 'kfood', 'myeongin', 'vip', 'wellness'].indexOf(f) < 0) f = 'all';
     filter = f;
     ssSet('tvi.tab', f);
     $$('.tab').forEach(function (b) {
@@ -508,7 +514,7 @@
   function openDetail(id) {
     var p = prodById(id);
     if (!p) return;
-    detail = { id: id, date: p.type === 'booking' ? DATES[0] : '', count: 1, gIdx: 0, result: null };
+    detail = { id: id, date: p.type === 'booking' ? DATES[0] : '', count: 1, gIdx: 0, result: null, course: 0 };
     renderDetail();
     openSheet('detail');
   }
@@ -583,6 +589,7 @@
     var p = prodById(detail.id), L = pl(p);
     $('#detailKicker').textContent = L.sub;
     $('#detailHeading').textContent = L.title;
+    if (p.type === 'voucher') { renderVoucherDetail(p, L); return; }
 
     var g = L.gallery || [];
     var i0 = Math.max(0, Math.min(g.length - 1, detail.gIdx));
@@ -659,7 +666,9 @@
   function updateTotal(animate) {
     if (!detail) return;
     var p = prodById(detail.id);
-    if (!p || p.type !== 'booking') return;
+    if (!p) return;
+    if (p.type === 'voucher') { updateVoucherTotal(animate); return; }
+    if (p.type !== 'booking') return;
     var total = PRICE_HARIM * detail.count;
     var val = $('#dTotalVal'), formula = $('#dTotalFormula'), usd = $('#dTotalUsd'), box = $('#dTotalBox');
     if (val) val.textContent = money(total);
@@ -670,6 +679,269 @@
       void box.offsetWidth;
       box.classList.add('pulse');
     }
+  }
+
+  /* ---------------- MyeongDong Mud Spa — 10% mobile voucher (B plan) ---------------- */
+  function mudOff(price) { return Math.round(price * 0.9); }
+
+  function buildMudMenuHtml(p, L) {
+    var html = '';
+    for (var c = 0; c < L.menuCats.length; c++) {
+      html += '<div class="mud-cat"><div class="mud-cat-head"><h4>' + esc(L.menuCats[c]) + '</h4>' + (c === 0 ? '<span class="mud-women">' + esc(L.womenOnly) + '</span>' : '') + '</div><ul class="mud-items">';
+      p.menu.forEach(function (m, i) {
+        if (m.cat !== c) return;
+        html += '<li class="mud-item"><div class="mi-main"><span class="mi-name">' + esc(L.menuItems[i]) + ' <small>· ' + esc(durText(m.dur)) + '</small></span>' +
+          (L.menuNotes[i] ? '<span class="mi-note">' + esc(L.menuNotes[i]) + '</span>' : '') + '</div>' +
+          '<span class="mi-price"><s>' + esc(won(m.price)) + '</s><strong>' + esc(won(mudOff(m.price))) + '</strong></span></li>';
+      });
+      html += '</ul></div>';
+    }
+    return '<div class="mud-menu">' + html + '<p class="mud-fine">' + esc(L.priceNote) + '</p></div>';
+  }
+
+  function buildVoucherFormHtml(p, L) {
+    var opts = '';
+    for (var c = 0; c < L.menuCats.length; c++) {
+      opts += '<optgroup label="' + esc(L.menuCats[c]) + '">';
+      p.menu.forEach(function (m, i) {
+        if (m.cat !== c) return;
+        opts += '<option value="' + i + '"' + (detail.course === i ? ' selected' : '') + '>' + esc(L.menuItems[i] + ' · ' + durText(m.dur) + ' · ' + won(mudOff(m.price))) + '</option>';
+      });
+      opts += '</optgroup>';
+    }
+    var stepper = '<div class="stepper">' +
+      '<button type="button" data-step="-1"' + (detail.count <= 1 ? ' disabled' : '') + '>−</button>' +
+      '<output id="dCount" aria-live="polite">' + detail.count + '</output>' +
+      '<button type="button" data-step="1"' + (detail.count >= 10 ? ' disabled' : '') + '>+</button>' +
+      '</div>';
+    return '<form id="vForm" class="form" novalidate>' +
+      '<label class="field"><span class="field-label">' + esc(L.courseLabel) + '</span>' +
+        '<select class="select" name="course" id="vCourse">' + opts + '</select><span class="field-err" data-err="course"></span></label>' +
+      '<div class="form-row">' +
+        '<label class="field"><span class="field-label">' + esc(L.dateLabel) + ' <span class="req">' + esc(t('common.required')) + '</span></span>' +
+          '<input class="input" type="date" name="vdate" min="' + todayIso() + '" value="' + esc(detail.date || '') + '"><span class="field-err" data-err="vdate"></span></label>' +
+        '<div class="field"><span class="field-label">' + esc(L.countLabel) + '</span>' + stepper + '</div>' +
+      '</div>' +
+      '<div class="form-row">' +
+        '<label class="field"><span class="field-label">' + esc(L.nameLabel) + ' <span class="req">' + esc(t('common.required')) + '</span></span>' +
+          '<input class="input" name="name" type="text" maxlength="40" autocomplete="name"><span class="field-err" data-err="name"></span></label>' +
+        '<label class="field"><span class="field-label">' + esc(L.contactLabel) + ' <span class="req">' + esc(t('common.required')) + '</span></span>' +
+          '<input class="input" name="contact" type="text" maxlength="80" autocomplete="on" placeholder="' + esc(L.contactPh) + '"><span class="field-err" data-err="contact"></span></label>' +
+      '</div>' +
+      '<div class="total-box v-total" id="vTotalBox" aria-live="polite">' +
+        '<div class="vt-lines">' +
+          '<span class="vt-cap">' + esc(L.totalTitle) + '</span>' +
+          '<span class="vt-row"><span class="tb-label">' + esc(L.totalRegular) + '</span><span class="vt-reg" id="vTotalReg"></span></span>' +
+          '<span class="vt-row"><span class="tb-label">' + esc(L.totalDiscount) + '</span><span class="vt-disc" id="vTotalDisc"></span></span>' +
+          '<span class="tb-formula" id="vTotalFormula"></span>' +
+        '</div>' +
+        '<div class="vt-pay"><span class="tb-label">' + esc(L.totalPay) + '</span><span class="tb-val" id="vTotalVal"></span></div>' +
+      '</div>' +
+      '<div class="form-actions"><button type="submit" class="btn btn-primary btn-block">' + esc(L.submitLabel) + '</button></div>' +
+      '</form>';
+  }
+
+  function renderVoucherDetail(p, L) {
+    var facts = '<dl class="fact-grid">' + (L.factsDetail || []).map(function (r) {
+      return '<div class="fact-row"><dt>' + esc(r[0]) + '</dt><dd>' + esc(r[1]) + '</dd></div>';
+    }).join('') + '</dl>';
+    var steps = '<ul class="policy-list">' + (L.howSteps || []).map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>';
+    var html = '<div class="d-stage"><img src="' + esc(p.img) + '" alt="' + esc(L.imgAlt) + '"></div>' +
+      '<div class="d-head">' +
+        '<p class="d-cat">' + esc(L.sub) + '</p>' +
+        '<h2 class="d-title">' + esc(L.title) + '</h2>' +
+        '<p class="d-intro">' + esc(L.intro) + '</p>' +
+        '<div class="note">' + esc(L.notice) + '</div>' +
+        '<p class="pillline">' + ICO.check + '<span>' + esc(L.noticeBox) + '</span></p>' +
+      '</div>' +
+      '<section class="d-sec"><h3 class="d-sec-title">' + esc(L.priceTitle) + '<small>' + esc(L.priceSub) + '</small></h3>' + buildMudMenuHtml(p, L) + '</section>' +
+      '<section class="d-sec"><h3 class="d-sec-title">' + esc(L.factsTitle) + '</h3>' + facts +
+        '<div class="mud-links">' +
+          '<a class="link-card" href="' + esc(p.brochure) + '" target="_blank" rel="noopener"><span><strong>' + esc(L.brochureTitle) + '</strong><span>' + esc(L.brochureSub) + '</span></span>' + ICO.ext + '</a>' +
+          '<a class="btn btn-outline btn-sm mud-wa" href="https://wa.me/' + esc(p.whatsapp) + '" target="_blank" rel="noopener">' + esc(L.whatsappBtn) + '</a>' +
+        '</div>' +
+      '</section>' +
+      '<section class="d-sec"><h3 class="d-sec-title">' + esc(L.howTitle) + '</h3>' + steps + '</section>' +
+      '<section class="d-sec" id="dFormSec"><div class="form-card">' +
+        '<div class="fc-head"><h3>' + esc(L.formTitle) + '</h3><span class="chip-ok">' + esc(L.formBadge) + '</span></div>' +
+        '<div id="formResult"></div>' +
+        buildVoucherFormHtml(p, L) +
+      '</div></section>';
+    var body = $('#detailBody');
+    body.innerHTML = '<div class="sheet-body-inner">' + html + '</div>';
+    body.scrollTop = 0;
+    updateVoucherTotal(false);
+    renderVoucherResult();
+  }
+
+  function updateVoucherTotal(animate) {
+    if (!detail) return;
+    var p = prodById('mudspa');
+    if (!p) return;
+    var L = pl(p);
+    var idx = Math.max(0, Math.min(p.menu.length - 1, +detail.course || 0));
+    var m = p.menu[idx];
+    var reg = m.price * detail.count, pay = mudOff(m.price) * detail.count;
+    var el;
+    if ((el = $('#vTotalReg'))) el.textContent = won(reg);
+    if ((el = $('#vTotalDisc'))) el.textContent = '−' + won(reg - pay);
+    if ((el = $('#vTotalFormula'))) el.textContent = L.menuItems[idx] + ' · ' + durText(m.dur) + ' × ' + ppl(detail.count);
+    if ((el = $('#vTotalVal'))) el.textContent = won(pay);
+    var box = $('#vTotalBox');
+    if (box && animate) { box.classList.remove('pulse'); void box.offsetWidth; box.classList.add('pulse'); }
+  }
+
+  function makeVoucherCode(now) {
+    var stamp = String(now.getFullYear()) + pad2(now.getMonth() + 1) + pad2(now.getDate());
+    var code = 'TVI-MUD-' + stamp + '-' + rand4();
+    for (var i = 0; i < 40 && recordExists(code); i++) code = 'TVI-MUD-' + stamp + '-' + rand4();
+    return code;
+  }
+
+  function handleVoucherSubmit(e) {
+    e.preventDefault();
+    if (!detail) return;
+    var form = e.target, p = prodById('mudspa'), L = pl(p);
+    clearErrs(form);
+    var cIdx = parseInt(form.elements['course'].value, 10);
+    if (isNaN(cIdx) || !p.menu[cIdx]) cIdx = 0;
+    var vdate = form.elements['vdate'].value;
+    var name = form.elements['name'].value.trim();
+    var contact = form.elements['contact'].value.trim();
+    var ok = true;
+    if (!vdate) { setErr(form, 'vdate', L.errDate); ok = false; }
+    else if (vdate < todayIso()) { setErr(form, 'vdate', L.errDatePast); ok = false; }
+    if (!name) { setErr(form, 'name', L.errName); ok = false; }
+    if (!contact) { setErr(form, 'contact', L.errContact); ok = false; }
+    else if (contact.indexOf('@') > -1) { if (!isEmail(contact)) { setErr(form, 'contact', L.errContact); ok = false; } }
+    else if (digits(contact).length < 8) { setErr(form, 'contact', L.errContact); ok = false; }
+    if (!ok) { focusFirstInvalid(form); return; }
+
+    detail.course = cIdx;
+    var now = new Date();
+    var code = makeVoucherCode(now);
+    var m = p.menu[cIdx], reg = m.price * detail.count, pay = mudOff(m.price) * detail.count;
+    var rec = {
+      id: code, kind: 'voucher', product: 'mudspa', course: cIdx, date: vdate, count: detail.count,
+      name: name, contact: contact, listTotal: reg, discount: reg - pay, total: pay,
+      status: 'issued', lang: lang, createdAt: now.toISOString()
+    };
+    if (!lsSet('tvi.voucher.' + code, JSON.stringify(rec))) { toast('저장에 실패했습니다. / Could not save.'); return; }
+    detail.result = { kind: 'voucher', rec: rec };
+    renderVoucherResult();
+    updateBadges();
+    openVoucher(code);
+  }
+
+  function renderVoucherResult() {
+    var box = $('#formResult');
+    if (!box) return;
+    if (!detail || !detail.result || detail.result.kind !== 'voucher') { box.innerHTML = ''; return; }
+    var p = prodById('mudspa'), L = pl(p), rec = detail.result.rec;
+    box.innerHTML = '<div class="success" role="status">' +
+      '<span class="badge badge-ok">' + esc(L.successTitle) + '</span>' +
+      '<p class="success-no">' + esc(rec.id) + '</p>' +
+      '<p class="success-sum">' + esc(L.menuItems[rec.course] + ' · ' + fmtDate(rec.date) + ' · ' + ppl(rec.count) + ' · ' + won(rec.total)) + '</p>' +
+      '<p class="success-body">' + esc(L.successBody) + '</p>' +
+      '<div class="success-actions">' +
+        '<button type="button" class="btn btn-primary btn-sm" data-act="open-voucher" data-id="' + esc(rec.id) + '">' + esc(L.openVoucher) + '</button>' +
+        '<button type="button" class="btn btn-ghost btn-sm" data-act="open-my" data-tab="vouchers">' + esc(t('d.viewMy')) + '</button>' +
+      '</div></div>';
+  }
+
+  /* ---- voucher overlay (mobile discount voucher card) ---- */
+  var voucherId = null;
+  function voucherById(code) {
+    var raw = lsGet('tvi.voucher.' + code, null);
+    if (!raw) return null;
+    try { return JSON.parse(raw); } catch (e) { return null; }
+  }
+  function voucherWhatsappHref(rec, L) {
+    var p = prodById('mudspa');
+    var m = p.menu[rec.course] || p.menu[0];
+    var msg = String(L.vWaTemplate || '')
+      .replace('{code}', rec.id)
+      .replace('{course}', L.menuItems[rec.course] + ' (' + durText(m.dur) + ')')
+      .replace('{date}', rec.date)
+      .replace('{n}', String(rec.count))
+      .replace('{name}', rec.name);
+    return 'https://wa.me/' + p.whatsapp + '?text=' + encodeURIComponent(msg);
+  }
+  function renderVoucher() {
+    var body = $('#voucherBody');
+    if (!body) return;
+    var rec = voucherId ? voucherById(voucherId) : null;
+    if (!rec) { body.innerHTML = ''; return; }
+    var p = prodById(rec.product) || prodById('mudspa'), L = pl(p);
+    var m = p.menu[rec.course] || p.menu[0];
+    var kicker = $('#voucherKicker'), heading = $('#voucherHeading');
+    if (kicker) kicker.textContent = L.vKicker;
+    if (heading) heading.textContent = L.vHeading;
+    var instr = '';
+    if (lang !== 'en' && lang !== 'ko') instr += '<p class="vi-cur">' + esc(L.vInstr) + '</p>';
+    instr += '<p lang="ko">' + esc(p.instrKo) + '</p><p lang="en">' + esc(p.instrEn) + '</p>';
+    var caut;
+    if (lang === 'ko') caut = '<p lang="ko">' + esc(p.cautionKo) + '</p><p lang="en" class="vc-alt">' + esc(p.cautionEn) + '</p>';
+    else if (lang === 'en') caut = '<p lang="en">' + esc(p.cautionEn) + '</p><p lang="ko" class="vc-alt">' + esc(p.cautionKo) + '</p>';
+    else caut = '<p>' + esc(L.vCaution) + '</p><p lang="en" class="vc-alt">' + esc(p.cautionEn) + '</p><p lang="ko" class="vc-alt">' + esc(p.cautionKo) + '</p>';
+    body.innerHTML = '<div class="sheet-body-inner v-wrap">' +
+      '<article class="v-card" id="voucherCard">' +
+        '<header class="v-top">' +
+          '<div class="v-brand"><img src="assets/crest.webp" alt="" width="30" height="30"><span class="v-brand-wm">tvi<span>트비</span></span></div>' +
+          '<span class="v-badge">' + esc(p.partnerBadge) + '</span>' +
+        '</header>' +
+        '<div class="v-venue"><p class="v-venue-en">' + esc(p.venueEn) + '</p><p class="v-venue-ko" lang="ko">' + esc(p.venueKo) + '</p></div>' +
+        '<div class="v-code-wrap"><span class="v-code-lbl">' + esc(L.vCodeLabel) + '</span>' +
+          '<strong class="v-code" id="vCode">' + esc(rec.id) + '</strong>' +
+          '<button type="button" class="v-copy" data-act="copy-code">' + esc(L.vCopy) + '</button></div>' +
+        '<dl class="v-grid">' +
+          '<div><dt>' + esc(L.vCourse) + '</dt><dd>' + esc(L.menuItems[rec.course] + ' · ' + durText(m.dur)) + '</dd></div>' +
+          '<div><dt>' + esc(L.vGuests) + '</dt><dd>' + esc(ppl(rec.count)) + '</dd></div>' +
+          '<div><dt>' + esc(L.vDate) + '</dt><dd>' + esc(fmtDate(rec.date)) + '</dd></div>' +
+          '<div><dt>' + esc(L.vName) + '</dt><dd>' + esc(rec.name) + '</dd></div>' +
+          '<div><dt>' + esc(L.vRegular) + '</dt><dd class="v-reg">' + esc(won(rec.listTotal)) + '</dd></div>' +
+          '<div><dt>' + esc(L.vDiscount) + '</dt><dd class="v-disc">−' + esc(won(rec.discount)) + '</dd></div>' +
+        '</dl>' +
+        '<div class="v-pay"><span>' + esc(L.vTotal) + '</span><strong>' + esc(won(rec.total)) + '</strong></div>' +
+        '<div class="v-instr">' + instr + '</div>' +
+        '<div class="v-meta"><p>' + esc(p.addressLine) + '</p><p>' + esc(p.hoursLine) + '</p></div>' +
+        '<p class="v-save">' + esc(L.vSaveNote) + '</p>' +
+      '</article>' +
+      '<div class="v-caution"><strong>' + esc(L.vCautionTitle) + '</strong>' + caut + '</div>' +
+      '<div class="v-actions">' +
+        '<button type="button" class="btn btn-primary" data-act="copy-code">' + esc(L.vCopy) + '</button>' +
+        '<button type="button" class="btn btn-outline" data-act="voucher-print">' + esc(L.vPrint) + '</button>' +
+        '<a class="btn btn-outline" href="' + esc(voucherWhatsappHref(rec, L)) + '" target="_blank" rel="noopener">' + esc(L.vWhatsapp) + '</a>' +
+        '<button type="button" class="btn btn-ghost" data-act="voucher-close">' + esc(L.vClose) + '</button>' +
+      '</div>' +
+    '</div>';
+    body.scrollTop = 0;
+  }
+  function openVoucher(code) {
+    if (!code || !voucherById(code)) return;
+    voucherId = code;
+    renderVoucher();
+    openSheet('voucher');
+  }
+  function legacyCopy(txt) {
+    try {
+      var ta = document.createElement('textarea');
+      ta.value = txt; ta.setAttribute('readonly', ''); ta.style.position = 'fixed'; ta.style.top = '0'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.focus(); ta.select();
+      var ok = false;
+      try { ok = document.execCommand('copy'); } catch (e) {}
+      document.body.removeChild(ta);
+      return ok;
+    } catch (e2) { return false; }
+  }
+  function copyCodeText(txt) {
+    var p = prodById('mudspa'), L = pl(p);
+    function done(ok) { toast(ok ? L.vCopied : L.vCopyFail); }
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(txt).then(function () { done(true); }, function () { done(legacyCopy(txt)); });
+      } else { done(legacyCopy(txt)); }
+    } catch (e) { done(legacyCopy(txt)); }
   }
 
   /* ---------------- request delivery: optional endpoint, else email hand-off ---------------- */
@@ -757,6 +1029,7 @@
     var box = $('#formResult');
     if (!box) return;
     if (!detail || !detail.result) { box.innerHTML = ''; return; }
+    if (detail.result.kind === 'voucher') { renderVoucherResult(); return; }
     var p = prodById(detail.id), L = pl(p), r = detail.result, rec = r.rec;
     var viaMail = r.delivered === false;
     var title, body, sum;
@@ -1025,15 +1298,38 @@
       '</article>';
   }
 
+  function renderVoucherRec(r) {
+    var p = prodById(r.product) || prodById('mudspa'), L = pl(p);
+    var m = p.menu[r.course] || p.menu[0];
+    var rows = [
+      [t('my.course'), L.menuItems[r.course] + ' · ' + durText(m.dur)],
+      [t('my.visitDate'), fmtDate(r.date)],
+      [t('my.people'), ppl(r.count)],
+      [t('my.total'), won(r.total)],
+      [t('my.orderer'), r.name],
+      [t('my.contact'), r.contact],
+      [t('my.created'), fmtStamp(r.createdAt)]
+    ];
+    return '<article class="rec" data-rec="' + esc(r.id) + '">' +
+      '<div class="rec-top"><span class="badge badge-ok">' + esc(t('my.statusIssued')) + '</span>' +
+      '<span class="rec-no">' + esc(t('my.noVoucher')) + ' ' + esc(r.id) + '</span></div>' +
+      '<h3 class="rec-title">' + esc(L.title) + '</h3>' +
+      gridHtml(rows) +
+      '<div class="rec-actions"><button type="button" class="btn btn-primary btn-sm" data-act="open-voucher" data-id="' + esc(r.id) + '">' + esc(t('my.viewVoucher')) + '</button></div>' +
+      '</article>';
+  }
+
   function renderMy() {
     var body = $('#myBody');
     if (!body) return;
     var prevScroll = body.scrollTop;
     var bookings = listRecords('tvi.booking.');
     var inqs = listRecords('tvi.inquiry.');
+    var vouchers = listRecords('tvi.voucher.');
     var cs = listRecords('tvi.cs.');
-    var counts = { bookings: bookings.length, inquiries: inqs.length, cs: cs.length };
-    var tabs = '<div class="my-tabs" role="tablist">' + [['bookings', 'my.tabBookings'], ['inquiries', 'my.tabInquiries'], ['cs', 'my.tabCs']].map(function (x) {
+    var counts = { bookings: bookings.length, inquiries: inqs.length, vouchers: vouchers.length, cs: cs.length };
+    if (myTab === 'vouchers' && !vouchers.length && !counts.bookings && !counts.inquiries && !counts.cs) { /* keep tab */ }
+    var tabs = '<div class="my-tabs" role="tablist">' + [['bookings', 'my.tabBookings'], ['inquiries', 'my.tabInquiries'], ['vouchers', 'my.tabVouchers'], ['cs', 'my.tabCs']].map(function (x) {
       return '<button type="button" class="my-tab" role="tab" data-mytab="' + x[0] + '" aria-selected="' + (myTab === x[0] ? 'true' : 'false') + '">' +
         esc(t(x[1])) + ' <span class="n">' + counts[x[0]] + '</span></button>';
     }).join('') + '</div>';
@@ -1041,6 +1337,7 @@
     var listHtml;
     if (myTab === 'bookings') listHtml = bookings.length ? bookings.map(renderBooking).join('') : emptyHtml('my.emptyBookings');
     else if (myTab === 'inquiries') listHtml = inqs.length ? inqs.map(renderInquiry).join('') : emptyHtml('my.emptyInquiries');
+    else if (myTab === 'vouchers') listHtml = vouchers.length ? vouchers.map(renderVoucherRec).join('') : emptyHtml('my.emptyVouchers');
     else listHtml = cs.length ? cs.map(renderCs).join('') : emptyHtml('my.emptyCs');
 
     body.innerHTML = '<div class="sheet-body-inner">' + tabs + '<p class="my-note">' + esc(t('my.note')) + '</p>' + listHtml + '</div>';
@@ -1071,6 +1368,7 @@
   function updateBadges() {
     var n = listRecords('tvi.booking.').filter(function (r) { return r.status === 'received'; }).length +
       listRecords('tvi.inquiry.').filter(function (r) { return r.status === 'received'; }).length +
+      listRecords('tvi.voucher.').length +
       listRecords('tvi.cs.').length;
     $$('.js-count').forEach(function (el) {
       el.textContent = String(n);
@@ -1089,7 +1387,7 @@
 
   /* ---------------- overlay ---------------- */
   function openSheet(which) {
-    var ov = which === 'detail' ? $('#overlayDetail') : which === 'goods' ? $('#overlayGoods') : which === 'board' ? $('#overlayBoard') : which === 'image' ? $('#overlayImage') : $('#overlayMy');
+    var ov = which === 'detail' ? $('#overlayDetail') : which === 'goods' ? $('#overlayGoods') : which === 'board' ? $('#overlayBoard') : which === 'image' ? $('#overlayImage') : which === 'voucher' ? $('#overlayVoucher') : $('#overlayMy');
     if (openOverlay && openOverlay !== ov) {
       openOverlay.classList.remove('open');
       openOverlay.setAttribute('aria-hidden', 'true');
@@ -1124,7 +1422,7 @@
     var savedLang = lsGet('tvi.lang', DEFAULT_LANG);
     if (STR[savedLang]) lang = savedLang;
     var savedTab = ssGet('tvi.tab', 'all');
-    if (['all', 'kfood', 'myeongin', 'vip'].indexOf(savedTab) > -1) filter = savedTab;
+    if (['all', 'kfood', 'myeongin', 'vip', 'wellness'].indexOf(savedTab) > -1) filter = savedTab;
 
     applyI18n();
     setFilter(filter);
@@ -1279,7 +1577,7 @@
         if (step) {
           var p = prodById(detail.id);
           var min = p.type === 'booking' ? HARIM_MIN : 1;
-          var max = p.type === 'booking' ? HARIM_MAX : INQ_MAX;
+          var max = p.type === 'booking' ? HARIM_MAX : (p.type === 'voucher' ? 10 : INQ_MAX);
           var d = +step.getAttribute('data-step');
           detail.count = Math.max(min, Math.min(max, detail.count + d));
           var out = $('#dCount');
@@ -1299,6 +1597,8 @@
           var tab = act.getAttribute('data-tab') || 'bookings';
           closeSheet($('#overlayDetail'));
           window.setTimeout(function () { openMy(tab); }, 40);
+        } else if (a === 'open-voucher') {
+          openVoucher(act.getAttribute('data-id'));
         } else if (a === 'dismiss-success') {
           detail.result = null;
           renderFormResult();
@@ -1309,6 +1609,16 @@
 
       detailBody.addEventListener('submit', function (e) {
         if (e.target && e.target.id === 'dForm') handleDetailSubmit(e);
+        else if (e.target && e.target.id === 'vForm') handleVoucherSubmit(e);
+      });
+      detailBody.addEventListener('change', function (e) {
+        if (!detail) return;
+        if (e.target && e.target.id === 'vCourse') {
+          detail.course = Math.max(0, Math.min(8, parseInt(e.target.value, 10) || 0));
+          updateVoucherTotal(true);
+        } else if (e.target && e.target.name === 'vdate') {
+          detail.date = e.target.value || '';
+        }
       });
 
       function clearFieldErr(e) {
@@ -1351,6 +1661,8 @@
           if (ask) ask.focus();
         } else if (a === 'cancel-yes') {
           cancelBooking(act.getAttribute('data-id'));
+        } else if (a === 'open-voucher') {
+          openVoucher(act.getAttribute('data-id'));
         } else if (a === 'go-programs') {
           closeSheet();
           window.setTimeout(function () {
@@ -1358,6 +1670,19 @@
             if (el) { try { el.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (err) { el.scrollIntoView(); } }
           }, 100);
         }
+      });
+    }
+
+    /* voucher sheet actions */
+    var voucherBody = $('#voucherBody');
+    if (voucherBody) {
+      voucherBody.addEventListener('click', function (e) {
+        var act = e.target.closest('[data-act]');
+        if (!act) return;
+        var a = act.getAttribute('data-act');
+        if (a === 'copy-code') { if (voucherId) copyCodeText(voucherId); }
+        else if (a === 'voucher-print') { try { window.print(); } catch (err) {} }
+        else if (a === 'voucher-close') { closeSheet(); }
       });
     }
 
