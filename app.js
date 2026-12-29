@@ -182,6 +182,7 @@
     if (openOverlay === $('#overlayBoard') && boardPost) renderBoardDetail();
     if (detail && detail.result) renderFormResult();
     renderCsResult();
+    if (heroSoundPaint) heroSoundPaint();
   }
 
   /* ---------------- catalog ---------------- */
@@ -390,52 +391,100 @@
     openSheet('image');
   }
 
-  /* ---------------- videos: poster + YouTube embed (reveal only once the player really starts) ---------------- */
-  function initVideos() {
-    if (!/^https?:$/.test(window.location.protocol)) return;
-    var pending = [];
-    $$('.vframe[data-video]').forEach(function (f, i) {
-      var id = f.getAttribute('data-video');
-      if (!id || f.querySelector('iframe')) return;
-      var ifr = document.createElement('iframe');
-      ifr.className = 'viframe';
-      var q = 'autoplay=1&mute=1&loop=1&playlist=' + id + '&controls=1&rel=0&playsinline=1&modestbranding=1&enablejsapi=1';
-      try { q += '&origin=' + encodeURIComponent(window.location.origin); } catch (e) {}
-      ifr.setAttribute('src', 'https://www.youtube-nocookie.com/embed/' + id + '?' + q);
-      ifr.setAttribute('title', 'tvi트비 YouTube');
-      ifr.setAttribute('allow', 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share');
-      ifr.setAttribute('allowfullscreen', '');
-      ifr.setAttribute('loading', f.hasAttribute('data-video-lazy') ? 'lazy' : 'eager');
-      ifr.setAttribute('referrerpolicy', 'strict-origin-when-cross-origin');
-      f.appendChild(ifr);
-      pending.push({ frame: f, iframe: ifr, id: 'tviyt' + i });
-    });
-    if (!pending.length) return;
-    var timer = window.setInterval(function () {
-      if (!pending.length) { window.clearInterval(timer); return; }
-      pending.forEach(function (p) {
-        try { p.iframe.contentWindow.postMessage(JSON.stringify({ event: 'listening', id: p.id, channel: 'widget' }), '*'); } catch (e) {}
-      });
-    }, 1200);
-    window.addEventListener('message', function (e) {
-      if (!e.origin || e.origin.indexOf('youtube') < 0) return;
-      var d = e.data;
-      if (typeof d === 'string') { try { d = JSON.parse(d); } catch (err) { return; } }
-      if (!d || typeof d !== 'object') return;
-      var playing = false;
-      if (d.event === 'infoDelivery' && d.info) {
-        if (d.info.playerState === 1 || (d.info.currentTime || 0) > 0.2) playing = true;
+  /* ---------------- hero background music (40s loop) + sound toggle ---------------- */
+  var heroSoundPaint = null;
+  function initHeroSound() {
+    var audio = document.getElementById('heroBgm');
+    var btn = document.getElementById('heroSound');
+    if (!audio || !btn) return;
+    var lbl = btn.querySelector('.hs-label');
+    function paint() {
+      var on = !audio.paused && !audio.ended;
+      btn.classList.toggle('is-on', on);
+      btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+      var text = t(on ? 'hero.soundOff' : 'hero.soundOn');
+      if (lbl) lbl.textContent = text;
+      btn.setAttribute('aria-label', text);
+    }
+    heroSoundPaint = paint;
+    btn.addEventListener('click', function () {
+      if (audio.paused) {
+        try { audio.volume = 0.55; } catch (e) {}
+        var p = audio.play();
+        if (p && p.catch) p.catch(function () { paint(); });
+      } else {
+        audio.pause();
       }
-      if (!playing) return;
-      var matched = false;
-      pending = pending.filter(function (p) {
-        if (d.id && p.id !== d.id) return true;
-        p.frame.classList.add('vf-loaded');
-        matched = true;
-        return false;
+      paint();
+    });
+    audio.addEventListener('play', paint);
+    audio.addEventListener('pause', paint);
+    audio.addEventListener('ended', paint);
+    paint();
+  }
+  function pauseHeroBgm() {
+    var a = document.getElementById('heroBgm');
+    if (a && !a.paused) { try { a.pause(); } catch (e) {} }
+    if (heroSoundPaint) heroSoundPaint();
+  }
+
+  /* ---------------- floating official channels bar (follows scroll) ---------------- */
+  function initSnsFloat() {
+    var bar = document.getElementById('snsFloat');
+    if (!bar) return;
+    var toggle = bar.querySelector('.fs-toggle');
+    function setOpen(open) {
+      bar.classList.toggle('is-open', open);
+      if (toggle) toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    }
+    if (toggle) {
+      toggle.addEventListener('click', function (e) {
+        e.stopPropagation();
+        setOpen(!bar.classList.contains('is-open'));
       });
-      if (!matched) pending.forEach(function (p) { p.frame.classList.add('vf-loaded'); });
-      if (!pending.length) window.clearInterval(timer);
+    }
+    document.addEventListener('click', function (e) {
+      if (!bar.classList.contains('is-open')) return;
+      if (e.target && bar.contains(e.target)) return;
+      setOpen(false);
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && bar.classList.contains('is-open')) setOpen(false);
+    });
+    function onScroll() {
+      var y = window.pageYOffset || document.documentElement.scrollTop || 0;
+      bar.classList.toggle('is-scrolled', y > 260);
+    }
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+  }
+
+  /* ---------------- videos: poster + click-to-play YouTube embed (sound on) ---------------- */
+  function initVideos() {
+    var inline = /^https?:$/.test(window.location.protocol);
+    $$('.vframe[data-video]').forEach(function (f) {
+      var id = f.getAttribute('data-video');
+      if (!id) return;
+      var trigger = f.querySelector('.vplay');
+      if (!trigger) return;
+      trigger.addEventListener('click', function (e) {
+        if (!inline) return; /* mini-app / file context: keep the anchor behaviour */
+        e.preventDefault();
+        if (f.querySelector('iframe')) return;
+        pauseHeroBgm();
+        var ifr = document.createElement('iframe');
+        ifr.className = 'viframe';
+        var q = 'autoplay=1&rel=0&playsinline=1&modestbranding=1&controls=1&enablejsapi=1';
+        try { q += '&origin=' + encodeURIComponent(window.location.origin); } catch (er) {}
+        ifr.setAttribute('src', 'https://www.youtube-nocookie.com/embed/' + id + '?' + q);
+        ifr.setAttribute('title', 'tvi트비 YouTube');
+        ifr.setAttribute('allow', 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share');
+        ifr.setAttribute('allowfullscreen', '');
+        ifr.setAttribute('loading', 'eager');
+        ifr.setAttribute('referrerpolicy', 'strict-origin-when-cross-origin');
+        f.appendChild(ifr);
+        f.classList.add('vf-loaded');
+      });
     });
   }
 
@@ -1085,6 +1134,8 @@
     renderPartners();
     renderCsRecent();
     updateBadges();
+    initHeroSound();
+    initSnsFloat();
     initVideos();
 
     /* Instagram: link straight to the official profile when the URL constant is set */
@@ -1199,6 +1250,8 @@
       if (wi) { scrollToInquiry(); return; }
       var isoon = e.target.closest ? e.target.closest('[data-action="insta-soon"]') : null;
       if (isoon) { toast(t('channels.instaSoon')); return; }
+      var tt = e.target.closest ? e.target.closest('[data-action="to-top"]') : null;
+      if (tt) { e.preventDefault(); try { window.scrollTo({ top: 0, behavior: 'smooth' }); } catch (err) { window.scrollTo(0, 0); } return; }
       var cl = e.target.closest ? e.target.closest('[data-close]') : null;
       if (cl && openOverlay) closeSheet();
     });

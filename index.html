@@ -56,6 +56,13 @@
       <div class="hero-cta">
         <a class="btn btn-primary" href="#programs"><span data-i18n="hero.cta1"></span></a>
         <a class="hero-link" href="#support"><span data-i18n="hero.cta2"></span></a>
+        <button type="button" class="hero-sound" id="heroSound" aria-pressed="false" aria-label="Sound on">
+          <span class="hs-ico" aria-hidden="true">
+            <svg class="hs-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.4h3.4L12.4 5.5v13l-5-3.9H4z"/><path d="M16.4 9.4l4.2 5.2M20.6 9.4l-4.2 5.2"/></svg>
+            <svg class="hs-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.4h3.4L12.4 5.5v13l-5-3.9H4z"/><path d="M15.8 9a4.3 4.3 0 0 1 0 6"/><path d="M18.6 6.4a8.2 8.2 0 0 1 0 11.2"/></svg>
+          </span>
+          <span class="hs-label">Sound on</span>
+        </button>
       </div>
       <p class="hero-note"><span data-i18n="hero.note"></span></p>
       <ul class="trust">
@@ -68,6 +75,7 @@
       <source src="assets/hero-bg.mp4" type="video/mp4">
     </video>
     <div class="hero-bg-scrim" aria-hidden="true"></div>
+    <audio id="heroBgm" loop preload="none" src="assets/hero-bgm.mp3"></audio>
   </section>
 
   <!-- ============ OFFICIAL CHANNELS (SNS) ============ -->
@@ -133,10 +141,11 @@
           <img class="vposter" src="assets/yt-1hpVD9P6NUw.webp" alt="Harim Chicken Road tour — tvi트비 film cover" data-i18n-alt="video.heroPosterAlt" width="1280" height="720" loading="lazy">
           <a class="vplay" href="https://www.youtube.com/watch?v=1hpVD9P6NUw" target="_blank" rel="noopener" aria-label="Play video" data-i18n-aria="video.play">
             <span class="vplay-btn"><svg viewBox="0 0 24 24" width="30" height="30" fill="currentColor" aria-hidden="true"><path d="M8 5.2v13.6L19 12z"/></svg></span>
-            <span class="vplay-label" data-i18n="video.watchOnYt"></span>
+            <span class="vplay-label" data-i18n="video.play"></span>
           </a>
         </div>
         <figcaption data-i18n="video.heroCap"></figcaption>
+        <a class="film-yt" href="https://www.youtube.com/watch?v=1hpVD9P6NUw" target="_blank" rel="noopener"><span data-i18n="video.watchOnYt"></span></a>
       </figure>
     </div>
   </section>
@@ -367,7 +376,7 @@
                 <img class="vposter" src="assets/yt-aOyOX7pDSzY.webp" alt="Busan Year-End Night Jazz — tvi트비 short film cover" data-i18n-alt="video.channelPosterAlt" width="1280" height="720" loading="lazy">
                 <a class="vplay" href="https://www.youtube.com/watch?v=aOyOX7pDSzY" target="_blank" rel="noopener" aria-label="Play video" data-i18n-aria="video.play">
                   <span class="vplay-btn"><svg viewBox="0 0 24 24" width="26" height="26" fill="currentColor" aria-hidden="true"><path d="M8 5.2v13.6L19 12z"/></svg></span>
-                  <span class="vplay-label" data-i18n="video.watchOnYt"></span>
+                  <span class="vplay-label" data-i18n="video.play"></span>
                 </a>
               </div>
               <div class="cv-meta">
@@ -451,6 +460,56 @@
     <p>© (주)트레비아 · tvi트비</p>
   </div>
 </footer>
+
+<!-- ============ FLOATING OFFICIAL CHANNELS (follows scroll) ============ -->
+<aside class="sns-float" id="snsFloat" aria-label="공식 SNS 채널" data-i18n-aria="channels.aria">
+  <button type="button" class="fs-toggle" data-action="sns-toggle" aria-expanded="false" aria-controls="snsFloatList" aria-label="공식 SNS 채널" data-i18n-aria="channels.aria">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6.5A2.5 2.5 0 0 1 6.5 4h11A2.5 2.5 0 0 1 20 6.5v7A2.5 2.5 0 0 1 17.5 16H12l-4.5 3.5V16H6.5A2.5 2.5 0 0 1 4 13.5z"/><circle cx="8.6" cy="10" r="1" fill="currentColor" stroke="none"/><circle cx="12" cy="10" r="1" fill="currentColor" stroke="none"/><circle cx="15.4" cy="10" r="1" fill="currentColor" stroke="none"/></svg>
+    <span class="fs-toggle-txt">SNS</span>
+  </button>
+  <ul class="fs-list" id="snsFloatList">
+    <li>
+      <a class="fs-item" href="https://www.instagram.com/treviatour/" target="_blank" rel="noopener" aria-label="인스타그램" data-i18n-aria="channels.instagram">
+        <span class="fs-ico ic-ig"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5.6" y="5.6" width="12.8" height="12.8" rx="3.9"/><circle cx="12" cy="12" r="3.1"/><circle cx="16.1" cy="7.9" r=".95" fill="#fff" stroke="none"/></svg></span>
+        <span class="fs-tip" data-i18n="channels.instagram"></span>
+      </a>
+    </li>
+    <li>
+      <a class="fs-item" href="https://blog.naver.com/treviatourman" target="_blank" rel="noopener" aria-label="네이버 블로그" data-i18n-aria="channels.blog">
+        <span class="fs-ico ic-blog"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6.8" y="4.6" width="3.2" height="14.8" rx="1.6" fill="#fff"/><path fill="#fff" fill-rule="evenodd" clip-rule="evenodd" d="M13.1 10a4.7 4.7 0 1 1 0 9.4 4.7 4.7 0 0 1 0-9.4zm0 2.6a2.1 2.1 0 1 0 0 4.2 2.1 2.1 0 0 0 0-4.2z"/></svg></span>
+        <span class="fs-tip" data-i18n="channels.blog"></span>
+      </a>
+    </li>
+    <li>
+      <a class="fs-item" href="https://www.youtube.com/@tvi트비" target="_blank" rel="noopener" aria-label="유튜브 · tvi트비" data-i18n-aria="channels.youtube1">
+        <span class="fs-ico ic-yt"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.3 7.5c0-.9 1-1.4 1.7-1l6.4 4.1c.7.4.7 1.4 0 1.8l-6.4 4.1c-.7.4-1.7-.1-1.7-1z" fill="#fff"/></svg></span>
+        <span class="fs-tip" data-i18n="channels.youtube1"></span>
+      </a>
+    </li>
+    <li>
+      <a class="fs-item" href="https://www.youtube.com/@treviatour" target="_blank" rel="noopener" aria-label="유튜브 · 트레비아TV" data-i18n-aria="channels.youtube2">
+        <span class="fs-ico ic-yt"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.3 7.5c0-.9 1-1.4 1.7-1l6.4 4.1c.7.4.7 1.4 0 1.8l-6.4 4.1c-.7.4-1.7-.1-1.7-1z" fill="#fff"/></svg></span>
+        <span class="fs-tip" data-i18n="channels.youtube2"></span>
+      </a>
+    </li>
+    <li>
+      <a class="fs-item" href="https://pf.kakao.com/_xixjNQl" target="_blank" rel="noopener" aria-label="카카오톡" data-i18n-aria="channels.kakao">
+        <span class="fs-ico ic-kakao"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#191919" d="M12 4.1c-4.6 0-8.3 3-8.3 6.6 0 2.4 1.5 4.5 3.9 5.7l-.8 2.9c-.1.4.3.7.7.5l3.5-2.1c.3 0 .7.1 1 .1 4.6 0 8.3-3 8.3-6.7S16.6 4.1 12 4.1z"/></svg></span>
+        <span class="fs-tip" data-i18n="channels.kakao"></span>
+      </a>
+    </li>
+    <li>
+      <a class="fs-item" href="https://clip.naver.com/@trevia_korea" target="_blank" rel="noopener" aria-label="네이버 클립" data-i18n-aria="channels.clip">
+        <span class="fs-ico ic-clip"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16.8 6.1a7.55 7.55 0 1 0 1.5 10.3"/><path d="M9.9 8.7v6.6c0 .8.86 1.28 1.54.87l5.1-3.3a1.02 1.02 0 0 0 0-1.74l-5.1-3.3c-.68-.41-1.54.07-1.54.87z"/></svg></span>
+        <span class="fs-tip" data-i18n="channels.clip"></span>
+      </a>
+    </li>
+  </ul>
+  <button type="button" class="fs-item fs-top" data-action="to-top" aria-label="맨 위로" data-i18n-aria="float.top">
+    <span class="fs-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg></span>
+    <span class="fs-tip" data-i18n="float.top"></span>
+  </button>
+</aside>
 
 <!-- ============ MOBILE DOCK ============ -->
 <nav class="dock" aria-label="빠른 메뉴" data-i18n-aria="dock.aria">
