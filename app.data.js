@@ -13,9 +13,13 @@ window.TVI_DATA = (function () {
   var KAKAO_URL = 'https://pf.kakao.com/_xixjNQl';
   /* Official Instagram profile (TREVIA, handle treviatour). Leave '' to show the coming-soon toast. */
   var INSTAGRAM_URL = 'https://www.instagram.com/treviatour/';
-  /* Optional form endpoint (e.g. Formspree / Web3Forms). Leave '' to hand requests over by email. */
-  var FORM_ENDPOINT = '';
-  /* Optional access key for endpoints that need one (e.g. Web3Forms access_key). */
+  /* Form intake endpoint — Google Apps Script web app (doPost) that appends each request to the
+     [tvi트비 인바운드 접수·바우처 관리] spreadsheet. Source: mini-apps/tvi-homepage/apps-script/Code.gs.
+     Leave '' to hand requests over by email instead. */
+  var FORM_ENDPOINT = 'https://script.google.com/macros/s/AKfycbzaCI07R-wosihfQok7ICv5ipUsBq9QjlrPMHQShWkiucOPuPDZdBKwfmd18429N1Xc5A/exec';
+  /* Shared token that Code.gs checks (must match TOKEN there). */
+  var FORM_TOKEN = '477b31962635de512abc3e20';
+  /* Optional access key for third-party endpoints that need one (e.g. Web3Forms access_key). */
   var FORM_KEY = '';
 
   var STR = {
@@ -2251,7 +2255,7 @@ window.TVI_DATA = (function () {
 
   return {
     STR: STR, FAQ: FAQ, GOODS: GOODS, BOARD: BOARD, HOTEL_CHAINS: HOTEL_CHAINS, DATES: DATES, PRICE_HARIM: PRICE_HARIM,
-    HARIM_MIN: HARIM_MIN, HARIM_MAX: HARIM_MAX, INQ_MAX: INQ_MAX, DESK_EMAIL: DESK_EMAIL, KAKAO_URL: KAKAO_URL, INSTAGRAM_URL: INSTAGRAM_URL, FORM_ENDPOINT: FORM_ENDPOINT, FORM_KEY: FORM_KEY,
+    HARIM_MIN: HARIM_MIN, HARIM_MAX: HARIM_MAX, INQ_MAX: INQ_MAX, DESK_EMAIL: DESK_EMAIL, KAKAO_URL: KAKAO_URL, INSTAGRAM_URL: INSTAGRAM_URL, FORM_ENDPOINT: FORM_ENDPOINT, FORM_TOKEN: FORM_TOKEN, FORM_KEY: FORM_KEY,
     LANGS: ['en', 'ja', 'zh', 'es', 'ko'], DEFAULT_LANG: 'en'
   };
 })();

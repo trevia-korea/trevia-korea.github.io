@@ -9,7 +9,7 @@
   var BOARD = D.BOARD || [], HOTEL_CHAINS = D.HOTEL_CHAINS || [];
   var INSTAGRAM_URL = D.INSTAGRAM_URL || '';
   var PRICE_HARIM = D.PRICE_HARIM, HARIM_MIN = D.HARIM_MIN, HARIM_MAX = D.HARIM_MAX, INQ_MAX = D.INQ_MAX;
-  var DESK_EMAIL = D.DESK_EMAIL || 'all@trevia.co.kr', KAKAO_URL = D.KAKAO_URL || 'https://pf.kakao.com/_xixjNQl', FORM_ENDPOINT = D.FORM_ENDPOINT || '', FORM_KEY = D.FORM_KEY || '';
+  var DESK_EMAIL = D.DESK_EMAIL || 'all@trevia.co.kr', KAKAO_URL = D.KAKAO_URL || 'https://pf.kakao.com/_xixjNQl', FORM_ENDPOINT = D.FORM_ENDPOINT || '', FORM_TOKEN = D.FORM_TOKEN || '', FORM_KEY = D.FORM_KEY || '';
   var DEFAULT_LANG = D.DEFAULT_LANG || 'en';
 
   /* ---------------- helpers ---------------- */
@@ -122,6 +122,22 @@
     if (lang === 'ja') return y + '年' + m + '月' + d + '日（' + DOW_JA[dow] + '）';
     return y + '.' + pad2(m) + '.' + pad2(d) + ' (' + DOW_KO[dow] + ')';
   }
+  /* Long UI date for the voucher form / pickers: EN 'Dec 30, 2026 (Wed)' · KO '2026.12.30 (수)' × JA · ZH · ES */
+  function fmtDateLong(iso) {
+    if (!iso) return '';
+    var pr = String(iso).split('-');
+    if (pr.length < 3) return iso;
+    var d = new Date(Date.UTC(+pr[0], +pr[1] - 1, +pr[2]));
+    if (isNaN(d.getTime())) return iso;
+    if (lang === 'ko') return fmtDate(iso);
+    try {
+      var loc = lang === 'ja' ? 'ja-JP' : lang === 'zh' ? 'zh-CN' : lang === 'es' ? 'es-ES' : 'en-US';
+      var df = new Intl.DateTimeFormat(loc, { year: 'numeric', month: 'short', day: 'numeric', timeZone: 'UTC' });
+      var wf = new Intl.DateTimeFormat(loc, { weekday: 'short', timeZone: 'UTC' });
+      return df.format(d) + ' (' + wf.format(d) + ')';
+    } catch (e) { return fmtDate(iso); }
+  }
+  function datePlaceholder() { return lang === 'ko' ? '연도-월-일' : 'YYYY-MM-DD'; }
   function money(n) {
     var s = Number(n || 0).toLocaleString('en-US');
     if (lang === 'en') return 'KRW ' + s;
@@ -514,7 +530,7 @@
   function openDetail(id) {
     var p = prodById(id);
     if (!p) return;
-    detail = { id: id, date: p.type === 'booking' ? DATES[0] : '', count: 1, gIdx: 0, result: null, course: 0 };
+    detail = { id: id, date: p.type === 'booking' ? DATES[0] : '', time: '', count: 1, gIdx: 0, result: null, course: 0 };
     renderDetail();
     openSheet('detail');
   }
@@ -714,14 +730,33 @@
       '<output id="dCount" aria-live="polite">' + detail.count + '</output>' +
       '<button type="button" data-step="1"' + (detail.count >= 10 ? ' disabled' : '') + '>+</button>' +
       '</div>';
+    /* Preferred time — MyeongDong Mud hours 09:00–22:30 · 30-minute slots 09:00–21:00 */
+    var timeOpts = '<option value="">' + esc(L.timePh || 'Select a time') + '</option>';
+    for (var th = 9; th <= 21; th++) {
+      for (var tm = 0; tm < 60; tm += 30) {
+        if (th === 21 && tm > 0) continue;
+        var tv = pad2(th) + ':' + pad2(tm);
+        timeOpts += '<option value="' + tv + '"' + (detail.time === tv ? ' selected' : '') + '>' + tv + '</option>';
+      }
+    }
+    /* The native date input is transparent over a display layer so the browser-locale placeholder
+       (e.g. Korean '연도-월-일' in EN mode) never shows; the layer shows YYYY-MM-DD or the localized long date. */
+    var dateTxt = detail.date ? fmtDateLong(detail.date) : datePlaceholder();
     return '<form id="vForm" class="form" novalidate>' +
       '<label class="field"><span class="field-label">' + esc(L.courseLabel) + '</span>' +
         '<select class="select" name="course" id="vCourse">' + opts + '</select><span class="field-err" data-err="course"></span></label>' +
-      '<div class="form-row">' +
-        '<label class="field"><span class="field-label">' + esc(L.dateLabel) + ' <span class="req">' + esc(t('common.required')) + '</span></span>' +
-          '<input class="input" type="date" name="vdate" min="' + todayIso() + '" value="' + esc(detail.date || '') + '"><span class="field-err" data-err="vdate"></span></label>' +
+      '<div class="form-row form-row-3">' +
+        '<div class="field"><label class="field-label" for="vDate">' + esc(L.dateLabel) + ' <span class="req">' + esc(t('common.required')) + '</span></label>' +
+          '<span class="date-field' + (detail.date ? '' : ' is-empty') + '" id="vDateField">' +
+            '<input class="date-native" type="date" name="vdate" id="vDate" min="' + todayIso() + '" value="' + esc(detail.date || '') + '" aria-label="' + esc(L.dateLabel) + '">' +
+            '<span class="date-text" id="vDateText" aria-hidden="true">' + esc(dateTxt) + '</span>' +
+            '<span class="date-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 11h18"/></svg></span>' +
+          '</span><span class="field-err" data-err="vdate"></span></div>' +
+        '<label class="field"><span class="field-label">' + esc(L.timeLabel) + ' <span class="req">' + esc(t('common.required')) + '</span></span>' +
+          '<select class="select" name="vtime" id="vTime">' + timeOpts + '</select><span class="field-err" data-err="vtime"></span></label>' +
         '<div class="field"><span class="field-label">' + esc(L.countLabel) + '</span>' + stepper + '</div>' +
       '</div>' +
+      '<p class="field-note" id="vTimeNote">' + esc(L.timeNote || '') + '</p>' +
       '<div class="form-row">' +
         '<label class="field"><span class="field-label">' + esc(L.nameLabel) + ' <span class="req">' + esc(t('common.required')) + '</span></span>' +
           '<input class="input" name="name" type="text" maxlength="40" autocomplete="name"><span class="field-err" data-err="name"></span></label>' +
@@ -774,6 +809,13 @@
     renderVoucherResult();
   }
 
+  function updateVoucherDateText() {
+    var el = $('#vDateText'), wrap = $('#vDateField');
+    if (!el || !wrap) return;
+    el.textContent = (detail && detail.date) ? fmtDateLong(detail.date) : datePlaceholder();
+    wrap.classList.toggle('is-empty', !(detail && detail.date));
+  }
+
   function updateVoucherTotal(animate) {
     if (!detail) return;
     var p = prodById('mudspa');
@@ -806,11 +848,13 @@
     var cIdx = parseInt(form.elements['course'].value, 10);
     if (isNaN(cIdx) || !p.menu[cIdx]) cIdx = 0;
     var vdate = form.elements['vdate'].value;
+    var vtime = form.elements['vtime'] ? form.elements['vtime'].value : '';
     var name = form.elements['name'].value.trim();
     var contact = form.elements['contact'].value.trim();
     var ok = true;
     if (!vdate) { setErr(form, 'vdate', L.errDate); ok = false; }
     else if (vdate < todayIso()) { setErr(form, 'vdate', L.errDatePast); ok = false; }
+    if (!vtime) { setErr(form, 'vtime', L.errTime || 'Please choose a preferred time.'); ok = false; }
     if (!name) { setErr(form, 'name', L.errName); ok = false; }
     if (!contact) { setErr(form, 'contact', L.errContact); ok = false; }
     else if (contact.indexOf('@') > -1) { if (!isEmail(contact)) { setErr(form, 'contact', L.errContact); ok = false; } }
@@ -818,19 +862,23 @@
     if (!ok) { focusFirstInvalid(form); return; }
 
     detail.course = cIdx;
+    detail.time = vtime;
     var now = new Date();
     var code = makeVoucherCode(now);
     var m = p.menu[cIdx], reg = m.price * detail.count, pay = mudOff(m.price) * detail.count;
     var rec = {
-      id: code, kind: 'voucher', product: 'mudspa', course: cIdx, date: vdate, count: detail.count,
+      id: code, kind: 'voucher', product: 'mudspa', course: cIdx, date: vdate, time: vtime, count: detail.count,
       name: name, contact: contact, listTotal: reg, discount: reg - pay, total: pay,
       status: 'issued', lang: lang, createdAt: now.toISOString()
     };
     if (!lsSet('tvi.voucher.' + code, JSON.stringify(rec))) { toast('저장에 실패했습니다. / Could not save.'); return; }
-    detail.result = { kind: 'voucher', rec: rec };
+    detail.result = { kind: 'voucher', rec: rec, delivered: null };
     renderVoucherResult();
     updateBadges();
     openVoucher(code);
+    deliverRequest(rec).then(function (ok) {
+      if (detail && detail.result && detail.result.rec && detail.result.rec.id === rec.id) detail.result.delivered = ok;
+    });
   }
 
   function renderVoucherResult() {
@@ -841,7 +889,7 @@
     box.innerHTML = '<div class="success" role="status">' +
       '<span class="badge badge-ok">' + esc(L.successTitle) + '</span>' +
       '<p class="success-no">' + esc(rec.id) + '</p>' +
-      '<p class="success-sum">' + esc(L.menuItems[rec.course] + ' · ' + fmtDate(rec.date) + ' · ' + ppl(rec.count) + ' · ' + won(rec.total)) + '</p>' +
+      '<p class="success-sum">' + esc(L.menuItems[rec.course] + ' · ' + fmtDate(rec.date) + (rec.time ? ' ' + rec.time : '') + ' · ' + ppl(rec.count) + ' · ' + won(rec.total)) + '</p>' +
       '<p class="success-body">' + esc(L.successBody) + '</p>' +
       '<div class="success-actions">' +
         '<button type="button" class="btn btn-primary btn-sm" data-act="open-voucher" data-id="' + esc(rec.id) + '">' + esc(L.openVoucher) + '</button>' +
@@ -863,6 +911,7 @@
       .replace('{code}', rec.id)
       .replace('{course}', L.menuItems[rec.course] + ' (' + durText(m.dur) + ')')
       .replace('{date}', rec.date)
+      .replace('{time}', rec.time || '')
       .replace('{n}', String(rec.count))
       .replace('{name}', rec.name);
     return 'https://wa.me/' + p.whatsapp + '?text=' + encodeURIComponent(msg);
@@ -897,11 +946,12 @@
         '<dl class="v-grid">' +
           '<div><dt>' + esc(L.vCourse) + '</dt><dd>' + esc(L.menuItems[rec.course] + ' · ' + durText(m.dur)) + '</dd></div>' +
           '<div><dt>' + esc(L.vGuests) + '</dt><dd>' + esc(ppl(rec.count)) + '</dd></div>' +
-          '<div><dt>' + esc(L.vDate) + '</dt><dd>' + esc(fmtDate(rec.date)) + '</dd></div>' +
+          '<div><dt>' + esc(L.vDate) + '</dt><dd>' + esc(fmtDate(rec.date) + (rec.time ? ' · ' + rec.time : '')) + '</dd></div>' +
           '<div><dt>' + esc(L.vName) + '</dt><dd>' + esc(rec.name) + '</dd></div>' +
           '<div><dt>' + esc(L.vRegular) + '</dt><dd class="v-reg">' + esc(won(rec.listTotal)) + '</dd></div>' +
           '<div><dt>' + esc(L.vDiscount) + '</dt><dd class="v-disc">−' + esc(won(rec.discount)) + '</dd></div>' +
         '</dl>' +
+        '<p class="v-timenote">' + esc(L.timeNote || '') + '</p>' +
         '<div class="v-pay"><span>' + esc(L.vTotal) + '</span><strong>' + esc(won(rec.total)) + '</strong></div>' +
         '<div class="v-instr">' + instr + '</div>' +
         '<div class="v-meta"><p>' + esc(p.addressLine) + '</p><p>' + esc(p.hoursLine) + '</p></div>' +
@@ -958,7 +1008,17 @@
   }
   function requestMessage(rec) {
     var lines = ['tvi트비 · Korea Inbound — ' + rec.id, ''];
-    if (rec.kind === 'booking') {
+    if (rec.kind === 'voucher') {
+      var pv = prodById(rec.product) || prodById('mudspa'), Lv = pv ? pl(pv) : null;
+      lines.push(t('my.product') + ': ' + (Lv ? Lv.title : rec.product));
+      if (Lv && Lv.menuItems && Lv.menuItems[rec.course]) lines.push(t('my.course') + ': ' + Lv.menuItems[rec.course]);
+      lines.push(t('my.date') + ': ' + fmtDate(rec.date));
+      if (rec.time) lines.push((Lv && Lv.vTime ? Lv.vTime : 'Time') + ': ' + rec.time);
+      lines.push(t('my.people') + ': ' + ppl(rec.count));
+      lines.push(t('my.total') + ': ' + money(rec.total));
+      lines.push(t('my.orderer') + ': ' + rec.name);
+      lines.push(t('my.contact') + ': ' + rec.contact);
+    } else if (rec.kind === 'booking') {
       var p = prodById(rec.product), L = p ? pl(p) : null;
       lines.push(t('my.product') + ': ' + (L ? L.title : rec.product));
       lines.push(t('my.date') + ': ' + fmtDate(rec.date));
@@ -990,32 +1050,59 @@
     }
     return lines.join('\n');
   }
+  /* Payload for the Apps Script web app (apps-script/Code.gs). `type` picks the spreadsheet tab:
+     voucher → 명동머드_바우처, booking / inquiry → 예약_견적신청, cs → 1대1_문의 */
   function requestPayload(rec) {
-    var out = { ref: rec.id, kind: rec.kind, lang: lang, createdAt: rec.createdAt, _subject: requestSubject(rec), message: requestMessage(rec) };
-    if (rec.kind === 'booking') {
-      out.product = rec.product; out.date = rec.date; out.count = rec.count; out.total = rec.total;
-      out.name = rec.name; out.phone = rec.phone; out.note = rec.note || '';
+    var type = rec.kind === 'cs' ? 'cs' : rec.kind;
+    var out = { type: type, ref: rec.id, kind: rec.kind, lang: lang, createdAt: rec.createdAt, _subject: requestSubject(rec), message: requestMessage(rec) };
+    if (rec.kind === 'voucher') {
+      var pv = prodById(rec.product) || prodById('mudspa');
+      var env = (pv && pv.i18n && pv.i18n.en) || {};
+      var m = (pv && pv.menu && pv.menu[rec.course]) || null;
+      var courseName = (env.menuItems && env.menuItems[rec.course]) || String(rec.course);
+      if (m && m.dur) courseName += ' · ' + m.dur + ' min';
+      out.product = rec.product; out.course = rec.course; out.courseName = courseName;
+      out.date = rec.date; out.time = rec.time || ''; out.count = rec.count; out.name = rec.name; out.contact = rec.contact;
+      out.listTotal = rec.listTotal; out.discount = rec.discount; out.total = rec.total;
+      if (rec.contact && rec.contact.indexOf('@') > -1) out.email = rec.contact;
+    } else if (rec.kind === 'booking') {
+      var p1 = prodById(rec.product), L1 = p1 ? pl(p1) : null;
+      out.product = rec.product; out.productTitle = productTitle(rec); out.date = rec.date; out.count = rec.count; out.total = rec.total;
+      out.name = rec.name; out.contact = rec.phone; out.note = rec.note || '';
+      if (rec.grade !== '' && rec.grade != null && L1 && L1.grades && L1.grades[+rec.grade]) out.grade = L1.grades[+rec.grade];
       if (rec.email) out.email = rec.email;
     } else if (rec.kind === 'inquiry') {
-      out.product = rec.product; out.wishDate = rec.wishDate || ''; out.count = rec.count; out.extra = rec.extra || '';
+      var p2 = prodById(rec.product), L2 = p2 ? pl(p2) : null;
+      out.product = rec.product; out.productTitle = productTitle(rec); out.wishDate = rec.wishDate || ''; out.count = rec.count;
+      if (rec.extra !== '' && rec.extra != null && L2 && L2.extraOpts && L2.extraOpts[+rec.extra]) out.extra = L2.extraOpts[+rec.extra];
       out.affil = rec.affil || ''; out.name = rec.name; out.contact = rec.contact; out.note = rec.note || '';
       if (rec.email) out.email = rec.email; else if (rec.contact && rec.contact.indexOf('@') > -1) out.email = rec.contact;
     } else {
-      out.cat = rec.cat || '4'; out.title = rec.title; out.contact = rec.contact; out.body = rec.body;
+      out.cat = rec.cat != null ? rec.cat : '4'; out.catLabel = t('cs.cat' + out.cat);
+      out.title = rec.title; out.contact = rec.contact; out.body = rec.body;
       if (rec.contact && rec.contact.indexOf('@') > -1) out.email = rec.contact;
     }
+    if (FORM_TOKEN) out.token = FORM_TOKEN;
     if (FORM_KEY) out.access_key = FORM_KEY;
     return out;
   }
-  /* POSTs to FORM_ENDPOINT when one is configured (e.g. Formspree / Web3Forms). Resolves true only on success. */
+  /* POSTs the request to FORM_ENDPOINT (Google Apps Script web app) when one is configured.
+     Content-Type must be text/plain so the browser skips the CORS preflight Apps Script cannot answer;
+     the body is still JSON. Resolves true only when the endpoint confirms { ok: true } — i.e. the row was written. */
   function deliverRequest(rec) {
     if (!FORM_ENDPOINT) return Promise.resolve(false);
     try {
       return fetch(FORM_ENDPOINT, {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-        body: JSON.stringify(requestPayload(rec))
-      }).then(function (r) { return !!(r && r.ok); }).catch(function () { return false; });
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify(requestPayload(rec)),
+        redirect: 'follow'
+      }).then(function (r) {
+        if (!r || !r.ok) return false;
+        return r.text().then(function (txt) {
+          try { return JSON.parse(txt).ok === true; } catch (e) { return false; }
+        });
+      }).catch(function () { return false; });
     } catch (e) { return Promise.resolve(false); }
   }
   function mailBtnHtml(rec) {
@@ -1304,6 +1391,7 @@
     var rows = [
       [t('my.course'), L.menuItems[r.course] + ' · ' + durText(m.dur)],
       [t('my.visitDate'), fmtDate(r.date)],
+      [L.vTime || 'Time', r.time || '—'],
       [t('my.people'), ppl(r.count)],
       [t('my.total'), won(r.total)],
       [t('my.orderer'), r.name],
@@ -1618,6 +1706,19 @@
           updateVoucherTotal(true);
         } else if (e.target && e.target.name === 'vdate') {
           detail.date = e.target.value || '';
+          updateVoucherDateText();
+        } else if (e.target && e.target.name === 'vtime') {
+          detail.time = e.target.value || '';
+        }
+      });
+      detailBody.addEventListener('input', function (e) {
+        if (!detail) return;
+        if (e.target && e.target.name === 'vdate') { detail.date = e.target.value || ''; updateVoucherDateText(); }
+      });
+      /* clicking the custom date field opens the native calendar picker */
+      detailBody.addEventListener('click', function (e) {
+        if (e.target && e.target.id === 'vDate') {
+          try { if (e.target.showPicker) e.target.showPicker(); } catch (err) {}
         }
       });
 
