@@ -1,0 +1,6 @@
+# treviakorea.com — tvi트비 · Korea Inbound
+User-agent: *
+Allow: /
+Disallow: /admin/
+
+Sitemap: https://treviakorea.com/sitemap.xml
