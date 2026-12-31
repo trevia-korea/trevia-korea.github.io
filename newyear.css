@@ -1,0 +1,71 @@
+/* ==========================================================================
+   2027 New Year Greeting — tvi트비 · TREVIA KOREA
+   · season band right under the hero (#newyear)
+   · first-visit greeting modal (#overlayNewYear)
+   Loaded after app.css — keeps the Korean Modern Gallery palette
+   (hanji #F7F5F0 · stone #ECE8E0 · ink #1E1D1B · bronze #8B7355).
+   ========================================================================== */
+
+/* ---------- season band (below hero) ---------- */
+.section.ny-band { padding: 44px 0 48px; border-top: 1px solid var(--hair); }
+@media (min-width: 760px) { .section.ny-band { padding: 66px 0 72px; } }
+.ny-band-grid { display: grid; gap: 28px; align-items: center; }
+@media (min-width: 900px) { .ny-band-grid { grid-template-columns: minmax(0, 1fr) 300px; gap: 64px; } }
+.ny-band-copy { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; min-width: 0; }
+.ny-band .sec-title { font-size: clamp(23px, 2.7vw, 32px); }
+.ny-band-sub { margin: 0; max-width: 520px; font-size: 15.5px; line-height: 1.75; color: var(--muted); letter-spacing: -.005em; }
+.ny-band-meta {
+  margin: 6px 0 0; display: flex; flex-wrap: wrap; align-items: center; gap: 8px;
+  font-size: 11.5px; font-weight: 600; letter-spacing: .09em; text-transform: uppercase; color: var(--bronze); line-height: 1.5;
+}
+.ny-band-meta span[aria-hidden] { opacity: .65; }
+.ny-fig { margin: 0 auto; width: min(280px, 82vw); }
+@media (min-width: 900px) { .ny-fig { width: 300px; margin: 0; justify-self: end; } }
+.ny-card {
+  display: block; width: 100%; margin: 0; padding: 10px; border: 1px solid var(--hair); border-radius: 2px;
+  background: var(--hanji-2, #FCFBF8); cursor: zoom-in;
+  transition: border-color .22s ease, box-shadow .22s ease;
+}
+.ny-card:hover { border-color: var(--hair-strong); box-shadow: 0 26px 46px -32px rgba(20, 19, 18, .55); }
+.ny-card img { width: 100%; height: auto; aspect-ratio: 1 / 1; border: 1px solid rgba(30, 29, 27, .06); }
+
+/* ---------- first-visit greeting modal ---------- */
+.ny-overlay { padding: 14px; }
+.ny-overlay.open { display: flex; align-items: center; justify-content: center; }
+.ny-overlay .backdrop { background: rgba(20, 19, 18, .52); -webkit-backdrop-filter: blur(5px); backdrop-filter: blur(5px); }
+.ny-dialog {
+  position: relative; z-index: 1; width: min(520px, 100%);
+  max-height: calc(100vh - 28px); max-height: calc(100dvh - 28px); overflow-y: auto;
+  padding: 10px 12px 14px; background: var(--hanji-2, #FCFBF8); border: 1px solid rgba(30, 29, 27, .2); border-radius: 2px;
+  box-shadow: 0 40px 90px -36px rgba(20, 19, 18, .6); outline: none;
+  opacity: 0; transform: translateY(14px) scale(.985);
+  transition: transform .34s cubic-bezier(.2, .8, .2, 1), opacity .28s ease;
+}
+.ny-overlay.open .ny-dialog { opacity: 1; transform: none; }
+@media (min-width: 760px) { .ny-dialog { padding: 12px 14px 16px; } }
+.ny-d-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 2px 2px 8px 6px; }
+.ny-d-eyebrow { font-size: 11px; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; color: var(--bronze); line-height: 1.4; }
+.ny-x {
+  flex: none; width: 40px; height: 40px; display: inline-flex; align-items: center; justify-content: center;
+  border: 1px solid var(--hair-strong); border-radius: 0; background: transparent; color: var(--ink);
+  transition: background .18s ease, border-color .18s ease;
+}
+.ny-x:hover { background: var(--stone); border-color: var(--ink); }
+.ny-d-fig { margin: 0; }
+.ny-d-fig img { width: 100%; height: auto; aspect-ratio: 1 / 1; border: 1px solid rgba(30, 29, 27, .08); }
+.ny-d-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.ny-btn {
+  flex: 1 1 0; min-width: 0; min-height: 46px; padding: 8px 12px; border-radius: 2px;
+  border: 1px solid var(--hair-strong); background: transparent; color: var(--ink);
+  font-size: 13.5px; font-weight: 600; letter-spacing: -.01em; line-height: 1.3;
+  transition: background .18s ease, border-color .18s ease;
+}
+.ny-btn-quiet:hover { background: var(--stone); border-color: var(--ink); }
+.ny-btn-ink { background: var(--ink); border-color: var(--ink); color: var(--hanji); }
+.ny-btn-ink:hover { background: #3A3835; border-color: #3A3835; }
+@media (max-width: 420px) { .ny-btn { flex: 1 1 100%; min-height: 44px; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .ny-card, .ny-btn, .ny-x { transition: none; }
+  .ny-dialog { transition: none; transform: none; opacity: 1; }
+}
