@@ -373,7 +373,15 @@ window.TVI_DATA = (function () {
       'hotels.partnersSub': 'Global hotel brands for resort and honeymoon itineraries — tap a card to enlarge.',
       'hotels.partnersAria': 'Global partner hotel chains',
       'hotels.zoomHint': 'View',
-      'cs.phone2Label': 'Overseas direct line'
+      'cs.phone2Label': 'Overseas direct line',
+      'ny.eyebrow': '2027 · Year of the Red Sheep',
+      'ny.title': '2027 New Year Greeting',
+      'ny.sub': 'Wishing you joy, good health, and a wonderful journey in Korea.',
+      'ny.date': 'December 31, 2026',
+      'ny.viewCard': 'View the 2027 New Year card',
+      'ny.dialogLabel': 'tvi트비 · TREVIA KOREA — 2027 New Year Greeting',
+      'ny.imgAlt': 'tvi트비 · TREVIA KOREA 2027 New Year card — Happy New Year, Year of the Red Sheep',
+      'ny.hideToday': "Don't show again today"
     },
 
     /* ============================ SPANISH ============================ */
@@ -687,7 +695,15 @@ window.TVI_DATA = (function () {
       'hotels.partnersTitle': 'Cadenas hoteleras asociadas globales',
       'hotels.partnersSub': 'Marcas hoteleras globales para itinerarios de resort y luna de miel: toca una tarjeta para ampliar.',
       'hotels.partnersAria': 'Cadenas hoteleras asociadas globales',
-      'hotels.zoomHint': 'Ampliar'
+      'hotels.zoomHint': 'Ampliar',
+      'ny.eyebrow': '2027 · Año de la Oveja Roja',
+      'ny.title': 'Felicitación de Año Nuevo 2027',
+      'ny.sub': 'Le deseamos alegría, buena salud y un maravilloso viaje por Corea.',
+      'ny.date': '31 de diciembre de 2026',
+      'ny.viewCard': 'Ver la tarjeta de Año Nuevo 2027',
+      'ny.dialogLabel': 'tvi트비 · TREVIA KOREA — Felicitación de Año Nuevo 2027',
+      'ny.imgAlt': 'Tarjeta de Año Nuevo 2027 de tvi트비 · TREVIA KOREA — Feliz Año Nuevo, Año de la Oveja Roja',
+      'ny.hideToday': 'No mostrar hoy'
     },
 
     /* ============================ JAPANESE ============================ */
@@ -1040,7 +1056,15 @@ window.TVI_DATA = (function () {
       'hotels.partnersSub': 'リゾート・ハネムーン日程のためのグローバルホテルブランド — カードをタップすると拡大表示します。',
       'hotels.partnersAria': 'グローバル提携ホテルチェーン',
       'hotels.zoomHint': '拡大',
-      'cs.phone2Label': '海外直通'
+      'cs.phone2Label': '海外直通',
+      'ny.eyebrow': '2027 · 赤い羊の年',
+      'ny.title': '2027年 新年のご挨拶',
+      'ny.sub': '皆さまの喜びと健康、そして韓国での素晴らしい旅を心よりお祈り申し上げます。',
+      'ny.date': '2026年12月31日',
+      'ny.viewCard': '2027年 新年カードを見る',
+      'ny.dialogLabel': 'tvi트비 · TREVIA KOREA — 2027年 新年のご挨拶',
+      'ny.imgAlt': 'tvi트비 · TREVIA KOREA 2027年 新年カード — Happy New Year（赤い羊の年）',
+      'ny.hideToday': '今日はもう表示しない'
     },
 
     /* ============================ CHINESE (Simplified) ============================ */
@@ -1393,7 +1417,15 @@ window.TVI_DATA = (function () {
       'hotels.partnersSub': '面向度假村与蜜月行程的全球酒店品牌 — 点击卡片可放大查看。',
       'hotels.partnersAria': '全球合作酒店集团',
       'hotels.zoomHint': '放大查看',
-      'cs.phone2Label': '海外直拨'
+      'cs.phone2Label': '海外直拨',
+      'ny.eyebrow': '2027 · 红羊之年',
+      'ny.title': '2027 新年问候',
+      'ny.sub': '愿您喜乐安康，在韩国的旅途美好而难忘。',
+      'ny.date': '2026年12月31日',
+      'ny.viewCard': '查看 2027 新年贺卡',
+      'ny.dialogLabel': 'tvi트비 · TREVIA KOREA — 2027 新年问候',
+      'ny.imgAlt': 'tvi트비 · TREVIA KOREA 2027 新年贺卡 — Happy New Year（红羊之年）',
+      'ny.hideToday': '今天不再显示'
     },
 
     /* ============================ KOREAN ============================ */
@@ -1746,7 +1778,15 @@ window.TVI_DATA = (function () {
       'hotels.partnersSub': '리조트·허니문 일정에 연결되는 글로벌 호텔 브랜드 — 카드를 누르면 크게 볼 수 있습니다.',
       'hotels.partnersAria': '글로벌 파트너 호텔 체인',
       'hotels.zoomHint': '크게 보기',
-      'cs.phone2Label': '해외 직통'
+      'cs.phone2Label': '해외 직통',
+      'ny.eyebrow': '2027 · 붉은 양의 해',
+      'ny.title': '2027 새해 인사',
+      'ny.sub': '새해 복 많이 받으시고, 올 한 해 기쁨과 건강, 그리고 한국에서의 멋진 여행이 함께하시길 바랍니다.',
+      'ny.date': '2026년 12월 31일',
+      'ny.viewCard': '2027 신년 카드 보기',
+      'ny.dialogLabel': 'tvi트비 · TREVIA KOREA — 2027 새해 인사',
+      'ny.imgAlt': 'tvi트비 · TREVIA KOREA 2027 신년 카드 — Happy New Year, Year of the Red Sheep',
+      'ny.hideToday': '오늘 하루 보지 않기'
     }
   };
 
